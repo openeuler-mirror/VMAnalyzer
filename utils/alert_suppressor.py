@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Suppress duplicate alerts to reduce noise."""
+from __future__ import annotations
 import time
 from typing import Dict, Optional
 
