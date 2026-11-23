@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Gather module for get vm disk actual size."""
 
+from __future__ import annotations
 import subprocess
 import json
 from lxml import etree
