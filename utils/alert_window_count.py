@@ -5,6 +5,7 @@ minutes".  Counting per window makes the policy evaluation explicit and
 avoids off-by-one errors from timestamp subtraction.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List
 
