@@ -5,6 +5,7 @@ touching or overlapping regions are merged so the free list always describes
 maximal contiguous extents, which is what allocation routines want.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
