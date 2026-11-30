@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pluggable cache eviction strategies for managed caches."""
+from __future__ import annotations
 from collections import OrderedDict
 from typing import Any, Optional
 
