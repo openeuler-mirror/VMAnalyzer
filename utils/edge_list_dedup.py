@@ -5,6 +5,7 @@ normalises endpoints and drops duplicates while preserving first-seen order.
 Undirected edges are ordered so that ``(a, b)`` and ``(b, a)`` collapse.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Set, Tuple
 
