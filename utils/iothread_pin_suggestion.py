@@ -5,6 +5,7 @@ per-CPU load and the vCPU affinity, this helper proposes separate CPUs with
 the lowest utilisation.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List
 
