@@ -5,6 +5,7 @@ larger free block repeatedly, while a release merges the freed block with its
 buddy whenever that buddy is also free, cascading up the orders.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import Dict, List, Optional
