@@ -5,6 +5,7 @@ report fragments.  This implementation uses a longest common subsequence to
 mark additions and removals with a configurable context size.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence, Tuple
 
