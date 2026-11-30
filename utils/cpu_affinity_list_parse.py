@@ -5,6 +5,7 @@ Affinity masks are exchanged in this compact notation by taskset, virsh and
 operations trivial.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List
 
