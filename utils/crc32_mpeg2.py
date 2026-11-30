@@ -5,6 +5,7 @@ in both the polynomial direction and the initial value.  Using the wrong
 one silently rejects valid firmware images.
 """
 
+from __future__ import annotations
 import logging
 
 LOG = logging.getLogger(__name__)
