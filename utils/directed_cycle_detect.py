@@ -5,6 +5,7 @@ grey node means the search has stepped back onto the current recursion stack,
 which exposes exactly one directed cycle for reporting.
 """
 
+from __future__ import annotations
 import logging
 from collections import defaultdict
 from typing import Dict, Iterable, List, Tuple
