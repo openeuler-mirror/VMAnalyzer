@@ -5,6 +5,7 @@ proportionally while preserving a minimum width keeps every column readable
 and the table within the requested budget.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
