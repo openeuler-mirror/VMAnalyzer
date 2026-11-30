@@ -5,6 +5,7 @@ cause KeyError deep in reporters.  A small declarative rule set covers the
 common cases without adding a dependency.
 """
 
+from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Tuple
 
