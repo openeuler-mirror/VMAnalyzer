@@ -5,6 +5,7 @@ exceeds the discovery time of the shallower one, meaning no back edge escapes
 the subtree it leads into.  Parallel edges are handled by tracking edge ids.
 """
 
+from __future__ import annotations
 import logging
 from collections import defaultdict
 from typing import Dict, Iterable, List, Set, Tuple
