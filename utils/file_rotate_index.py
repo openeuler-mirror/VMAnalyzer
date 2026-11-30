@@ -5,6 +5,7 @@ compressed variants.  Sorting those names as plain strings puts ``.10``
 before ``.2``, which breaks retention sweeps.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, List, Optional, Tuple
