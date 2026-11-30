@@ -5,6 +5,7 @@ build caches.  Flagging deep entries lets an operator prune them before a
 collection cycle walks millions of inodes.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List
 
