@@ -5,6 +5,7 @@ value, which quietly corrupts retention calculations.  Comparing both
 representations catches the mismatch at ingestion time.
 """
 
+from __future__ import annotations
 import logging
 from datetime import datetime, timedelta
 from typing import List, Optional
