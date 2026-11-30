@@ -22,6 +22,7 @@ import json
 import os
 from datetime import datetime
 import logging
+LOG = logging.getLogger(__name__)
 
 logger = logging.getLogger(__name__)
 
@@ -218,9 +219,9 @@ def export_to_csv_command(args):
                                             output_file=parsed_args.output)
     
     if result:
-        print(f"Successfully exported to: {result}")
+        LOG.debug(f"Successfully exported to: {result}")
     else:
-        print("No data to export")
+        LOG.debug("No data to export")
 
 
 if __name__ == '__main__':
