@@ -5,6 +5,7 @@ used for cache poisoning.  Validating the header before routing rejects
 malformed values and hosts outside the configured allow list.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Iterable, Optional, Tuple
