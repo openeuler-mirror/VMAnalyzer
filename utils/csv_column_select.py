@@ -5,6 +5,7 @@ consumers.  Selecting by name keeps downstream parsing stable and reports
 missing columns instead of silently shifting values.
 """
 
+from __future__ import annotations
 import csv
 import logging
 from typing import Iterable, List, Sequence
