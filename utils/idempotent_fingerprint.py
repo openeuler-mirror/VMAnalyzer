@@ -5,6 +5,7 @@ operation.  Hashing a canonicalised subset of fields produces an identifier
 that is stable across dict ordering and irrelevant whitespace.
 """
 
+from __future__ import annotations
 import hashlib
 import json
 import logging
