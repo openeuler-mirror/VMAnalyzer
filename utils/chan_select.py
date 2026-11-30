@@ -1,4 +1,5 @@
 """chan_select: select-like fan-in/fan-out."""
+from __future__ import annotations
 import logging
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
