@@ -5,6 +5,7 @@ distance of its target exactly once.  When no source is given, each node may
 serve as a starting point, which yields the global longest path value.
 """
 
+from __future__ import annotations
 import logging
 from collections import defaultdict, deque
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
