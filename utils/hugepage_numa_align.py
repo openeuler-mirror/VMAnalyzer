@@ -5,6 +5,7 @@ Ranking nodes by free hugepages and distance gives a deterministic
 recommendation that the enablement tooling can apply.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
