@@ -16,6 +16,8 @@
 # These are integer values passed by libvirt to domain-event callbacks.
 # The order must match the libvirt enumeration exactly so that
 # VM_DOMAIN_SUPPORTED_EVENTS[event_id] returns the human-readable name.
+"""Utility module constants."""
+
 VM_DOMAIN_EVENT_DEFINED    = 0
 VM_DOMAIN_EVENT_UNDEFINED  = 1
 VM_DOMAIN_EVENT_STARTED    = 2
