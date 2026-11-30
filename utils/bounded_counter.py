@@ -5,6 +5,7 @@ deltas when a collector subtracts them.  Saturating at a known ceiling
 keeps derived rates finite and marks the value as clamped.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
