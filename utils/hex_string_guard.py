@@ -5,6 +5,7 @@ Corrupted identifiers copied from dashboards typically contain ``O`` or
 actionable messages instead of obscure tracebacks.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import List, Optional
