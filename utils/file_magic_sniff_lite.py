@@ -5,6 +5,7 @@ Sniffing a few header bytes is enough to distinguish disk images, archives
 and compressed traces without adding a libmagic dependency.
 """
 
+from __future__ import annotations
 import logging
 from typing import Optional, Tuple
 
