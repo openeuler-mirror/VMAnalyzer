@@ -5,6 +5,7 @@ comparison hard.  Adaptive formatting keeps two significant digits and a
 consistent unit ladder.
 """
 
+from __future__ import annotations
 import logging
 from typing import Optional
 
