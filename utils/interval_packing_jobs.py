@@ -5,6 +5,7 @@ the last accepted finish is optimal for maximising the number of packed jobs
 on a single machine.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
