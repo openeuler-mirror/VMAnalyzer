@@ -4,6 +4,7 @@ When a guest exceeds its cpu.max quota the kernel throttles its runqueue.  A
 rising throttled period ratio means the workload is being starved by policy
 rather than by physical capacity.
 """
+from __future__ import annotations
 from dataclasses import dataclass
 
 
