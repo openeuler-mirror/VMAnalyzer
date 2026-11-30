@@ -5,6 +5,7 @@ blocks and counting newline bytes keeps the peak footprint constant while
 still handling files that do not end with a newline.
 """
 
+from __future__ import annotations
 import logging
 from typing import Optional
 
