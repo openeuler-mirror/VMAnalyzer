@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Track resource capacity utilization for VM hosts."""
+from __future__ import annotations
 from typing import Dict, Optional
 
 class CapacityTracker:
