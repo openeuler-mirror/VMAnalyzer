@@ -5,6 +5,7 @@ them become candidate windows.  Allocation simply returns the earliest gap
 large enough for the requested duration.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Optional, Tuple
 
