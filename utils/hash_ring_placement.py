@@ -5,6 +5,7 @@ the first server position at or after the key's hash, wrapping around at the
 end, which keeps most assignments stable when servers are added or removed.
 """
 
+from __future__ import annotations
 import bisect
 import hashlib
 import logging
