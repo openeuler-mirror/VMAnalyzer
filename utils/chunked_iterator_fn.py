@@ -5,6 +5,7 @@ Chunking lazily keeps memory flat even when the source is a generator over
 millions of samples.
 """
 
+from __future__ import annotations
 import itertools
 import logging
 from typing import Iterable, Iterator, List, TypeVar
