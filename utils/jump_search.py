@@ -6,6 +6,7 @@ inside that block locates the element.  It is a good fit for arrays where
 backward jumps are cheap but random access is not.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import Optional, Sequence
