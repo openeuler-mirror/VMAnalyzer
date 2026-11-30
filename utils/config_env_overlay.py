@@ -5,6 +5,7 @@ Using a fixed prefix and double underscores for nesting keeps overrides
 predictable and avoids collisions with unrelated variables.
 """
 
+from __future__ import annotations
 import logging
 import os
 from typing import Dict, Mapping, Optional
