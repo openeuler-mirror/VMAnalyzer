@@ -5,6 +5,7 @@ binary search finishes the job.  This is efficient when the target sits near
 the front or when the sequence length is not known ahead of time.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Optional, Sequence
 
