@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Simple CSV file writer with fluent interface."""
+from __future__ import annotations
 import csv
 from typing import Any, List
 
