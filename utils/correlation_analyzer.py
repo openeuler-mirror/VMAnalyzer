@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
 """Analyze correlations between VM metrics."""
+from __future__ import annotations
 import statistics, math, logging
 LOG=logging.getLogger(__name__)
 
