@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate configuration schemas for required fields and types."""
+from __future__ import annotations
 from typing import Any, Dict, List
 
 class ConfigValidator:
