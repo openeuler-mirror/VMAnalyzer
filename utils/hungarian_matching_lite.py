@@ -5,6 +5,7 @@ unmatched right vertex, reassigning earlier matches when necessary.  This
 lightweight variant returns the matching as a left-to-right dictionary.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Hashable, List, Sequence
 
