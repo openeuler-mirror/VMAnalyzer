@@ -5,6 +5,7 @@ the ratio of the target value within the current endpoint values.  On roughly
 uniform data the search converges in near constant steps.
 """
 
+from __future__ import annotations
 import logging
 from typing import Sequence
 
