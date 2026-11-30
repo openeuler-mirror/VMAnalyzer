@@ -5,6 +5,7 @@ turn.  A companion next-hop matrix lets callers rebuild the actual route from
 any source to any destination after the table is built.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import List, Optional, Sequence, Tuple
