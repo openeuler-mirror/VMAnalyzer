@@ -5,6 +5,7 @@ Dividing them yields the CPU limit, and reporting both values keeps
 debugging straightforward when the limit is fractional.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Optional
 
