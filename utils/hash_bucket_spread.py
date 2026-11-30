@@ -5,6 +5,7 @@ bucket histogram from a sample reveals skew before it becomes an incident,
 and the helper reports the max-to-mean ratio directly.
 """
 
+from __future__ import annotations
 import hashlib
 import logging
 from typing import Dict, Iterable, List
