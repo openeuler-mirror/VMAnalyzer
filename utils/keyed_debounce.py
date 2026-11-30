@@ -5,6 +5,7 @@ legitimate transitions on other guests.  Keying the timer by VM name keeps
 the suppression local while still collapsing duplicate events.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import Any, Callable, Dict, Optional
