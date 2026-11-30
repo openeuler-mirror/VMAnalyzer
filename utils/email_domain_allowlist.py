@@ -5,6 +5,7 @@ must not receive alerts.  Checking the domain separately keeps the policy
 readable and avoids rewriting regular expressions per deployment.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Optional
 
