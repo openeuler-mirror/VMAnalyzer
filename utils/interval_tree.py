@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Interval tree for efficient time range queries."""
+from __future__ import annotations
 from typing import List, Tuple
 
 class IntervalNode:
