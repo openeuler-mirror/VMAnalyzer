@@ -5,6 +5,7 @@ bound.  Dropping the oldest frames keeps the most recent context, which is
 usually the part that explains a failure.
 """
 
+from __future__ import annotations
 import logging
 from collections import deque
 from typing import Iterable, List, Optional
