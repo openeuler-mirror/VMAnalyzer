@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Circular queue implementation for fixed-size buffering."""
+from __future__ import annotations
 from typing import Any, List, Optional
 
 class CircularQueue:
