@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Gauge metric tracking with historical values."""
+from __future__ import annotations
 import time
 from collections import deque
 from typing import Deque, Optional
