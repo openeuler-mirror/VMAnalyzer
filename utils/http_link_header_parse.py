@@ -5,6 +5,7 @@ header on commas breaks when URIs contain quoted commas.  This parser
 respects quoting before splitting.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, List
