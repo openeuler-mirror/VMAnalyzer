@@ -5,6 +5,7 @@ These helpers keep verification in one place and reject frames whose
 declared checksum byte disagrees with the payload.
 """
 
+from __future__ import annotations
 import logging
 
 LOG = logging.getLogger(__name__)
