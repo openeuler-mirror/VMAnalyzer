@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Connection health monitoring with heartbeat tracking."""
+from __future__ import annotations
 import time
 from typing import Optional
 
