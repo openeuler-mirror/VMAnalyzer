@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Feature flag toggle management for gradual rollout."""
+from __future__ import annotations
 import json
 from typing import Dict, Optional
 
