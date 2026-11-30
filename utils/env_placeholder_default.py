@@ -5,6 +5,7 @@ values.  Python does not expand them, so a small resolver prevents literal
 placeholder text from leaking into generated commands.
 """
 
+from __future__ import annotations
 import logging
 import os
 import re
