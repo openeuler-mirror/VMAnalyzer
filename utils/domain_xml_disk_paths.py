@@ -5,6 +5,7 @@ files still exist.  A focused parser returns only the attributes that
 matter instead of building the whole domain model.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import List
