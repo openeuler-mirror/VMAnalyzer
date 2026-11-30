@@ -5,6 +5,7 @@ vertices, giving O(V^2) total work and avoiding a heap entirely.  This suits
 graphs where nearly every pair of nodes is connected.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import List, Sequence
