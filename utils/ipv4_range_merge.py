@@ -5,6 +5,7 @@ different collectors.  Merging them produces a compact, duplicate-free
 address plan that can be pushed to firewall tooling.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
