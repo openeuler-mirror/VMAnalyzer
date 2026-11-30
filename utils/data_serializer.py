@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Data serialization utilities for multiple formats."""
+from __future__ import annotations
 import json
 import pickle
 from typing import Any
