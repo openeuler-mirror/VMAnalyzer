@@ -5,6 +5,7 @@ JSONL consumers require exactly one object per line, which naive
 writer escapes them and enforces a per-record size cap before emission.
 """
 
+from __future__ import annotations
 import json
 import logging
 from typing import Any, Dict, Iterable, List, Optional
