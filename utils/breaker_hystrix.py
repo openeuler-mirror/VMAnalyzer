@@ -1,4 +1,5 @@
 """breaker_hystrix: hystrix-like breaker."""
+from __future__ import annotations
 import logging
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
