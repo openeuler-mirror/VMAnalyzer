@@ -5,6 +5,7 @@ copy/paste, while the source digests are hex.  Bridging both directions
 keeps import pipelines independent of the export dialect.
 """
 
+from __future__ import annotations
 import base64
 import binascii
 import logging
