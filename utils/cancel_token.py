@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Cancellation token pattern for cooperative task cancellation."""
+from __future__ import annotations
 import threading
 from typing import Callable, List
 
