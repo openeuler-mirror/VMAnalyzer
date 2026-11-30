@@ -5,6 +5,7 @@ Centralising the tag construction keeps encoding details consistent and
 makes eventual migration to SHA-256 a single place to change.
 """
 
+from __future__ import annotations
 import hashlib
 import hmac
 import logging
