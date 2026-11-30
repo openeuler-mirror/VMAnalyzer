@@ -5,6 +5,7 @@ such as ``writetrough``.  Validating against the declared set with a
 did-you-mean hint turns a silent default into a clear error.
 """
 
+from __future__ import annotations
 import difflib
 import logging
 from typing import Iterable, List, Optional, Tuple
