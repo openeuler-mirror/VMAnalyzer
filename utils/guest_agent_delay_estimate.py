@@ -5,6 +5,7 @@ recent round-trip times against an EWMA baseline gives a delay factor that
 adapts to each guest's normal performance.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable
 
