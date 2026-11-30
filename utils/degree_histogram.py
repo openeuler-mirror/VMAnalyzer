@@ -5,6 +5,7 @@ histogram then buckets nodes by degree, which reveals hubs and leaves without
 materialising the full adjacency structure.
 """
 
+from __future__ import annotations
 import logging
 from collections import Counter
 from typing import Dict, Iterable, List, Tuple
