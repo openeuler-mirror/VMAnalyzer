@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Cache invalidation strategy manager with TTL and pattern-based eviction."""
+from __future__ import annotations
 import time
 import re
 import threading
