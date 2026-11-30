@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Resolve configuration values from environment variables."""
+from __future__ import annotations
 import os
 from typing import Any, Dict, Optional
 
