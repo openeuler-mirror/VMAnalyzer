@@ -5,6 +5,7 @@ alignment impossible without resampling.  Snapping every sample to a fixed
 grid produces directly comparable series with predictable gaps.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Optional
 
