@@ -5,6 +5,7 @@ expected.  Reporting the difference between host and guest flag lists
 pinpoints configuration drift without inspecting the domain XML manually.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List
 
