@@ -5,6 +5,7 @@ critical path is the longest chain of dependent tasks by total duration, and
 determines the minimum project completion time.
 """
 
+from __future__ import annotations
 import logging
 from collections import defaultdict, deque
 from typing import Dict, Iterable, List, Tuple
