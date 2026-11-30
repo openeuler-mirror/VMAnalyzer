@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Simple metric forecasting using moving averages."""
+from __future__ import annotations
 from collections import deque
 from typing import Deque, List
 
