@@ -5,6 +5,7 @@ neighbouring foreground cells.  The second pass resolves provisional labels to
 final component numbers, which is the classic approach used in image analysis.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Sequence
 
