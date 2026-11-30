@@ -5,6 +5,7 @@ A lenient coercion with a recorded failure reason keeps aggregation
 running while making data quality problems visible.
 """
 
+from __future__ import annotations
 import logging
 from typing import Any, Dict, Optional, Tuple
 
