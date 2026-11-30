@@ -5,6 +5,7 @@ The transpose keeps only keys present in every row by default so the result
 stays rectangular and safe to index by position.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Sequence
 
