@@ -5,6 +5,7 @@ an existing tree.  Creating missing levels on demand avoids repetitive
 guard code at every call site.
 """
 
+from __future__ import annotations
 import logging
 from typing import Any, Dict, List, MutableMapping, Optional
 
