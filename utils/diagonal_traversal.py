@@ -5,6 +5,7 @@ Each diagonal is emitted in one direction and the direction flips between
 consecutive diagonals, mirroring the classic zig-zag read of a grid.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
