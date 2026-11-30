@@ -5,6 +5,7 @@ Converting between them with an explicit block size keeps capacity
 discussions concrete and reproducible.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
