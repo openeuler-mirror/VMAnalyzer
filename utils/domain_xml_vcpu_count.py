@@ -5,6 +5,7 @@ attribute, while ``<vcpu current=...>`` reflects hot-plug state.  Reading
 both avoids reporting the maximum as the effective count.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Optional
