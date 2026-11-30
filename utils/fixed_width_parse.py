@@ -1,4 +1,5 @@
 """Parse fixed-width column data using explicit slice boundaries."""
+from __future__ import annotations
 from dataclasses import dataclass
 
 __all__ = ["ColumnSpan", "parse_fixed_width"]
