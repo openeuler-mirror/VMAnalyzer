@@ -5,6 +5,7 @@ by weight while guaranteeing a minimum share keeps small tenants alive
 without wasting capacity.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
