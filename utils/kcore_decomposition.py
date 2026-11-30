@@ -5,6 +5,7 @@ of each node, equal to its degree at the moment it is stripped.  A heap keeps
 the removal order efficient even though degrees change as neighbours leave.
 """
 
+from __future__ import annotations
 import heapq
 import logging
 from collections import defaultdict
