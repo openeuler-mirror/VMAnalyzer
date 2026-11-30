@@ -4,6 +4,7 @@ Repeated failures open the breaker so the agent fails fast instead of queueing
 timed out calls, and a probe request closes it again once the dependency
 recovers.
 """
+from __future__ import annotations
 from dataclasses import dataclass
 import logging
 
