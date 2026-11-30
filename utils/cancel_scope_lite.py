@@ -5,6 +5,7 @@ shared token with parent propagation lets nested work stop promptly without
 passing many flags through every call signature.
 """
 
+from __future__ import annotations
 import logging
 import threading
 from typing import List, Optional
