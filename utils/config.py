@@ -33,6 +33,8 @@ ALERT_THRESHOLDS = {
 REDIS_RETENTION_SECONDS = 3600  # 1 hour
 import importlib
 import os
+import logging
+LOG = logging.getLogger(__name__)
 
 _config_modified_time = 0
 _config = None
@@ -51,6 +53,6 @@ def reload_config():
         importlib.reload(config)
         _config = config
         _config_modified_time = mtime
-        print("Operation message")
+        LOG.debug("Operation message")
     
     return _config
