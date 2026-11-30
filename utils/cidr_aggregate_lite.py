@@ -5,6 +5,7 @@ them reduces rule count and makes the intended coverage auditable without
 requiring a third-party netaddr dependency.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
