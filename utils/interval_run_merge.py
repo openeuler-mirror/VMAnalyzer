@@ -5,6 +5,7 @@ Each new interval either extends the current run or starts a fresh run when a
 gap separates it from the accumulation.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
