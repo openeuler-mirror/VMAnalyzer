@@ -5,6 +5,7 @@ Capacity dashboards work better with tiers such as "small", "large" and
 portable across storage backends with different hardware.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable
 
