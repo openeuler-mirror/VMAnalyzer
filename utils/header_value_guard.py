@@ -5,6 +5,7 @@ otherwise proxies reject or mangle the request.  Guarding at the boundary
 prevents corrupted telemetry payloads.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Optional, Tuple
 
