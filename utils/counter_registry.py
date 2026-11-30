@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Named counter registry for tracking metric values."""
+from __future__ import annotations
 from typing import Dict, List
 
 class CounterRegistry:
