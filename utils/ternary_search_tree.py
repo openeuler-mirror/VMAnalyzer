@@ -6,6 +6,7 @@ common prefixes along the equal-child chain, which reduces node count when
 keys have long shared stems.
 """
 
+from __future__ import annotations
 from typing import List, Optional
 
 LOG = __import__("logging").getLogger(__name__)
