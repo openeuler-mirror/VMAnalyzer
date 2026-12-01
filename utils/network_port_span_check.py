@@ -5,6 +5,7 @@ two services to bind the same socket, which fails only at runtime.  The
 checker reports conflicts before deployment.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Tuple
 
