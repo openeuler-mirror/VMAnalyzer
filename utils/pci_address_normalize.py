@@ -5,6 +5,7 @@ canonical form lets equality checks and joins work without rewriting every
 comparison site.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import List, Optional
