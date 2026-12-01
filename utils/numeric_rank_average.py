@@ -5,6 +5,7 @@ samples share the same value, which is common for integer counters that
 saturate or for metrics reported with coarse granularity.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Sequence
 
