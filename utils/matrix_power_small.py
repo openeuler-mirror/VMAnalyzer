@@ -5,6 +5,7 @@ The multiply helper skips zero entries so sparse matrices cost less than the
 naive triple loop suggests, which matters for adjacency-matrix powers.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
