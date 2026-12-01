@@ -5,6 +5,7 @@ Parsers that treat every line as a record lose the trace.  This helper
 attaches continuation lines to the record that started them.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Optional
 
