@@ -3,6 +3,7 @@
 Tracks the last activity instant of a session and decides whether it has idled
 beyond its timeout, optionally granting a warning grace period.
 """
+from __future__ import annotations
 from dataclasses import dataclass
 
 
