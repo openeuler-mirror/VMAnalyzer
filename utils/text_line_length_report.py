@@ -5,6 +5,7 @@ helper locates the offenders and summarises the distribution so a caller
 can decide whether wrapping or truncation is required.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Tuple
 
