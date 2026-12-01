@@ -5,6 +5,7 @@ enough for the request; release clears the bits and the allocator reports how
 many frames it actually reclaimed.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Optional
 
