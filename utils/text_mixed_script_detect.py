@@ -5,6 +5,7 @@ copy/paste slip in a diagnostic string.  Flagging them helps translators
 keep user facing text consistent without blocking the build.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
