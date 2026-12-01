@@ -5,6 +5,7 @@ lines around section boundaries hurt readability.  This helper reports the
 overall ratio and the longest uninterrupted blank run.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable
 
