@@ -5,6 +5,7 @@ Centralising the unwrapping logic keeps every collector's decoding
 consistent and makes error extraction straightforward.
 """
 
+from __future__ import annotations
 import base64
 import binascii
 import json
