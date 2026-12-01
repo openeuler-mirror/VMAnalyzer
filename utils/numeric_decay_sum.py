@@ -5,6 +5,7 @@ captures recent history with a single float and is a cheap alternative to
 a sliding window when only the trend magnitude matters.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import Iterable, Optional
