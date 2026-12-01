@@ -5,6 +5,7 @@ domains.  Mapping message fragments to a small category set lets callers
 decide without parsing vendor specific error numbers.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
