@@ -5,6 +5,7 @@ Reporting depth and the deepest chain lets storage teams schedule merges
 before performance degrades.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
