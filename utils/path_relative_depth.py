@@ -5,6 +5,7 @@ such as accidental mounts.  This helper reports depth without touching the
 filesystem so it can run on path lists collected from agents.
 """
 
+from __future__ import annotations
 import logging
 import posixpath
 from typing import Dict, List, Optional
