@@ -5,6 +5,7 @@ the top row, right column, bottom row and left column in turn.  The guards on
 the last two sweeps prevent double counting on non-square inputs.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
