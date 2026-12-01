@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
+"""Utility module network topology."""
+
 import shlex
 """Map VM network topology."""
 import subprocess as sp, json, logging
