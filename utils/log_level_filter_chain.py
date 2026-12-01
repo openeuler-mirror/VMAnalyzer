@@ -5,6 +5,7 @@ global level.  Rules evaluated in order with the first match winning give
 that control while keeping configuration readable.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
