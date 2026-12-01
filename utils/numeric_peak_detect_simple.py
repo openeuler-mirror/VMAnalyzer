@@ -5,6 +5,7 @@ plain local-maximum scan with a minimum separation avoids reporting every
 sample of a plateau as a separate peak.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List
 
