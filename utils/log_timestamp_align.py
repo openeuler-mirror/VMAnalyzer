@@ -5,6 +5,7 @@ timestamp formats.  Normalising them to epoch seconds is a prerequisite for
 correct ordering and for correlating events across sources.
 """
 
+from __future__ import annotations
 import logging
 from datetime import datetime
 from typing import List, Optional
