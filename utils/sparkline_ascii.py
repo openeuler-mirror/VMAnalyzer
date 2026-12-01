@@ -5,6 +5,7 @@ chart would not fit the terminal.  Missing values become a visual gap
 instead of a misleading zero.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, Optional
 
