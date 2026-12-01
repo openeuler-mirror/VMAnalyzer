@@ -5,6 +5,7 @@ workloads or a control loop hunting around its target.  Counting crossings
 is a cheap oscillation proxy that needs no FFT.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
