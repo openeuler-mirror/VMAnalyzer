@@ -5,6 +5,7 @@ startup with an opaque error.  Comparing covered ranges with the declared
 guest RAM exposes gaps early.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
