@@ -5,6 +5,7 @@ same queue.  This wrapper re-queues the sentinel after each consumer so
 every worker observes the shutdown signal exactly once.
 """
 
+from __future__ import annotations
 import logging
 import queue
 from typing import Optional
