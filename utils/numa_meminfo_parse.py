@@ -5,6 +5,7 @@ Extracting the per-node memory mapping allows the collector to compute the
 local share and flag guests pinned across nodes.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Iterable, Optional
