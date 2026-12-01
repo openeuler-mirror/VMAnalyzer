@@ -5,6 +5,7 @@ dividing by a fixed width produces empty leading or trailing bins.  The
 helper clamps to the observed range and guarantees at least one bin.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List
 
