@@ -5,6 +5,7 @@ same percent-encoding.  Sorting keys and re-encoding values guarantees
 that logically identical requests produce identical signatures.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 from urllib.parse import quote, unquote
