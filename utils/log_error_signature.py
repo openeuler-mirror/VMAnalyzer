@@ -5,6 +5,7 @@ the underlying repetition.  Extracting the exception type plus the first
 stable sentence yields a signature suitable for counting and alerting.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Iterable, List, Tuple
