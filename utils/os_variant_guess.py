@@ -5,6 +5,7 @@ Reading the identity keys is sufficient for most checks and avoids running
 commands inside the guest just to classify the distribution.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Optional
 
