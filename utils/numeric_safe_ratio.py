@@ -5,6 +5,7 @@ may legitimately be zero during startup.  Returning ``None`` for an
 undefined ratio lets callers distinguish "no traffic" from a real value.
 """
 
+from __future__ import annotations
 import logging
 from typing import Optional, Union
 
