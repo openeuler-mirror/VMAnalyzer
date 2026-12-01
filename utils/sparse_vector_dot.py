@@ -5,6 +5,7 @@ only touches indices present in both operands.  Iterating the shorter map is
 the cheapest way to build that intersection without scanning dense arrays.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, Tuple
 
