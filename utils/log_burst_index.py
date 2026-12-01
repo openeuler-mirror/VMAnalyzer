@@ -5,6 +5,7 @@ failures.  The burst index compares the busiest interval with the mean,
 which is simple to explain during an incident review.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
