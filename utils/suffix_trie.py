@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Suffix trie for efficient string pattern matching."""
+from __future__ import annotations
 from typing import List
 
 class SuffixTrieNode:
