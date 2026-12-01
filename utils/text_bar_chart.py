@@ -4,6 +4,7 @@ Plotting libraries are unavailable on many hypervisors, but a monospace bar
 chart still communicates relative magnitudes well inside ssh sessions.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
