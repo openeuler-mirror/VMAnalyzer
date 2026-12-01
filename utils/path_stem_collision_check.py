@@ -5,6 +5,7 @@ once dots, spaces and case are folded.  Catching collisions before writing
 prevents silent overwrites in shared report directories.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, List
