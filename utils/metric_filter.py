@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Filter metrics by name patterns for selective collection."""
+from __future__ import annotations
 import re
 from typing import Dict, List, Set
 
