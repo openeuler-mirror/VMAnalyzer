@@ -5,6 +5,7 @@ Title Case, sentence case and ALL CAPS headings.  The audit groups headings
 by style so a template owner can pick one convention deliberately.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, List
