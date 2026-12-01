@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Buffered stream processing for chunked data handling."""
+from __future__ import annotations
 from typing import List
 
 class StreamBuffer:
