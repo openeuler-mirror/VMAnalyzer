@@ -5,6 +5,7 @@ vendor.  Normalising to Celsius before threshold checks prevents false
 overheating alerts from a Fahrenheit reading.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
