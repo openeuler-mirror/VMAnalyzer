@@ -5,6 +5,7 @@ cost of parsing while hiding the real content.  The report keeps the first
 occurrence and every later position so the caller can trim selectively.
 """
 
+from __future__ import annotations
 import logging
 from collections import OrderedDict
 from typing import Dict, Iterable, List
