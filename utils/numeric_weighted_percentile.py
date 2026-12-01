@@ -5,6 +5,7 @@ them into a flat list is wasteful.  Walking the cumulative weight directly
 gives the same percentile at a fraction of the memory cost.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
