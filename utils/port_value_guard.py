@@ -5,6 +5,7 @@ source.  Normalising them into ints up front avoids repeated parsing and
 catches privileged or out-of-range values early.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
