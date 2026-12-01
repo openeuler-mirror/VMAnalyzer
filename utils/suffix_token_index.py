@@ -5,6 +5,7 @@ Queries then binary search the sorted suffix list to collect matching tokens,
 which keeps memory proportional to the corpus size rather than to all pairs.
 """
 
+from __future__ import annotations
 import bisect
 import logging
 from typing import List, Sequence
