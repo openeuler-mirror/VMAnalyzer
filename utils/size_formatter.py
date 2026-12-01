@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Format byte sizes into human-readable strings."""
+from __future__ import annotations
 from typing import Tuple
 
 class SizeFormatter:
