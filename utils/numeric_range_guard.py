@@ -5,6 +5,7 @@ silent misbehaviour.  Validating once at load time produces a clear message
 instead of a stack trace deep inside a collector.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
