@@ -5,6 +5,7 @@ build useful distributions.  Counting them reveals dominant error codes,
 exit statuses and VM names in a single pass.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Iterable, List, Tuple
