@@ -1,5 +1,6 @@
 """Provide compute windowed performance statistics for the VM analyzer toolkit."""
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
