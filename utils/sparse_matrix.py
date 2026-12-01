@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Sparse matrix representation for memory-efficient storage."""
+from __future__ import annotations
 from typing import Dict, List, Tuple
 
 class SparseMatrix:
