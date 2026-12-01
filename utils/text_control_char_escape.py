@@ -5,6 +5,7 @@ parsers.  Escaping them as ``\\xNN`` keeps the payload inspectable while
 retaining enough information to rebuild the original bytes.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Optional
