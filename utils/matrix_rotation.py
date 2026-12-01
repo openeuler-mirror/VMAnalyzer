@@ -5,6 +5,7 @@ each row.  Repeated application cycles through the four orientations, so any
 multiple of 90 degrees can be applied with at most three passes.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
