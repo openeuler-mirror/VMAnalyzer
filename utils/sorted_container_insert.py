@@ -5,6 +5,7 @@ computation and bounded counting all reduce to bisection over contiguous
 memory.  It trades O(n) insertion cost for cache friendly scans.
 """
 
+from __future__ import annotations
 import bisect
 import logging
 from typing import Iterable, List, Optional, Sequence
