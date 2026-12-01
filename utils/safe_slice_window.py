@@ -5,6 +5,7 @@ off-by-one during startup can raise IndexError.  Clamping first keeps the
 collection loop exception free without hiding genuine logic errors.
 """
 
+from __future__ import annotations
 import logging
 from typing import Sequence, Tuple
 
