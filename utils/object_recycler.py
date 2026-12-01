@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Object recycling to reduce garbage collection pressure."""
+from __future__ import annotations
 from typing import Any, Callable, Dict, List
 
 class ObjectRecycler:
