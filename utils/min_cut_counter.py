@@ -5,6 +5,7 @@ most tightly connected supernodes, recording the cut of the strongly ordered
 phase.  The smallest cut seen across all phases is the global minimum cut.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Sequence, Tuple
 
