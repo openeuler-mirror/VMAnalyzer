@@ -5,6 +5,7 @@ specify megabytes.  Handling non-divisible sizes explicitly avoids silently
 under-allocating memory.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
