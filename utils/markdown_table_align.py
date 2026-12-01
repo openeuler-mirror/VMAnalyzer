@@ -5,6 +5,7 @@ and computing column widths keeps the table renderable even when cell
 content contains arbitrary text.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Sequence
 
