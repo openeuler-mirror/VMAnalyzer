@@ -5,6 +5,7 @@ a naive ``os.path.splitext`` splits incorrectly.  Compound extension
 grouping gives accurate counts for storage capacity planning.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List
 
