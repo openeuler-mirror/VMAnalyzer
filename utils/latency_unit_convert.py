@@ -5,6 +5,7 @@ threshold comparison error prone.  A single conversion entry point keeps
 thresholds expressed consistently in milliseconds.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
