@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Time-windowed metric collection for sliding window analysis."""
+from __future__ import annotations
 import time
 from collections import deque
 from typing import Deque, List, Tuple
