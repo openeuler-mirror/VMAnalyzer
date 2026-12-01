@@ -5,6 +5,7 @@ renderer measures every line so multi-byte width drift does not break the
 right border.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List
 
