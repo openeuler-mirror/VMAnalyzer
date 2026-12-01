@@ -5,6 +5,7 @@ contain parentheses that vary by kernel version.  Normalising the names
 makes downstream arithmetic independent of kernel formatting.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable
 
