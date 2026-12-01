@@ -1,4 +1,5 @@
 """readiness_gate: readiness gate."""
+from __future__ import annotations
 import logging
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
