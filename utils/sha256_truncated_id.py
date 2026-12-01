@@ -5,6 +5,7 @@ yet short enough to read.  A truncated SHA-256 keeps collisions negligible
 while remaining deterministic across processes and hosts.
 """
 
+from __future__ import annotations
 import hashlib
 import logging
 from typing import Iterable, Optional
