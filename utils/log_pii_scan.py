@@ -5,6 +5,7 @@ IP addresses that must not leave the host verbatim.  The scanner reports
 categories and counts so redaction can be applied before export.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Iterable
