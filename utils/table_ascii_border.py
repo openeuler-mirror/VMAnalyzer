@@ -2,6 +2,7 @@
 
 Bordered tables are easier to paste into plain-text incident notes because
 column boundaries remain visible even after reflow.  Widths are derived
+from __future__ import annotations
 from the content rather than hard-coded.
 """
 
