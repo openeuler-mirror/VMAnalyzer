@@ -5,6 +5,7 @@ Windows or macOS share because ``VM1.log`` and ``vm1.log`` occupy the same
 directory entry.  Checking before export avoids silent data loss.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
