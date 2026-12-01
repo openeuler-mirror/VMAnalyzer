@@ -5,6 +5,7 @@ windows of width ``2 ** k``, so any query range is answered by overlapping two
 windows whose width equals the largest power of two fitting the range.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
