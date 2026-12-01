@@ -5,6 +5,7 @@ call.  This builder escapes arguments and always returns the exact JSON
 string expected by ``virsh qemu-agent-command``.
 """
 
+from __future__ import annotations
 import json
 import logging
 from typing import Iterable, List, Optional
