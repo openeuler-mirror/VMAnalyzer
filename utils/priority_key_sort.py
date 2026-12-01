@@ -5,6 +5,7 @@ comparisons between None and strings raise.  Wrapping each component with a
 sentinel keeps missing values last without special casing every column.
 """
 
+from __future__ import annotations
 import logging
 from typing import Any, Iterable, List, Tuple
 
