@@ -5,6 +5,7 @@ Zero and negative ratios are rejected explicitly rather than producing
 infinite values.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import Iterable, List
