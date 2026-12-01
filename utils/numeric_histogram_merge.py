@@ -5,6 +5,7 @@ counts is cheaper and more accurate than recomputing percentiles from the
 original samples, provided the bin edges match exactly.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Sequence, Tuple
 
