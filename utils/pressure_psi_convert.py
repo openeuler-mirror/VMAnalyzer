@@ -5,6 +5,7 @@ interval duration gives the familiar "percent of time stalled" figure used
 in capacity reports.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Optional
 
