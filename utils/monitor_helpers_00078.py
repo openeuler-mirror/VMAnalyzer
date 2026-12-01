@@ -7,6 +7,7 @@ those counters yields the actual receive/transmit rate.  These helpers handle
 counter resets (NIC restart, live migration) and flag links that are saturated
 against a provisioned bandwidth budget.
 """
+from __future__ import annotations
 import logging
 import time
 
