@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pre-allocated memory pool for object reuse to reduce allocation overhead."""
+from __future__ import annotations
 from typing import List, Any, Callable
 
 class MemoryPool:
