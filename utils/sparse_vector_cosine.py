@@ -5,6 +5,7 @@ wastes memory once dimensions grow past a few thousand.  This helper walks
 the smaller map only and skips zero entries entirely.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import Dict, Mapping
