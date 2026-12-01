@@ -4,6 +4,7 @@ A live migration moves a running guest between hosts while it keeps executing.
 Tracking the dirty page convergence tells an operator whether the migration
 will finish or stall indefinitely.
 """
+from __future__ import annotations
 from dataclasses import dataclass, field
 import logging
 
