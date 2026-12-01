@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Simple string template engine with variable substitution."""
+from __future__ import annotations
 import re
 from typing import Any, Dict
 
