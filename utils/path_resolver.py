@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """File path resolution utility for consistent path handling."""
+from __future__ import annotations
 import os
 from typing import List, Optional
 
