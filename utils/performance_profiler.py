@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
+"""Utility module performance profiler."""
+
 import shlex
 """Profile VM performance characteristics."""
 import subprocess as sp, json, time, statistics, logging
