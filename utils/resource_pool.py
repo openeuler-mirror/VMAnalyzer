@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generic resource pool management with checkout/checkin."""
+from __future__ import annotations
 import threading
 from typing import Any, Callable, List
 
