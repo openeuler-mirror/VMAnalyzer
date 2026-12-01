@@ -5,6 +5,7 @@ by an ID pattern restores per-session ordering for incident forensics
 without requiring structured logging.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Iterable, List, Optional
