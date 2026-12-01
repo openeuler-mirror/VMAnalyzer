@@ -5,6 +5,7 @@ independently and sweeping both pointers reveals how many rooms would be
 required at the busiest moment, using two sorted arrays instead of events.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
