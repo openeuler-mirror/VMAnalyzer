@@ -5,6 +5,7 @@ filesystems on hypervisors.  This planner selects survivors and reports the
 bytes that can be reclaimed.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
