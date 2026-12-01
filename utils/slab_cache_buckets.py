@@ -5,6 +5,7 @@ uniform slabs serve many allocation sizes.  The module groups requests into
 buckets and reports the internal waste introduced by that rounding.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Sequence
 
