@@ -5,6 +5,7 @@ off-by-100 errors that are hard to spot in reviews.  Explicit helpers make
 the intended form obvious at every call site.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Optional
 
