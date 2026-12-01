@@ -5,6 +5,7 @@ guest RAM and observed RSS, the helper derives a per-guest overhead factor
 that is far more realistic than a fixed constant.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
