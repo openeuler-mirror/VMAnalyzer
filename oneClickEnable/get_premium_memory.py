@@ -1,6 +1,7 @@
 # coding: utf-8
 """Helper providing common virtual-machine maintenance actions."""
 
+from __future__ import annotations
 import libvirt
 import libvirt_qemu
 import json
