@@ -1,5 +1,6 @@
 """Provide summarise latency distributions with quantiles and moments for the VM analyzer toolkit."""
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
