@@ -5,6 +5,7 @@ a shared outage.  Full jitter or decorrelated jitter spreads the load and
 dramatically reduces the thundering herd on recovery.
 """
 
+from __future__ import annotations
 import logging
 import random
 from typing import List
