@@ -11,6 +11,8 @@
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 #######################################################################################
+"""Utility module config."""
+
 REDIS_DATABASE_CONFIG = {
     'host': 'localhost',
     'port': 6379,
