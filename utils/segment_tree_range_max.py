@@ -6,6 +6,7 @@ internal nodes hold the maximum of their children, so updates walk upward
 while queries combine O(log n) canonical nodes.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Sequence
 
