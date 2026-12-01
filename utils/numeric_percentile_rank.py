@@ -5,6 +5,7 @@ which is the right question when comparing one VM against its peers
 without assuming a normal distribution.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Sequence
 
