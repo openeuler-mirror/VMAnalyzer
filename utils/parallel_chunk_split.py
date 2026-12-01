@@ -5,6 +5,7 @@ Weighted splitting by estimated cost keeps wall-clock time roughly even
 across workers.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Sequence, Tuple
 
