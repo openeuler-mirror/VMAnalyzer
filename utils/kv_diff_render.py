@@ -5,6 +5,7 @@ stable, readable diff output works better than raw dict printing because it
 shows additions, removals and changes separately.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
