@@ -5,6 +5,7 @@ pairs.  Merging them gives both the real footprint and a canonical form
 for equality checks between hosts.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
