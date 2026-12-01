@@ -5,6 +5,7 @@ documentation uses USER_HZ ticks.  Converting explicitly keeps timing
 comparisons compatible with values reported in /proc.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
