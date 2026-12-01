@@ -5,6 +5,7 @@ by a lightweight token mask gives reliable frequency counts without a
 clustering library or a trained model.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Iterable, List
