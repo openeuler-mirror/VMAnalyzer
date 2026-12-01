@@ -5,6 +5,7 @@ rescanning the whole graph every tick.  Tracking dependents per completed
 task keeps readiness checks proportional to the affected tasks.
 """
 
+from __future__ import annotations
 import heapq
 import logging
 from typing import Dict, Iterable, List, Set, Tuple
