@@ -5,6 +5,7 @@ of one node per character.  This module exposes insertion and the longest
 common prefix scan used when compressing routing tables or file paths.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
