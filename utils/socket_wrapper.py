@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Socket wrapper with automatic reconnection and retry."""
+from __future__ import annotations
 import socket
 import time
 from typing import Optional
