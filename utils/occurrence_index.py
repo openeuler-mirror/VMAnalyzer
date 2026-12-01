@@ -5,6 +5,7 @@ in a captured buffer.  A single pass builds the index so repeated lookups
 over the same payload stay cheap.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Sequence
 
