@@ -5,6 +5,7 @@ coordinate and applying start-before-end tie breaking yields the point of
 greatest concurrency, which is the classic resource pressure question.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
