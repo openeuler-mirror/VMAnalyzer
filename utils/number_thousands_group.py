@@ -5,6 +5,7 @@ strings.  Grouping by thousands with an explicit separator makes values
 verifiable at a glance without changing their numeric meaning.
 """
 
+from __future__ import annotations
 import logging
 from typing import Optional
 
