@@ -5,6 +5,7 @@ above the steady state.  Trimming a fixed fraction from both tails gives a
 robust central value without requiring a full histogram.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List
 
