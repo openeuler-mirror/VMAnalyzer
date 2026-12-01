@@ -5,6 +5,7 @@ them on disk.  Detecting cycles offline prevents recursive copy jobs from
 spinning forever when the reported graph is malformed.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Optional
 
