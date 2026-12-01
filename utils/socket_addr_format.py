@@ -5,6 +5,7 @@ ambiguous strings that clients cannot parse back.  This helper applies the
 bracketed IPv6 convention consistently.
 """
 
+from __future__ import annotations
 import logging
 import ipaddress
 from typing import Optional, Tuple
