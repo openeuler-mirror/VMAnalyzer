@@ -6,6 +6,7 @@ the marker keeps downstream parsers from treating the leading key as
 unknown and from emitting misleading "missing key" diagnostics.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Optional
 
