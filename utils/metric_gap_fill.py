@@ -5,6 +5,7 @@ Only interior gaps shorter than a threshold are filled, so genuine data
 loss remains visible instead of being masked by interpolation.
 """
 
+from __future__ import annotations
 import logging
 from typing import List, Optional, Sequence
 
