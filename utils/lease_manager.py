@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Time-based resource lease management."""
+from __future__ import annotations
 import time
 from typing import Dict, List, Optional
 
