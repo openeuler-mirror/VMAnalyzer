@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Classify alert severity levels based on metric thresholds."""
+from __future__ import annotations
 from typing import Optional
 
 class SeverityClassifier:
