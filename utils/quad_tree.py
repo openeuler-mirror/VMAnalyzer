@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Quad tree for 2D spatial data indexing."""
+from __future__ import annotations
 from typing import Any, List, Tuple
 
 class QuadTree:
