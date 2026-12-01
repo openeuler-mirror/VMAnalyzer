@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pattern matching for metric value sequences."""
+from __future__ import annotations
 from typing import List, Optional
 
 class PatternMatcher:
