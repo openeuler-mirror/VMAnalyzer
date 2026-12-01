@@ -5,6 +5,7 @@ them into nested dicts makes the payload directly serialisable and lets
 report templates address fields without string splitting.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Tuple
 
