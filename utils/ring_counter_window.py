@@ -5,6 +5,7 @@ Bounded memory matters in a long running agent, so the window keeps exactly
 gives a monotonic approximation of rates without unbounded growth.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import List
