@@ -5,6 +5,7 @@ not on the total guest size.  The estimate helps decide whether post-copy
 or a longer convergence window is required.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Optional
 
