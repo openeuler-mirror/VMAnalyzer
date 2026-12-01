@@ -5,6 +5,7 @@ conflicting pair: for each reservation only the following ones whose start is
 before its end need checking.  Summary helpers count conflicts per resource.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Tuple
 
