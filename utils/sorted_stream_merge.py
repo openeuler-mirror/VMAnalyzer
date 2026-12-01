@@ -5,6 +5,7 @@ incrementally keeps memory proportional to the number of streams rather
 than to the total row count.
 """
 
+from __future__ import annotations
 import heapq
 import logging
 from typing import Iterable, Iterator, List, TypeVar
