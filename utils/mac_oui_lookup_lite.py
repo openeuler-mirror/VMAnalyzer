@@ -5,6 +5,7 @@ single normaliser plus OUI extraction lets asset grouping work without an
 external IEEE database dump.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Iterable, Optional
