@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Resource tagging system for categorizing VMs by metadata labels."""
+from __future__ import annotations
 import json
 import os
 from typing import Dict, List, Set, Optional
