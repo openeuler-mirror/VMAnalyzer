@@ -5,6 +5,7 @@ values alive.  Combining both bounds keeps the footprint predictable for
 per-VM metadata that changes slowly but must not outlive its freshness.
 """
 
+from __future__ import annotations
 import logging
 import time
 from collections import OrderedDict
