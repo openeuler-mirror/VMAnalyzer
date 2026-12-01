@@ -5,6 +5,7 @@ documented counters plus a derived busy percentage.  Handling kernels that
 expose fewer fields keeps the parser usable across versions.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List
 
