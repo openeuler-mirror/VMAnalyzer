@@ -5,6 +5,7 @@ one usually means the file is a license header or commented-out code.
 Both signals are useful when triaging unfamiliar modules during a review.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, Optional, Sequence
 
