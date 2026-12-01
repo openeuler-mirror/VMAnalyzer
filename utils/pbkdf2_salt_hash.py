@@ -1,4 +1,5 @@
 """PBKDF2 password hashing and stored credential formatting."""
+from __future__ import annotations
 import hashlib
 import logging
 import os
