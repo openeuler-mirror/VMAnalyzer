@@ -5,6 +5,7 @@ module extracts the prerequisite graph, produces a duration-ordered view for
 chart rendering, and reports simple aggregate statistics.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Sequence, Set, Tuple
 
