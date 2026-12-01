@@ -3,6 +3,7 @@
 Counts fine grained ticks and fires once every interval worth of ticks, which
 avoids drift when no wall clock is available.
 """
+from __future__ import annotations
 from dataclasses import dataclass
 
 
