@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Metric normalization utility for scaling VM performance data to standard ranges."""
+from __future__ import annotations
 import math
 from typing import Dict, List, Optional, Tuple
 
