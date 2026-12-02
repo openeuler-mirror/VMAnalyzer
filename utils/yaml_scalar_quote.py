@@ -5,6 +5,7 @@ YAML parser reads them unquoted.  Detecting those ambiguous cases before
 emission keeps generated manifests faithful to the source data.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Iterable, List
