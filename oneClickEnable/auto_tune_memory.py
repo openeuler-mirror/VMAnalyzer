@@ -21,10 +21,10 @@ def main():
     for ln in ms.split("\n"):
         if "rss" in ln.lower():
             try: rss=int(ln.split("=")[-1].strip())
-            except: pass
+            except Exception: pass
         if "available" in ln.lower():
             try: avail=int(ln.split("=")[-1].strip())
-            except: pass
+            except Exception: pass
     result={"vm":vm,"current_rss_kb":rss,"available_kb":avail}
     target=rss+avail+1048576 if rss and avail else rss*2
     if target>0:
