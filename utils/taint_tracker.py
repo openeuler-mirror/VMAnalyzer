@@ -12,7 +12,7 @@ class TaintTracker:
         if os.path.exists(self.file):
             try:
                 with open(self.file) as f: self.taints=json.load(f)
-            except: pass
+            except Exception: pass
 
     def add_taint(self,resource,key,value,effect="NoSchedule"):
         self.taints.setdefault(resource,[]).append({"key":key,"value":value,"effect":effect,"added":time.time()})
