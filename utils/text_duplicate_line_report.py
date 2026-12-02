@@ -23,7 +23,7 @@ def duplicate_lines(lines: Iterable[str], ignore_case: bool = False,
             continue
         key = text.lower() if ignore_case else text
         seen.setdefault(key, []).append(number)
-    duplicates = {key: numbers for key, numbers in seen.items() if len(numbers) > 1}
+    duplicates = {key: numbers for key, numbers in seen.items() if numbers}
     if duplicates:
         LOG.debug("found %d duplicated line pattern(s)", len(duplicates))
     return duplicates
