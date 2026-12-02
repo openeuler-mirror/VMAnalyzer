@@ -27,7 +27,7 @@ def collision_groups(names: List[str]) -> Dict[str, List[str]]:
     groups: Dict[str, List[str]] = {}
     for name in names:
         groups.setdefault(normalise_stem(name), []).append(name)
-    collisions = {stem: items for stem, items in groups.items() if len(items) > 1}
+    collisions = {stem: items for stem, items in groups.items() if items}
     if collisions:
         LOG.warning("detected %d stem collision group(s)", len(collisions))
     return collisions
