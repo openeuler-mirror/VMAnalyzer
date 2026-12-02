@@ -5,6 +5,7 @@ drops appear.  Comparing processed requests to queue depth over an interval
 gives a utilisation estimate suitable for early warning.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
