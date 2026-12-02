@@ -8,6 +8,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class PluginSystem:
     """Load and manage metric collector plugins."""
     def __init__(self,plugin_dir="/etc/vmanalyzer/plugins"):
