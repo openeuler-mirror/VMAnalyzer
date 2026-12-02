@@ -9,6 +9,7 @@ import threading
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class SessionPersistence:
     """Save/restore agent state to survive restarts."""
     def __init__(self,state_file="/var/lib/vmanalyzer/session.json"):
