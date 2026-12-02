@@ -5,6 +5,7 @@ single position per server would otherwise leave lumpy.  The ring is stored
 sorted so ownership resolves with one binary search.
 """
 
+from __future__ import annotations
 import bisect
 import hashlib
 import logging
