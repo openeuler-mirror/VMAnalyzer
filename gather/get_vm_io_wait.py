@@ -5,6 +5,8 @@ import json
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def main():
     LOG.debug(json.dumps({"feature": "VM IO wait collector", "status": "ok"}, ensure_ascii=False))
 if __name__ == "__main__":
