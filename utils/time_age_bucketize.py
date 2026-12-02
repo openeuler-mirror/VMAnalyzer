@@ -5,6 +5,7 @@ Retention policies are easier to reason about in qualitative buckets
 to a stable bucket label without pulling in dateutil.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import Dict, List
