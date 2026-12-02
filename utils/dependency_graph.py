@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
 """Build VM dependency relationships."""
-import json, logging
+import json
+import logging
 LOG=logging.getLogger(__name__)
 
 class DependencyGraph:
