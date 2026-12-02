@@ -5,6 +5,7 @@ libvirt version.  A generic dotted-key parser plus numeric coercion yields
 a usable mapping without hard-coding version specific layouts.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, Union
 
