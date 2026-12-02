@@ -17,7 +17,7 @@ for vm in (sp.run("virsh list --name|grep -v ^$|grep -v ^-$",shell=True,capture_
             aff="N/A"
             try:
                 with open(f"/proc/irq/{irq}/smp_affinity_list") as f: aff=f.read().strip()
-            except: pass
+            except Exception: pass
             irqs[irq]={"affinity":aff}
     d["irqs"][vm]=irqs
 LOG.debug(json.dumps(d,indent=2))
