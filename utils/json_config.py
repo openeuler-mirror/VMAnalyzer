@@ -35,13 +35,13 @@ DEFAULT_CONFIG_PATHS = [
 def load_json_config(path=None):
     """
     Load configuration from a JSON file.
-    
+
     Args:
         path: Path to JSON config file. If None, searches default locations.
-        
+
     Returns:
         dict: Configuration dictionary
-        
+
     Raises:
         FileNotFoundError: If no config file found and path is None
         json.JSONDecodeError: If JSON is invalid
@@ -49,23 +49,23 @@ def load_json_config(path=None):
     if path:
         with open(path, 'r', encoding='utf-8') as f:
             return json.load(f)
-    
+
     for config_path in DEFAULT_CONFIG_PATHS:
         if os.path.exists(config_path):
             logger.info(f"Loading configuration from {config_path}")
             with open(config_path, 'r', encoding='utf-8') as f:
                 return json.load(f)
-    
+
     raise FileNotFoundError("No configuration file found in default locations")
 
 
 def merge_with_defaults(json_config):
     """
     Merge JSON configuration with default values.
-    
+
     Args:
         json_config: Configuration loaded from JSON
-        
+
     Returns:
         dict: Merged configuration
     """
@@ -95,7 +95,7 @@ def merge_with_defaults(json_config):
             'format': '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
         }
     }
-    
+
     def deep_merge(base, override):
         """Deep merge two dictionaries."""
         result = base.copy()
@@ -105,22 +105,22 @@ def merge_with_defaults(json_config):
             else:
                 result[key] = value
         return result
-    
+
     return deep_merge(defaults, json_config)
 
 
 def validate_config(config):
     """
     Validate configuration values.
-    
+
     Args:
         config: Configuration dictionary
-        
+
     Returns:
         tuple: (is_valid, error_message)
     """
     errors = []
-    
+
     # Validate Redis configuration
     if 'redis' in config:
         redis_config = config['redis']
@@ -128,7 +128,7 @@ def validate_config(config):
             port = redis_config['port']
             if not isinstance(port, int) or port < 1 or port > 65535:
                 errors.append("Redis port must be an integer between 1 and 65535")
-    
+
     # Validate collection interval
     if 'collection' in config:
         coll_config = config['collection']
@@ -136,14 +136,14 @@ def validate_config(config):
             interval = coll_config['interval']
             if not isinstance(interval, (int, float)) or interval < 0.1:
                 errors.append("Collection interval must be at least 0.1 seconds")
-    
+
     # Validate thresholds
     if 'thresholds' in config:
         thresholds = config['thresholds']
         for key, value in thresholds.items():
             if 'usage' in key and (not isinstance(value, (int, float)) or value < 0 or value > 100):
                 errors.append(f"{key} must be a percentage between 0 and 100")
-    
+
     if errors:
         return False, "; ".join(errors)
     return True, None
@@ -153,12 +153,12 @@ class ConfigManager:
     """
     Configuration manager that supports both JSON and Python config files.
     """
-    
+
     def __init__(self, config_path=None):
         self.config = {}
         self.config_path = config_path
         self._load_config()
-    
+
     def _load_config(self):
         """Load configuration from available sources."""
         # Try JSON config first
@@ -174,7 +174,7 @@ class ConfigManager:
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in config file: {e}")
             self.config = merge_with_defaults({})
-    
+
     def get(self, key, default=None):
         """Get configuration value by key (supports dot notation)."""
         keys = key.split('.')
@@ -185,19 +185,19 @@ class ConfigManager:
             else:
                 return default
         return value
-    
+
     def get_redis_config(self):
         """Get Redis configuration."""
         return self.config.get('redis', {})
-    
+
     def get_collection_config(self):
         """Get collection configuration."""
         return self.config.get('collection', {})
-    
+
     def get_thresholds(self):
         """Get alert thresholds."""
         return self.config.get('thresholds', {})
-    
+
     def get_retention_seconds(self):
         """Get data retention time in seconds."""
         retention = self.config.get('retention', {})
