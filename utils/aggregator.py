@@ -5,7 +5,7 @@
 """Time-window aggregation for collected stat samples."""
 
 
-class WindowAggregator(object):
+class WindowAggregator:
     """Group samples into fixed-size time windows and aggregate them."""
 
     def __init__(self, window_seconds, value_key, time_key):
