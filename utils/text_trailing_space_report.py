@@ -5,6 +5,7 @@ Reporting the offset makes automated cleanup safe because the caller can
 rewrite precisely the flagged positions.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Tuple
 
