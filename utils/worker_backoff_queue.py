@@ -5,6 +5,7 @@ of the hot path while preserving their order per attempt level and keeping
 the worker pool responsive.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import Dict, List, Tuple
