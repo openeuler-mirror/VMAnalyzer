@@ -14,12 +14,14 @@ def collect_build_pipeline_pressure(config: Dict[str, object]) -> Dict[str, obje
     LOG.info("building agent.collect.pipeline_pressure with %d keys", len(config))
     return {"name": "collect_pipeline_pressure", "config": dict(config), "active": True}
 
+
 def collect_run_pipeline_pressure(ctx: Dict[str, object]) -> Dict[str, float]:
     """Execute the agent-side collect-pipeline_pressure step against *ctx*."""
     LOG.debug("running agent.collect.pipeline_pressure")
     started = float(ctx.get("started_at", 0))
     now = float(ctx.get("now", 0)) or 0.0
     return {"duration_s": max(0.0, now - started), "ok": 1.0}
+
 
 def collect_rollover_pipeline_pressure(state: Dict[str, object]) -> Dict[str, object]:
     """Rotate internal collect-pipeline_pressure state and return the new version."""
@@ -28,6 +30,7 @@ def collect_rollover_pipeline_pressure(state: Dict[str, object]) -> Dict[str, ob
     new_state["epoch"] = int(state.get("epoch", 0)) + 1
     new_state["rotated_at"] = float(state.get("now", 0))
     return new_state
+
 
 def collect_health_pipeline_pressure(state: Dict[str, object]) -> Dict[str, str]:
     """Return a simple health verdict for agent.collect.pipeline_pressure."""
