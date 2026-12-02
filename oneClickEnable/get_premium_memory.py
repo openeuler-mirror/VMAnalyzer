@@ -38,7 +38,7 @@ class QgaMemoryStatus:
     def get_vm_domain(self, vm_name: str) -> libvirt.virDomain:
         if vm_name in self.domains:
             return self.domains[vm_name]
-        
+
         try:
             dom = self.conn.lookupByName(vm_name)
             self.domains[vm_name] = dom
@@ -75,7 +75,7 @@ class QgaMemoryStatus:
             if "return" not in output_json:
                 raise RuntimeError("Operation message")
 
-            memory_raw = output_json["return"]           
+            memory_raw = output_json["return"]
             total = memory_raw.get("total", 0)
             available = memory_raw.get("available", 0)
             memory_info = {
