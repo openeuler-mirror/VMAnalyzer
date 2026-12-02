@@ -29,7 +29,7 @@ def pluralize(word, count=2):
         return text
     if lower in _IRREGULAR:
         return _match_case(text, _IRREGULAR[lower])
-    if lower.endswith("y") and len(lower) > 1 and lower[-2] not in "aeiou":
+    if lower.endswith("y") and lower and lower[-2] not in "aeiou":
         return text[:-1] + "ies"
     if lower.endswith(("s", "x", "z", "ch", "sh")):
         return text + "es"
