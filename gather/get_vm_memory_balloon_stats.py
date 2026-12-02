@@ -15,6 +15,6 @@ for vm in (SP("virsh list --name|grep -v ^$|grep -v ^-$").split()):
         if "=" in ln:
             k,v=ln.split("=",1)
             try:s[k.strip()]=int(v.strip())
-            except:s[k.strip()]=v.strip()
+            except Exception:s[k.strip()]=v.strip()
     d["vms"][vm]=s
 LOG.debug(json.dumps(d,indent=2))
