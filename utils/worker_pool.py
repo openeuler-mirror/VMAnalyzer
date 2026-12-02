@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Simple worker thread pool for parallel task execution."""
+from __future__ import annotations
 import threading
 import queue
 from typing import Callable, List
