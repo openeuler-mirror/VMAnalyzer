@@ -5,6 +5,7 @@ trees attach under larger ones and lookups flatten their paths, giving an
 effectively constant amortised cost per operation.
 """
 
+from __future__ import annotations
 import logging
 from typing import List
 
