@@ -25,8 +25,8 @@ class VMAnalyzer:
     def parse_fsinfo(self, raw_fsinfo: List[tuple]) -> List[Dict]:
         parsed_fs_list = []
         for fs in raw_fsinfo:
-            volume_name = fs[0] if len(fs) > 0 else "Unknown"
-            volume_uuid_path = fs[1] if len(fs) > 1 else ""
+            volume_name = fs[0] if fs else "Unknown"
+            volume_uuid_path = fs[1] if fs else ""
             fs_type = fs[2] if len(fs) > 2 else "Unknown"
             device = fs[3][0] if len(fs) > 3 and fs[3] else "Unknown"
             parsed_fs = {
