@@ -89,7 +89,7 @@ class VMDomainMonitor:
             if not line:
                 continue
             parts = line.split(maxsplit=3)
-            type_val = parts[0] if len(parts)>=1 else ""
+            type_val = parts[0] if parts else ""
             device_val = parts[1] if len(parts)>=2 else ""
             target_val = parts[2] if len(parts)>=3 else ""
             source_val = parts[3] if len(parts)>=4 else ""
@@ -128,10 +128,10 @@ class VMDomainMonitor:
                             val = int(val) if val.isdigit() else val
                         except ValueError as e:
                             LOG_ERROR(f"转换块设备数值失败：{key}={val}，Error：{e}")
-                        unit = val_parts[1] if len(val_parts) > 1 else ""
+                        unit = val_parts[1] if val_parts else ""
                     info[key] = {
                         "value": int(val_parts[0]) if val_parts[0].isdigit() else val_parts[0],
-                        "unit": val_parts[1] if len(val_parts) > 1 else ""
+                        "unit": val_parts[1] if val_parts else ""
                     }
             blk_info[target] = info
         return blk_info
@@ -176,7 +176,7 @@ class VMDomainMonitor:
             if not line:
                 continue
             parts = line.split(maxsplit=3)
-            if_name = parts[0] if len(parts)>=1 else ""
+            if_name = parts[0] if parts else ""
             mac = parts[1] if len(parts)>=2 else ""
             protocol = parts[2] if len(parts)>=3 else ""
             address = parts[3] if len(parts)>=4 else ""
