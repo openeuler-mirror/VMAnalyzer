@@ -33,7 +33,7 @@ def retry(func):
             try:
                 return func(*args, **kwargs)
             except Exception as e:
-                vm_name = args[1].name() if len(args) > 1 else "unknown"
+                vm_name = args[1].name() if args else "unknown"
                 if i < retries - 1:
                     logging.warning(f"[RETRY {i+1}/3] VM {vm_name} 执行 {func.__name__} 失败，重试中...")
                     time.sleep(1)
@@ -225,7 +225,7 @@ class VMStatsCollector:
                     context.setContextNode(device)
                     res = context.xpathEval('@type')
 
-                    if res is None or len(res) == 0:
+                    if res is None or not res:
                         dev_type = ''
                     else:
                         dev_type = res[0].content
@@ -234,7 +234,7 @@ class VMStatsCollector:
 
                         res = context.xpathEval('target/@dev')
 
-                        if res is None or len(res) == 0:
+                        if res is None or not res:
                             target_dev = ''
                         else:
                             target_dev = res[0].content
