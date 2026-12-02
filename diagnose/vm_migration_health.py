@@ -16,6 +16,6 @@ def diagnose():
         if "<graphics type=" in xml: issues.append("check_graphics_config")
         cached=sp.run("virsh domblklist %s --details|grep -c none" % vm,shell=True,capture_output=True,text=True).stdout.strip()
         if cached and cached!="0": issues.append("disk_cache_none")
-        d["vms"][vm]={"migratable":len(issues)==0,"issues":issues,"vcpus":sp.run("virsh vcpucount %s --active" % vm,shell=True,capture_output=True,text=True).stdout.strip()}
+        d["vms"][vm]={"migratable":not issues,"issues":issues,"vcpus":sp.run("virsh vcpucount %s --active" % vm,shell=True,capture_output=True,text=True).stdout.strip()}
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": diagnose()
