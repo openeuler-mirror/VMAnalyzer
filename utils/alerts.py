@@ -9,7 +9,7 @@ WARNING = "warning"
 ERROR = "error"
 
 
-class Alert(object):
+class Alert:
     """A single alert raised for a metric anomaly."""
 
     def __init__(self, level, name, message, value=None, threshold=None):
@@ -29,7 +29,7 @@ class Alert(object):
         }
 
 
-class AlertRule(object):
+class AlertRule:
     """A rule that raises an alert when value crosses a threshold."""
 
     def __init__(self, name, threshold, level=WARNING, message=None):
