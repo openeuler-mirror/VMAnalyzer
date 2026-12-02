@@ -11,5 +11,5 @@ d={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"devices":{}}
 for dev in glob.glob("/sys/block/*/queue/scheduler"):
     try:
         with open(dev) as f: d["devices"][dev.split("/")[3]]=f.read().strip()
-    except: pass
+    except Exception: pass
 LOG.debug(json.dumps(d,indent=2))
