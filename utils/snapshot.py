@@ -7,7 +7,7 @@
 import time
 
 
-class Snapshot(object):
+class Snapshot:
     """A timestamped snapshot of a stats mapping."""
 
     def __init__(self, data, timestamp=None):
