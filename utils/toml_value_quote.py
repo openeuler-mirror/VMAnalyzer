@@ -5,6 +5,7 @@ spaces, which TOML parsers reject or misread.  This helper chooses between
 basic, literal and multi-line quoting based on the content.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Union
 
