@@ -36,7 +36,7 @@ class SLAMonitor:
         if os.path.exists(self.file):
             try:
                 with open(self.file) as f: return json.load(f)
-            except: return {}
+            except Exception: return {}
         return {}
 
     def _save(self):
