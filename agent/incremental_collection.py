@@ -6,6 +6,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class IncrementalCollector:
     """Track changes to reduce redundant data collection."""
     def __init__(self,threshold_pct=5):
