@@ -9,12 +9,15 @@ import sys
 import shlex
 
 LOG = logging.getLogger(__name__)
+
+
 def _collect() -> Dict[str, Any]:
     """Collect filesystem-level metrics."""
     out: Dict[str, Any] = {}
     with open("/proc/mounts", "r", encoding="utf-8") as fh:
         out["mounts"] = [ln.strip() for ln in fh if ln.strip()]
     return out
+
 
 def diagnose() -> Dict[str, Any]:
     """Return a JSON-serialisable diagnosis result."""
