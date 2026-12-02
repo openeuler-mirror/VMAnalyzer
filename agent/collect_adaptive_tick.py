@@ -14,12 +14,14 @@ def collect_build_adaptive_tick(config: Dict[str, object]) -> Dict[str, object]:
     LOG.info("building agent.collect.adaptive_tick with %d keys", len(config))
     return {"name": "collect_adaptive_tick", "config": dict(config), "active": True}
 
+
 def collect_run_adaptive_tick(ctx: Dict[str, object]) -> Dict[str, float]:
     """Execute the agent-side collect-adaptive_tick step against *ctx*."""
     LOG.debug("running agent.collect.adaptive_tick")
     started = float(ctx.get("started_at", 0))
     now = float(ctx.get("now", 0)) or 0.0
     return {"duration_s": max(0.0, now - started), "ok": 1.0}
+
 
 def collect_rollover_adaptive_tick(state: Dict[str, object]) -> Dict[str, object]:
     """Rotate internal collect-adaptive_tick state and return the new version."""
@@ -28,6 +30,7 @@ def collect_rollover_adaptive_tick(state: Dict[str, object]) -> Dict[str, object
     new_state["epoch"] = int(state.get("epoch", 0)) + 1
     new_state["rotated_at"] = float(state.get("now", 0))
     return new_state
+
 
 def collect_health_adaptive_tick(state: Dict[str, object]) -> Dict[str, str]:
     """Return a simple health verdict for agent.collect.adaptive_tick."""
