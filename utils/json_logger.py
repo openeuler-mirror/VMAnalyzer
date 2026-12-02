@@ -4,8 +4,8 @@
 
 def get_json_formatter():
     """Get a JSON log formatter"""
-    import json, logging
-    
+    import json
+    import logging
     class JsonFormatter(logging.Formatter):
         def format(self, record):
             log_entry = {
