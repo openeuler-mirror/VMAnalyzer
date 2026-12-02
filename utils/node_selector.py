@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
 """Select optimal host node based on criteria."""
-import statistics, logging
+import statistics
+import logging
 LOG=logging.getLogger(__name__)
 
 class NodeSelector:
