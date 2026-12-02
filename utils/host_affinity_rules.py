@@ -12,7 +12,7 @@ class HostAffinityRules:
         if os.path.exists(self.file):
             try:
                 with open(self.file) as f: self.rules=json.load(f)
-            except: self.rules={}
+            except Exception: self.rules={}
 
     def add_affinity(self,vm_a,vm_b,policy="together"):
         self.rules.setdefault("affinity",{})[f"{vm_a}:{vm_b}"]={"type":"affinity","policy":policy}
