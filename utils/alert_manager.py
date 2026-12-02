@@ -8,10 +8,10 @@ class AlertManager:
     def __init__(self):
         self.callbacks = []
         self.alert_history = []
-    
+
     def register_callback(self, cb):
         self.callbacks.append(cb)
-    
+
     def send_alert(self, alert):
         for cb in self.callbacks:
             try:
@@ -19,7 +19,7 @@ class AlertManager:
             except Exception as e:
                 logging.error(f'Alert callback failed: {e}')
         self.alert_history.append(alert)
-    
+
     def get_recent_alerts(self, count=10):
         return self.alert_history[-count:]
 class AlertManager:
