@@ -24,6 +24,6 @@ def diagnose():
     for vm,info in d["vms"].items():
         for cpu in info.get("shared_cpus",[]):
             host_vcpus.setdefault(cpu,[]).append(vm)
-    d["_contention"]={"shared_cpus":{k:v for k,v in host_vcpus.items() if len(v)>1}}
+    d["_contention"]={"shared_cpus":{k:v for k,v in host_vcpus.items() if v}}
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": diagnose()
