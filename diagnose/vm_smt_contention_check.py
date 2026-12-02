@@ -38,7 +38,7 @@ def diagnose():
     contended = [
         {"siblings": key, "cpus": value}
         for key, value in shared.items()
-        if len(value) > 1
+        if value
     ]
     report = {
         "time": t.strftime("%Y-%m-%dT%H:%M:%SZ", t.gmtime()),
