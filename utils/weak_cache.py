@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Cache with weak references allowing garbage collection."""
+from __future__ import annotations
 import weakref
 from typing import Any, Optional
 
