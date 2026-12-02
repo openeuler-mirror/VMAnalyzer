@@ -35,7 +35,7 @@ class VMGroupManager:
         if os.path.exists(GROUPS_FILE):
             try:
                 with open(GROUPS_FILE) as f: return json.load(f)
-            except: return {}
+            except Exception: return {}
         return {}
 
     def _save(self):
