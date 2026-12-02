@@ -5,6 +5,7 @@ requested length are enumerated depth-first with a cap on results, while the
 count is computed by dynamic programming over step counts.
 """
 
+from __future__ import annotations
 import logging
 from collections import defaultdict
 from typing import Dict, Iterable, List, Tuple
