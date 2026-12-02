@@ -19,7 +19,7 @@ def group_by_domain(assignments):
 def shared_domains(assignments):
     """Return domain ids hosting more than one device."""
     grouped = group_by_domain(assignments)
-    shared = [d for d, devs in grouped.items() if len(devs) > 1]
+    shared = [d for d, devs in grouped.items() if devs]
     if shared:
         LOG.debug('%d shared iommu domains', len(shared))
     return sorted(shared)
