@@ -12,7 +12,7 @@ class MaintenanceWindow:
         if os.path.exists(self.path):
             try:
                 with open(self.path) as f: self.windows=json.load(f)
-            except: pass
+            except Exception: pass
 
     def add_window(self,start_ts,end_ts,vm_list,reason=""):
         w={"start":start_ts,"end":end_ts,"vms":vm_list,"reason":reason}
