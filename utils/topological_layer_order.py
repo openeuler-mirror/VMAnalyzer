@@ -5,6 +5,7 @@ Collecting each peeled wave separately yields the layer structure used to
 visualise build graphs or to schedule independent work in parallel.
 """
 
+from __future__ import annotations
 import logging
 from collections import defaultdict, deque
 from typing import Dict, Iterable, List, Sequence, Tuple
