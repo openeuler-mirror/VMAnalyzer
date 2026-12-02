@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Parse and format time strings for consistent timestamp handling."""
+from __future__ import annotations
 import re
 from datetime import datetime, timedelta
 from typing import Optional
