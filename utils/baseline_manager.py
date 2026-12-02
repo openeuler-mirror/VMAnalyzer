@@ -11,7 +11,7 @@ class BaselineManager:
         if os.path.exists(path):
             try:
                 with open(path) as f: self.baselines=json.load(f)
-            except: pass
+            except Exception: pass
 
     def create_baseline(self,name,values):
         self.baselines[name]={"mean":statistics.mean(values),"stdev":statistics.stdev(values) if len(values)>1 else 0,"min":min(values),"max":max(values),"samples":len(values),"created":time.time()}
