@@ -34,7 +34,7 @@ def convert_to_percent(utilization):
     return new_util
 
 @six.add_metaclass(abc.ABCMeta)
-class VMAnalyzersView(object):
+class VMAnalyzersView:
     """Documentation for this component."""
     @abc.abstractmethod
     def output(self, vm_analyzers_info):
