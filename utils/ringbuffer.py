@@ -5,7 +5,7 @@
 """Fixed-size ring buffer for keeping a bounded history of samples."""
 
 
-class RingBuffer(object):
+class RingBuffer:
     """A circular buffer that overwrites the oldest entries when full."""
 
     def __init__(self, capacity):
