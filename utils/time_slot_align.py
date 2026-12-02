@@ -5,6 +5,7 @@ near-duplicate buckets at slot boundaries.  Aligning down to the slot start
 guarantees one bucket per slot regardless of arrival jitter.
 """
 
+from __future__ import annotations
 import logging
 from typing import List
 
