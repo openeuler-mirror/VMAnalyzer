@@ -16,6 +16,6 @@ def diagnose():
         if "<driver name=" in xml and "type=" in xml: findings.append("check_disk_driver")
         if "<seclabel" not in xml: findings.append("no_seclabel")
         if "container_allow" in xml: findings.append("loose_cgroup")
-        d["vms"][vm]={"findings":findings,"risk_count":len(findings),"secure":len(findings)==0}
+        d["vms"][vm]={"findings":findings,"risk_count":len(findings),"secure":not findings}
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": diagnose()
