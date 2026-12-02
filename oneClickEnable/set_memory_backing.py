@@ -76,5 +76,5 @@ class MemoryBackingSetter:
 if __name__ == "__main__":
     import sys
 
-    target = sys.argv[1] if len(sys.argv) > 1 else ""
+    target = sys.argv[1] if sys.argv else ""
     print(json.dumps(MemoryBackingSetter().audit(target), indent=2))
