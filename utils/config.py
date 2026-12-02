@@ -44,11 +44,11 @@ _config = None
 def reload_config():
     """Reload configuration file without restarting"""
     global _config_modified_time, _config
-    
+
     config_path = os.path.join(os.path.dirname(__file__), '..', 'config.py')
     if not os.path.exists(config_path):
         return None
-    
+
     mtime = os.path.getmtime(config_path)
     if mtime > _config_modified_time or _config is None:
         import config
@@ -56,5 +56,5 @@ def reload_config():
         _config = config
         _config_modified_time = mtime
         LOG.debug("Operation message")
-    
+
     return _config
