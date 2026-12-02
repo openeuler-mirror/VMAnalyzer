@@ -21,6 +21,6 @@ def diagnose():
         if "<on_reboot>destroy</on_reboot>" in xml: issues.append("reboot_destroy")
         # Check emulator path
         em=sp.run(f"virsh dominfo {shlex.quote(vm)}|grep Emulator",shell=True,capture_output=True,text=True).stdout.strip()
-        d["vms"][vm]={"issues":issues,"valid":len(issues)==0,"emulator":em.split(":")[-1].strip() if em else "N/A"}
+        d["vms"][vm]={"issues":issues,"valid":not issues,"emulator":em.split(":")[-1].strip() if em else "N/A"}
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": diagnose()
