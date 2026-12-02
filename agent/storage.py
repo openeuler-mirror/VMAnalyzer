@@ -25,7 +25,7 @@ import time
 import shlex
 
 @six.add_metaclass(abc.ABCMeta)
-class VMStatsStorage(object):
+class VMStatsStorage:
     """
     An abstract base class defining the interface for storing and retrieving
     virtual machine statistics information.
