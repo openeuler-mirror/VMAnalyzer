@@ -5,6 +5,7 @@ as "keep hourly for two days, daily for a month".  This module converts the
 tier description into sorted boundaries used by sweep jobs.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import Dict, List, Tuple
