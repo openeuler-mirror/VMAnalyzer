@@ -28,7 +28,7 @@ run = True
 
 
 @six.add_metaclass(abc.ABCMeta)
-class VMEventLoop(object):
+class VMEventLoop:
     """Documentation for this component."""
     def __init__(self, uri):
         self.__uri = uri
