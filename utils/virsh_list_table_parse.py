@@ -5,6 +5,7 @@ domain name.  Splitting on two or more spaces recovers the intended fields
 without depending on exact column offsets.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, Iterable, List
