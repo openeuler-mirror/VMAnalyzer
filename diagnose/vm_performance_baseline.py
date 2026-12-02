@@ -18,7 +18,7 @@ def diagnose():
             for ln in s.split("\n"):
                 if "cpu.time" in ln:
                     try: cpu_samples.append(int(ln.split("=")[-1])/1e6)
-                    except: pass
+                    except Exception: pass
             t.sleep(1)
         d["vms"][vm]={"cpu_samples":len(cpu_samples),"cpu_mean_ms":round(statistics.mean(cpu_samples),2) if cpu_samples else 0}
     LOG.debug(json.dumps(d,indent=2))
