@@ -18,6 +18,6 @@ for vm in (sp.run("virsh list --name|grep -v ^$|grep -v ^-$",shell=True,capture_
             tgt=disk.find("target"); dev=tgt.get("dev") if tgt is not None else "?"
             iotune=disk.find("iotune")
             disks[dev]={c.tag:c.text for c in iotune} if iotune is not None else {"throttled":False}
-    except: pass
+    except Exception: pass
     d["vms"][vm]=disks
 LOG.debug(json.dumps(d,indent=2))
