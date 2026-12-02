@@ -209,7 +209,7 @@ class VcpuPinningOptimizer:
 
 if __name__ == "__main__":
     optimizer = VcpuPinningOptimizer()
-    if len(sys.argv) > 1:
+    if sys.argv:
         vm_name = sys.argv[1]
         data = optimizer.pin_vm(vm_name)
     else:
