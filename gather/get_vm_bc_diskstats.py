@@ -91,10 +91,10 @@ class VMCollector:
         escaped_json = shlex.quote(json_param)
         cmd = f"virsh qemu-agent-command {escaped_vm_name} {escaped_json}"
         output = self.run_virsh_cmd(cmd)
-        
+
         if not output:
             return {"status": "failed", "data": {}, "error": "Command returned no output"}
-        
+
         try:
             resp = json.loads(output)
             if "return" in resp:
@@ -108,7 +108,7 @@ class VMCollector:
 
     def collect_single_vm_data(self, vm_name: str) -> Dict:
         LOG_INFO(f"\n===== 开始采集VM：{vm_name} =====")
-        
+
         get_diskstats = self.call_qga_interface(vm_name, "bc-guest-get-diskstats")
         vm_state = self.get_vm_state(vm_name)
         vm_data = {
@@ -129,12 +129,12 @@ class VMCollector:
         if not vm_names:
             LOG_ERROR("No virtual machines found")
             return
-        
+
         self.all_vms_data["vm_count"] = len(vm_names)
         # English comment for this block.
         running_vms = [name for name in vm_names]
         self.all_vms_data["running_vm_count"] = len(running_vms)
-        
+
         LOG_INFO(f"Found {len(vm_names)} virtual machines，including {len(running_vms)} 台running：{running_vms}")
 
         for vm_name in vm_names:
