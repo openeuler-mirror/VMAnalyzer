@@ -7,13 +7,17 @@ import shlex
 import typing
 
 LOG = logging.getLogger(__name__)
+
+
 async def register(*args: Any, **kwargs: Any) -> Any:
     """register endpoint"""
     reg[name] = endpoints
 
+
 async def lookup(*args: Any, **kwargs: Any) -> Any:
     """lookup by name"""
     return reg.get(name, [])
+
 
 async def unregister(*args: Any, **kwargs: Any) -> Any:
     """remove"""
