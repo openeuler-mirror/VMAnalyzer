@@ -48,14 +48,14 @@ def get_vm_network_drops(vm_name: str) -> Dict[str, Any]:
         "interfaces": [],
         "timestamp": None
     }
-    
+
     try:
         # English comment for this block.
         cmd_result = execute_cmd(["virsh", "domifstat", vm_name])
         if cmd_result["code"] != 0:
             result["error"] = cmd_result["stderr"]
             return result
-        
+
         iface_stats = {}
         for line in cmd_result["stdout"].split("\n"):
             parts = line.split()
@@ -63,37 +63,37 @@ def get_vm_network_drops(vm_name: str) -> Dict[str, Any]:
                 iface_name = parts[0]
                 metric = parts[1]
                 value = parts[2]
-                
+
                 if iface_name not in iface_stats:
                     iface_stats[iface_name] = {}
-                
+
                 # English comment for this block.
                 if "drop" in metric.lower() or "err" in metric.lower():
                     iface_stats[iface_name][metric] = value
-        
+
         for iface, stats in iface_stats.items():
             result["interfaces"].append({
                 "interface": iface,
                 "stats": stats
             })
-        
+
         from datetime import datetime
         result["timestamp"] = datetime.now().isoformat()
-        
+
     except Exception as e:
         result["error"] = str(e)
-    
+
     return result
 
 def main():
     """Documentation for this component."""
     vm_list = get_vm_list()
     results = []
-    
+
     for vm_name in vm_list:
         vm_stats = get_vm_network_drops(vm_name)
         results.append(vm_stats)
-    
+
     LOG.debug(json.dumps(results, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
