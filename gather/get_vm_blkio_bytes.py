@@ -9,6 +9,8 @@ import sys
 import shlex
 
 LOG = logging.getLogger(__name__)
+
+
 def _collect() -> Dict[str, Any]:
     """Collect blkio controller statistics."""
     out: Dict[str, Any] = {}
@@ -23,6 +25,7 @@ def _collect() -> Dict[str, Any]:
         else:
             out[path] = None
     return out
+
 
 def diagnose() -> Dict[str, Any]:
     """Return a JSON-serialisable diagnosis result."""
