@@ -5,6 +5,7 @@ produce ``//`` or lose the leading slash.  This helper normalises both
 sides while preserving an optional query string.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable
 
