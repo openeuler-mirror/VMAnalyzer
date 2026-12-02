@@ -5,6 +5,7 @@ Combining available memory, committed memory and a safety factor gives a
 stable low-water mark for the balloon controller.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict
 
