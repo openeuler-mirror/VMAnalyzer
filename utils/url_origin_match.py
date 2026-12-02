@@ -5,6 +5,7 @@ path differs.  Comparing the origin explicitly is clearer than prefix
 matching, which is vulnerable to ``evil-example.com`` lookalikes.
 """
 
+from __future__ import annotations
 import logging
 from typing import Optional, Tuple
 from urllib.parse import urlsplit
