@@ -7,6 +7,8 @@ import shlex
 import time as t
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def diagnose():
     d={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"vms":{}}
     host_cs=sp.run("cat /sys/devices/system/clocksource/clocksource0/current_clocksource 2>/dev/null",shell=True,capture_output=True,text=True).stdout.strip()
