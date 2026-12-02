@@ -5,6 +5,7 @@ useful for autocomplete style workloads where the set of candidate keys is
 known up front and repeated prefix walks are cheap.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterator, List, Optional
 
