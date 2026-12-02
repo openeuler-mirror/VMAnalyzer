@@ -5,7 +5,7 @@
 """Sliding window container for streaming stat samples."""
 
 
-class SlidingWindow(object):
+class SlidingWindow:
     """A bounded FIFO window that keeps the most recent N samples."""
 
     def __init__(self, size):
