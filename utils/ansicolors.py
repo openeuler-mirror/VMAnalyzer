@@ -34,7 +34,7 @@ def color_for_level(level):
     return _LEVEL_COLORS.get(level, "")
 
 
-class ColorPrinter(object):
+class ColorPrinter:
     """Helper that prints colored output, respecting an enabled flag."""
 
     def __init__(self, enabled=True):
