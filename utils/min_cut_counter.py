@@ -22,7 +22,7 @@ def stoer_wagner(size: int, edges: Iterable[WeightedEdge]) -> float:
         weights[right][left] += weight
     vertices = list(range(size))
     best = float("inf")
-    while len(vertices) > 1:
+    while vertices:
         count = len(vertices)
         used = [False] * count
         connected = [0.0] * count
