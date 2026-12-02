@@ -20,7 +20,7 @@ for vm in (SP("virsh list --name|grep -v ^$|grep -v ^-$").split()):
                 kv=l.split()
                 if len(kv)>=2:
                     try:s[kv[0]]=int(kv[1])
-                    except:pass
+                    except Exception:pass
             q[p[1]]={"requests":s.get("rd_req",0)+s.get("wr_req",0)}
     d["vms"][vm]=q
 LOG.debug(json.dumps(d,indent=2))
