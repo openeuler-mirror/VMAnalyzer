@@ -9,6 +9,8 @@ import sys
 import shlex
 
 LOG = logging.getLogger(__name__)
+
+
 def _collect() -> Dict[str, Any]:
     """Run a platform-appropriate collection."""
     info: Dict[str, Any] = {}
@@ -21,6 +23,7 @@ def _collect() -> Dict[str, Any]:
         LOG.warning("read failed: %s", exc)
         info["raw"] = ""
     return info
+
 
 def diagnose() -> Dict[str, Any]:
     """Return a JSON-serialisable diagnosis result."""
