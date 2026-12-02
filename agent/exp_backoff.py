@@ -7,6 +7,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 def exp_backoff_retry(max_retries=5,base_delay=0.5,max_delay=30):
     """Decorator: retry with exponential backoff."""
     def decorator(func):
@@ -26,6 +27,7 @@ def exp_backoff_retry(max_retries=5,base_delay=0.5,max_delay=30):
                     time.sleep(delay)
         return wrapper
     return decorator
+
 
 def retry_with_backoff(func,*args,max_retries=5,**kwargs):
     """Call function with exponential backoff retry."""
