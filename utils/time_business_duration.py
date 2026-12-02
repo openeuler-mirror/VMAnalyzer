@@ -5,6 +5,7 @@ timelines are recorded in wall-clock time.  Subtracting the out-of-hours
 portion gives an honest service impact figure.
 """
 
+from __future__ import annotations
 import logging
 from datetime import datetime, time, timedelta
 from typing import Tuple
