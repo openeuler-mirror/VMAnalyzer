@@ -5,6 +5,7 @@ but Python has no built-in parser.  This helper accepts the common suffix
 set and rejects ambiguous or negative input.
 """
 
+from __future__ import annotations
 import logging
 import re
 
