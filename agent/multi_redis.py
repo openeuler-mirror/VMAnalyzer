@@ -6,6 +6,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class MultiRedisStorage:
     """Distribute storage across multiple Redis instances."""
     def __init__(self,redis_configs):
