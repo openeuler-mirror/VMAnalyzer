@@ -5,6 +5,7 @@ reference with remote timestamps captured at known local instants yields a
 drift estimate that is good enough to flag guests needing NTP repair.
 """
 
+from __future__ import annotations
 import logging
 import time
 from typing import Iterable, Optional
