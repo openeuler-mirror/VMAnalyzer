@@ -5,6 +5,7 @@ section.  Logging such a URL leaks secrets, so the helper rewrites it while
 keeping the URL otherwise parseable.
 """
 
+from __future__ import annotations
 import logging
 import re
 
