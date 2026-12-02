@@ -104,7 +104,7 @@ def main():
                 LOG.debug(f"Invalid log level: {a}")
                 sys.exit(2)
 
-    if len(args) >= 1:
+    if args:
         uri = args[0]
     else:
         uri = "qemu:///system"
