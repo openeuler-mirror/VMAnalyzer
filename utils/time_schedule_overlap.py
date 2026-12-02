@@ -5,6 +5,7 @@ its own window independently.  Grouping overlapping intervals early avoids
 simultaneous evacuations of the same storage backend.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Tuple
 
