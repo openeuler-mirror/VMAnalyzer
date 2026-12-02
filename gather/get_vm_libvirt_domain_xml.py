@@ -11,6 +11,7 @@ import shlex
 import logging
 LOG = logging.getLogger(__name__)
 
+
 def execute_cmd(cmd: list, timeout: int = 30) -> Dict[str, Any]:
     """Documentation for this component."""
     result = {
@@ -51,6 +52,7 @@ def get_vm_list() -> list:
     if cmd_result["code"] != 0:
         return []
     return [vm for vm in cmd_result["stdout"].split("\n") if vm.strip()]
+
 
 def get_vm_libvirt_domain_xml(vm_name: str, full: bool = True) -> str:
     """Documentation for this component."""
