@@ -15,6 +15,7 @@ PROFILES = {
     "storage_focused": ["disk_io","disk_latency","disk_health","disk_capacity"],
 }
 
+
 class CollectionProfiles:
     """Manage and apply metric collection profiles."""
     @staticmethod
