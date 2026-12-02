@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Weak reference map for caching without preventing GC."""
+from __future__ import annotations
 import weakref
 from typing import Any, Dict, Optional
 
