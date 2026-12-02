@@ -23,7 +23,7 @@ def root_hash(leaves):
     level = list(leaves)
     if not level:
         return hashlib.sha256(b'').digest()
-    while len(level) > 1:
+    while level:
         if len(level) % 2:
             level.append(level[-1])
         level = [node_hash(level[i], level[i + 1]) for i in range(0, len(level), 2)]
