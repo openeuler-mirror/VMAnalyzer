@@ -5,6 +5,7 @@ lightweight regex-based index avoids building a full DOM when only a few
 attributes are needed, which keeps per-collection overhead low.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, List
