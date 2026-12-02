@@ -7,6 +7,8 @@ import time as t
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def diagnose():
     d={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"pools":{}}
     pools=sp.run("virsh pool-list --all 2>/dev/null",shell=True,capture_output=True,text=True).stdout
