@@ -5,6 +5,7 @@ Alert bodies and report headers read better with ``3h 12m`` than with
 short enough for a single dashboard cell.
 """
 
+from __future__ import annotations
 import logging
 from typing import List
 
