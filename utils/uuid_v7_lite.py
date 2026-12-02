@@ -5,6 +5,7 @@ chronologically, which is valuable for event tables.  This implementation
 keeps the standard layout while allowing deterministic randomness in tests.
 """
 
+from __future__ import annotations
 import logging
 import os
 import time
