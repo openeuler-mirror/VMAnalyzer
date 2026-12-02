@@ -5,6 +5,7 @@ Passthrough configuration refers to devices by ``/dev/vfio/`` group ids and
 comparison reliable across hosts with different group numbering.
 """
 
+from __future__ import annotations
 import logging
 import re
 from typing import Dict, List, Optional
