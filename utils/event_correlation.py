@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
 """Correlate events across VMs."""
-import time, logging
+import time
+import logging
 LOG=logging.getLogger(__name__)
 
 class EventCorrelation:
