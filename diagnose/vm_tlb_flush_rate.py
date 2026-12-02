@@ -14,7 +14,7 @@ def diagnose():
             p=ln.split()
             if len(p)>=2:
                 try: d["tlb"][p[0]]=int(p[1])
-                except: d["tlb"][p[0]]=p[1]
+                except Exception: d["tlb"][p[0]]=p[1]
     d["tlb"]["total_flushes"]=sum(v for k,v in d["tlb"].items() if isinstance(v,int) and "flush" in k.lower())
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": diagnose()
