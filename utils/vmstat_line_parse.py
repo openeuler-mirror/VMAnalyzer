@@ -5,6 +5,7 @@ lines.  Parsing it defensively lets collectors skip malformed rows while
 still returning every counter that was readable.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable
 
