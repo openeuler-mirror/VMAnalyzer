@@ -14,7 +14,7 @@ def main():
     ks="/sys/kernel/mm/ksm"
     try:
         with open(os.path.join(ks,"run")) as f: result["before"]={"ksm_active":f.read().strip()=="1"}
-    except: result["before"]={"ksm_active":"unknown"}
+    except Exception: result["before"]={"ksm_active":"unknown"}
     # Enable KSM
     try:
         with open(os.path.join(ks,"run"),"w") as f: f.write("1")
