@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Linear trend analysis for metric time series."""
+from __future__ import annotations
 from typing import List, Tuple
 
 class TrendAnalyzer:
