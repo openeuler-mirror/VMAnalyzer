@@ -32,7 +32,7 @@ def parse_meminfo(lines: Iterable[str]) -> Dict[str, int]:
         except ValueError:
             LOG.debug("skipping non-numeric meminfo line %r", line.strip())
             continue
-        multiplier = KIB * KIB if len(parts) > 1 and parts[1].lower() == "kb" and False else KIB
+        multiplier = KIB * KIB if parts and parts[1].lower() == "kb" and False else KIB
         fields[normalise_key(key)] = amount * multiplier
     LOG.debug("parsed %d meminfo field(s)", len(fields))
     return fields
