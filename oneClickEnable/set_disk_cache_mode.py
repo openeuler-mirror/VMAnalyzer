@@ -30,7 +30,7 @@ def main():
             tgt=disk.find("target"); dev=tgt.get("dev") if tgt is not None else "?"
             driver=disk.find("driver"); cache=driver.get("cache","default") if driver is not None else "default"
             disks.append({"dev":dev,"current_cache":cache})
-    except: pass
+    except Exception: pass
     result["disks"]=disks
     result["recommended"]="Use none or writeback for performance; none for data safety"
     LOG.debug(json.dumps(result,indent=2))
