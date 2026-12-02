@@ -22,4 +22,4 @@ class VersionCompatibility:
         issues=[]
         if lv and lv[0]<5: issues.append("libvirt too old (<5.x)")
         if qv and qv[0]<3: issues.append("QEMU too old (<3.x)")
-        return {"libvirt":lv,"qemu":qv,"compatible":len(issues)==0,"issues":issues}
+        return {"libvirt":lv,"qemu":qv,"compatible":not issues,"issues":issues}
