@@ -70,7 +70,7 @@ class VMMigrationInfoCollector:
         output = self.run_virsh_cmd(cmd)
         if not output:
             return False
-        
+
         migration_pattern = re.compile(r"Job type:\s*migrate", re.IGNORECASE)
         active_pattern = re.compile(r"Job state:\s*active", re.IGNORECASE)
         return bool(migration_pattern.search(output) and active_pattern.search(output))
@@ -113,7 +113,7 @@ class VMMigrationInfoCollector:
 
     def collect_migration_info(self, vm_name: str) -> Dict:
         LOG_INFO(f"\n===== 开始采集迁移VM {vm_name} 参数 =====")
-        
+
         maxdowntime = self.get_migrate_maxdowntime(vm_name)
         speed = self.get_migrate_speed(vm_name)
         pid = self.get_migration_pid(vm_name)
@@ -146,7 +146,7 @@ class VMMigrationInfoCollector:
     def save_to_json(self, file_path: Optional[str] = None):
         if not file_path:
             file_path = f"vm_migration_info_{int(time.time())}.json"
-        
+
         try:
             with open(file_path, "w", encoding="utf-8") as f:
                 json.dump(self.migration_data, f, indent=2, ensure_ascii=False)
