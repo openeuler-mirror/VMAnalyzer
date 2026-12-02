@@ -5,6 +5,7 @@ Building them from a single reference date keeps weekly and monthly exports
 consistent across hosts with different locale settings.
 """
 
+from __future__ import annotations
 import logging
 from datetime import date, datetime, timedelta
 from typing import Tuple
