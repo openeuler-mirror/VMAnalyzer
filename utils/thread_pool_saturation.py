@@ -3,6 +3,7 @@
 A pool whose queue grows while active threads stay pinned at the maximum is
 saturated, whereas queue length alone can mislead when threads are idle.
 """
+from __future__ import annotations
 import logging
 
 LOG = logging.getLogger(__name__)
