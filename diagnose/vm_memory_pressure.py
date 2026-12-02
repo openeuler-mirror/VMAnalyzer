@@ -16,7 +16,7 @@ def diagnose():
             k,v=ln.split(":",1)
             vals=v.strip().split()
             try: host_mem[k.strip()]=int(vals[0])
-            except: pass
+            except Exception: pass
     d["_host"]={"total_kb":host_mem.get("MemTotal",0),"available_kb":host_mem.get("MemAvailable",0),"swap_free_kb":host_mem.get("SwapFree",0)}
     # Per-VM memory
     for vm in sp.run("virsh list --name|grep -v ^$|grep -v ^-$",shell=True,capture_output=True,text=True,timeout=30).stdout.strip().split():
@@ -26,7 +26,7 @@ def diagnose():
             if "=" in ln:
                 k,v=ln.split("=",1)
                 try: mem[k.strip()]=int(v.strip())
-                except: pass
+                except Exception: pass
         d["vms"][vm]=mem
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": diagnose()
