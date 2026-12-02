@@ -8,6 +8,7 @@ import threading
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class CollectionScheduler:
     """Schedule different metrics at different intervals."""
     def __init__(self):
