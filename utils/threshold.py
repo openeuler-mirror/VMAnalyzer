@@ -9,7 +9,7 @@ WARN = "warn"
 CRITICAL = "critical"
 
 
-class ThresholdChecker(object):
+class ThresholdChecker:
     """Classify a value against configurable warn/critical thresholds."""
 
     def __init__(self, warn, critical, descending=False):
