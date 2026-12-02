@@ -47,14 +47,14 @@ def get_vm_disk_iops(vm_name: str) -> Dict[str, Any]:
         "disk_stats": [],
         "timestamp": None
     }
-    
+
     try:
         # English comment for this block.
         cmd_result = execute_cmd(["virsh", "domblkstat", vm_name])
         if cmd_result["code"] != 0:
             result["error"] = cmd_result["stderr"]
             return result
-        
+
         # English comment for this block.
         for line in cmd_result["stdout"].split("\n"):
             if "rd_req" in line or "wr_req" in line:
@@ -64,25 +64,25 @@ def get_vm_disk_iops(vm_name: str) -> Dict[str, Any]:
                         "metric": parts[0],
                         "value": parts[1]
                     })
-        
+
         # English comment for this block.
         from datetime import datetime
         result["timestamp"] = datetime.now().isoformat()
-        
+
     except Exception as e:
         result["error"] = str(e)
-    
+
     return result
 
 def main():
     """Documentation for this component."""
     vm_list = get_vm_list()
     results = []
-    
+
     for vm_name in vm_list:
         vm_stats = get_vm_disk_iops(vm_name)
         results.append(vm_stats)
-    
+
     LOG.debug(json.dumps(results, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
