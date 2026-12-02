@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Thread-local context management for per-thread state."""
+from __future__ import annotations
 import threading
 from typing import Any, Dict, Optional
 
