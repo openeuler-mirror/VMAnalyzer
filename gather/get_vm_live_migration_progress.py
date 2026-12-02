@@ -16,6 +16,6 @@ for vm in (sp.run("virsh list --name|grep -v ^$|grep -v ^-$",shell=True,capture_
             if ":" in ln:
                 k,v=ln.split(":",1)
                 try: info[k.strip()]=int(v.strip())
-                except: info[k.strip()]=v.strip()
+                except Exception: info[k.strip()]=v.strip()
         d["migrations"][vm]=info
 LOG.debug(json.dumps(d,indent=2))
