@@ -84,10 +84,10 @@ class VMCollector:
         # English comment for this block.
         cmd = f"virsh qemu-agent-command {vm_name} '{json_param}'"
         output = self.run_virsh_cmd(cmd)
-        
+
         if not output:
             return {"status": "failed", "data": {}, "error": "Command returned no output"}
-        
+
         try:
             resp = json.loads(output)
             if "return" in resp:
@@ -101,7 +101,7 @@ class VMCollector:
 
     def collect_single_vm_disks_info_data(self, vm_name: str) -> Dict:
         LOG_INFO(f"\n===== 开始采集VM：{vm_name} =====")
-        
+
         get_disks = self.call_qga_interface(vm_name, "guest-get-disks")
         vm_data = {
             "name": vm_name,
@@ -120,13 +120,13 @@ class VMCollector:
         if not vm_names:
             LOG_ERROR("No virtual machines found")
             return
-        
+
         running_vm_names = self.get_running_vm_names()
 
         self.all_vms_data["vm_count"] = len(vm_names)
         # English comment for this block.
         self.all_vms_data["running_vm_count"] = len(running_vm_names)
-        
+
         LOG_INFO(f"Found {len(vm_names)} virtual machines，including {len(running_vm_names)} 台running：{running_vm_names}")
 
         for vm_name in vm_names:
