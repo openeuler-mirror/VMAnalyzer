@@ -36,7 +36,7 @@ class CollectionFilter:
         if os.path.exists(self.file):
             try:
                 with open(self.file) as f: return json.load(f)
-            except: pass
+            except Exception: pass
         return {"whitelist":[],"blacklist":[]}
 
     def _save(self):
