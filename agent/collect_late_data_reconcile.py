@@ -14,12 +14,14 @@ def collect_build_late_data_reconcile(config: Dict[str, object]) -> Dict[str, ob
     LOG.info("building agent.collect.late_data_reconcile with %d keys", len(config))
     return {"name": "collect_late_data_reconcile", "config": dict(config), "active": True}
 
+
 def collect_run_late_data_reconcile(ctx: Dict[str, object]) -> Dict[str, float]:
     """Execute the agent-side collect-late_data_reconcile step against *ctx*."""
     LOG.debug("running agent.collect.late_data_reconcile")
     started = float(ctx.get("started_at", 0))
     now = float(ctx.get("now", 0)) or 0.0
     return {"duration_s": max(0.0, now - started), "ok": 1.0}
+
 
 def collect_rollover_late_data_reconcile(state: Dict[str, object]) -> Dict[str, object]:
     """Rotate internal collect-late_data_reconcile state and return the new version."""
@@ -28,6 +30,7 @@ def collect_rollover_late_data_reconcile(state: Dict[str, object]) -> Dict[str, 
     new_state["epoch"] = int(state.get("epoch", 0)) + 1
     new_state["rotated_at"] = float(state.get("now", 0))
     return new_state
+
 
 def collect_health_late_data_reconcile(state: Dict[str, object]) -> Dict[str, str]:
     """Return a simple health verdict for agent.collect.late_data_reconcile."""
