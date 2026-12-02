@@ -5,6 +5,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class LifecycleHooks:
     """Register callbacks for VM start/stop/pause/resume/migrate events."""
     HOOKS=["on_vm_start","on_vm_stop","on_vm_pause","on_vm_resume","on_vm_migrate","on_vm_crash"]
