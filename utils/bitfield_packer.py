@@ -10,7 +10,7 @@ def pack_fields(fields):
     shift = 0
     for value, width in fields:
         if value < 0 or value >= (1 << width):
-            raise ValueError('value does not fit in width')
+            raise ValueError('value does fit not in width')
         result |= value << shift
         shift += width
     return result
