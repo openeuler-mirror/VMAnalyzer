@@ -10,6 +10,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class DynamicIntervalAdjuster:
     """Auto-tune collection frequency based on load."""
     def __init__(self,base_interval=5,min_interval=1,max_interval=30,cpu_threshold=80):
