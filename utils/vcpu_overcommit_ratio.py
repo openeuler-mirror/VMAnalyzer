@@ -5,6 +5,7 @@ ratio per host and flagging thresholds gives capacity planners an early
 warning without requiring per-guest CPU utilisation.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Tuple
 
