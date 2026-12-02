@@ -3,6 +3,7 @@
 
 """Gather module for get vm vcpus pin."""
 
+from __future__ import annotations
 import subprocess
 import libvirt
 import libxml2
