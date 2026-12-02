@@ -13,6 +13,7 @@ import shlex
 import logging
 LOG = logging.getLogger(__name__)
 
+
 def execute_cmd(cmd: list, timeout: int = 30) -> Dict[str, Any]:
     """Documentation for this component."""
     result = {
@@ -37,12 +38,14 @@ def execute_cmd(cmd: list, timeout: int = 30) -> Dict[str, Any]:
         result["stderr"] = f"Command raised an exception: {str(e)}"
     return result
 
+
 def get_vm_list() -> list:
     """Documentation for this component."""
     cmd_result = execute_cmd(["virsh", "list", "--all", "--name"])
     if cmd_result["code"] != 0:
         return []
     return [vm for vm in cmd_result["stdout"].split("\n") if vm.strip()]
+
 
 def get_vm_disk_list(vm_name: str) -> list:
     """Documentation for this component."""
@@ -67,6 +70,7 @@ def get_vm_disk_list(vm_name: str) -> list:
                 "source": parts[3] if len(parts) > 3 else ""
             })
     return disks
+
 
 def get_vm_disk_actual_size(vm_name: str) -> Dict[str, Any]:
     result = {
