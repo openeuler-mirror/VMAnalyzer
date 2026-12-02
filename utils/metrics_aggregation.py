@@ -210,7 +210,7 @@ class MetricsAggregator:
             return []
         
         mean = statistics.mean(values)
-        stddev = statistics.stdev(values) if len(values) > 1 else 0
+        stddev = statistics.stdev(values) if values else 0
         
         anomalies = []
         for m in metrics:
