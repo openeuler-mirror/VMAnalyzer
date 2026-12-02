@@ -22,5 +22,5 @@ for vm in (sp.run("virsh list --name|grep -v ^$|grep -v ^-$",shell=True,capture_
                 pid=int(p[1])
                 d["vms"][vm]={"pid":pid,"threads":len(glob.glob(f"/proc/{shlex.quote(str(pid))}/task/*")),"fds":len(glob.glob(f"/proc/{shlex.quote(str(pid))}/fd/*"))}
                 break
-            except: pass
+            except Exception: pass
 LOG.debug(json.dumps(d,indent=2))
