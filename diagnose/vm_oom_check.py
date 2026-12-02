@@ -158,7 +158,7 @@ class VMOomChecker:
         usage_pct = mem_stats.get("usage_pct", 0.0)
         qemu_pid = self.get_qemu_pid(vm_name)
         oom_events = self.get_host_oom_events(vm_name, qemu_pid)
-        oom_risk = usage_pct >= self.threshold or len(oom_events) > 0
+        oom_risk = usage_pct >= self.threshold or oom_events
 
         if oom_risk:
             LOG_INFO(
@@ -196,7 +196,7 @@ class VMOomChecker:
 if __name__ == "__main__":
     import sys
 
-    threshold = float(sys.argv[1]) if len(sys.argv) > 1 else OOM_RISK_THRESHOLD
+    threshold = float(sys.argv[1]) if sys.argv else OOM_RISK_THRESHOLD
     checker = VMOomChecker(threshold=threshold)
     data = checker.check_all_vms()
     LOG.debug(json.dumps(data, indent=2, ensure_ascii=False))
