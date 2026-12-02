@@ -5,6 +5,7 @@ Printing them as a tree makes missing branches obvious compared with a flat
 sorted list of paths.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List
 
