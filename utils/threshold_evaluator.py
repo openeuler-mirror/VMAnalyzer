@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Threshold evaluator with hysteresis to prevent alert flapping for VM metrics."""
+from __future__ import annotations
 from typing import Dict, Optional, Tuple
 from enum import Enum
 
