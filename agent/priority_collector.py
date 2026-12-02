@@ -5,6 +5,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class PriorityCollector:
     """Schedule collection with configurable VM priorities."""
     PRIORITIES={"critical":3,"high":2,"normal":1,"low":0}
