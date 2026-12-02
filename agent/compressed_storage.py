@@ -32,4 +32,4 @@ class CompressedStorage:
             original=pickle.loads(zlib.decompress(raw))
             original_size=len(json.dumps(original).encode())
             return round(len(raw)/original_size,2) if original_size>0 else 0
-        except: return 0
+        except Exception: return 0
