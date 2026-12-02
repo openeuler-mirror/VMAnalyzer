@@ -26,7 +26,7 @@ def clamp_percent(value):
     return clamp(value, 0, 100)
 
 
-class BoundedValue(object):
+class BoundedValue:
     """A mutable holder that always keeps its value within bounds."""
 
     def __init__(self, initial, low, high):
