@@ -21,7 +21,7 @@ def createConnection(serverName):
     sys.exit(1)
 #  conn = libvirt.openReadOnly("qemu+ssh://root@192.168.203.132/system")
   conn = libvirt.openReadOnly(serverName)
-  if conn == None:
+  if conn is None:
     LOG.debug('Failed to connect to QEMU/KVM')
   else:
     LOG.debug('------------Connected to QEMU/KVM---------------')
@@ -36,7 +36,7 @@ def closeConnection(conn):
     sys.exit(1)
 
 def getESSDSerial(domain, conn):
-  if domain == None:
+  if domain is None:
     LOG.debug('Domain Name Is Empty')
     sys.exit(1)
   try:
