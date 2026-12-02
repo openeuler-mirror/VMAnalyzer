@@ -44,8 +44,8 @@ class VMFactory:
     """
     A singleton class responsible for managing virtual machines (VMs).
 
-    This class provides a centralized way to store, retrieve, 
-    and manipulate information about virtual machines. 
+    This class provides a centralized way to store, retrieve,
+    and manipulate information about virtual machines.
     It maintains a dictionary of VMs and a connection to the
     libvirt daemon to interact with the virtualization environment.
     """
