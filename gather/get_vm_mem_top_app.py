@@ -103,7 +103,7 @@ class VMMemTopNCollector:
         for process in process_data:
             proc_id = process.get("process-id", "Operation message").strip()
             proc_info = process.get("process-info", {})
-            
+
             # Implementation note.
             if "process-info" in proc_info:
                 proc_info = proc_info["process-info"]
