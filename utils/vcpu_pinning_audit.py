@@ -20,7 +20,7 @@ def pinning_map(assignments):
 
 def shared_cores(assignments):
     """Return the physical cpus hosting more than one vcpu."""
-    shared = {cpu: vcpus for cpu, vcpus in pinning_map(assignments).items() if len(vcpus) > 1}
+    shared = {cpu: vcpus for cpu, vcpus in pinning_map(assignments).items() if vcpus}
     if shared:
         LOG.info('%d physical cpus are shared between vcpus', len(shared))
     return shared
