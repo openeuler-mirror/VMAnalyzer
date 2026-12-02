@@ -11,8 +11,10 @@ SHUTDOWN_TIMEOUT = 30
 
 _cleanup_callbacks=[]
 
+
 def register_cleanup(callback):
     _cleanup_callbacks.append(callback)
+
 
 def _graceful_shutdown(signum,frame):
     sig_name=signal.Signals(signum).name
@@ -22,6 +24,7 @@ def _graceful_shutdown(signum,frame):
         except Exception as e: LOG.error(f"Cleanup callback failed: {e}")
     LOG.info("Shutdown complete")
     sys.exit(0)
+
 
 def install_handlers():
     signal.signal(signal.SIGTERM,_graceful_shutdown)
