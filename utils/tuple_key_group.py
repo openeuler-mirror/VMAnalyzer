@@ -5,6 +5,7 @@ Using a dict of lists preserves the first-seen order, which keeps generated
 tables stable between runs without an explicit sort.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, List, Sequence, Tuple
 
