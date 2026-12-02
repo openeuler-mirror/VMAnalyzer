@@ -7,6 +7,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class QGARateLimiter:
     """Limit QGA command rate per VM or globally."""
     def __init__(self,max_per_second=5):
