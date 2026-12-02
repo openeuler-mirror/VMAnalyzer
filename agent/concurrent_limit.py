@@ -7,6 +7,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class ConcurrentCollectionLimiter:
     """Semaphore-based concurrency control for VM collections."""
     def __init__(self,max_concurrent=10):
