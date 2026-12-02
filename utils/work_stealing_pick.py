@@ -5,6 +5,7 @@ Choosing the queue with the largest backlog avoids scanning every queue
 after each task.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, Iterable, Optional, Tuple
 
