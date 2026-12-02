@@ -18,7 +18,7 @@ def main():
         try:
             with open(f"/sys/kernel/mm/hugepages/{hp}/nr_hugepages") as f:
                 result["before"]={"size":hp,"nr":int(f.read().strip())}
-        except: pass
+        except Exception: pass
     # Set
     try:
         with open(f"/sys/kernel/mm/hugepages/hugepages-{size}kB/nr_hugepages","w") as f:
