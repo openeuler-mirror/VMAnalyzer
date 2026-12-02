@@ -32,5 +32,5 @@ class PrometheusExporter:
                 if "=" in ln:
                     k,v=ln.split("=",1)
                     try: self.add_gauge("vm_memory_%s" % k,int(v),{"vm":vm})
-                    except: pass
+                    except Exception: pass
         return self.render()
