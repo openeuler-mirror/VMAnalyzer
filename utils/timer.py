@@ -12,6 +12,8 @@
 # See the Mulan PSL v2 for more details.
 #######################################################################################
 
+"""Utility module timer."""
+
 import threading
 import time
 import logging
