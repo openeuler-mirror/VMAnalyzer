@@ -5,6 +5,7 @@ JSON serialisation or make dashboards unreadable.  Scanning for such bytes
 before storing the payload keeps downstream consumers stable.
 """
 
+from __future__ import annotations
 import logging
 from typing import Iterable, List, Tuple
 
