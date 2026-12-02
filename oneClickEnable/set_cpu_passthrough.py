@@ -14,7 +14,7 @@ import time as t
 import logging
 LOG = logging.getLogger(__name__)
 def main():
-    vm=sys.argv[1] if len(sys.argv)>1 else None
+    vm=sys.argv[1] if sys.argv else None
     if not vm:
         LOG.debug(json.dumps({"error":"Usage: set_cpu_passthrough.py <vm_name>"})); return 1
     result={"vm":vm,"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime())}
