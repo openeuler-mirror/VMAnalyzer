@@ -40,7 +40,7 @@ class VMCPUTopNCollector:
         except OSError as e:
             LOG_ERROR(f"输出目录创建失败：{str(e)}，目录路径：{self.output_dir}")
             raise SystemExit(1)
-        
+
         self.collect_data = {
             "collect_time": "",
             "running_vm_count": 0,
@@ -80,11 +80,11 @@ class VMCPUTopNCollector:
     def get_vm_cpu_topn_info(self, vm_name: str) -> Optional[List[Dict]]:
         qga_cmd = f"virsh qemu-agent-command {vm_name} '{{\"execute\":\"guest-get-cputopn-status\", \"arguments\": {{\"cputopn-num\":\"{self.top_n}\"}}}}'"
         output = self.run_virsh_cmd(qga_cmd)
-        
+
         if not output:
             LOG_ERROR(f"VM {vm_name} CPU TopN信息采集失败：无返回数据")
             return None
-        
+
         try:
             resp = json.loads(output)
             if "return" not in resp:
@@ -100,7 +100,7 @@ class VMCPUTopNCollector:
         for process in process_data:
             process_id = process.get("process-id", "Operation message")
             process_info = process.get("process-info", {})
-            
+
             formatted_info = {
                 "process_id": str(process_id).strip(),
                 "user": str(process_info.get("user", "Operation message")).strip(),
@@ -114,15 +114,15 @@ class VMCPUTopNCollector:
 
     def collect_all_vms(self):
         self.collect_data["collect_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        
+
         running_vms = self.get_running_vm_names()
         self.collect_data["running_vm_count"] = len(running_vms)
-        
+
         if not running_vms:
             LOG_INFO("Operation message")
             self.collect_data["vm_list"] = {}
             return
-        
+
         for vm_name in running_vms:
             LOG_INFO(f"\n===== 开始采集VM {vm_name} CPU Top{self.top_n} 进程信息 =====")
             raw_data = self.get_vm_cpu_topn_info(vm_name)
@@ -132,7 +132,7 @@ class VMCPUTopNCollector:
                     "process_list": []
                 }
                 continue
-            
+
             formatted_process = self.format_process_info(raw_data)
             self.collect_data["vm_list"][vm_name] = {
                 "status": "Operation message",
@@ -145,7 +145,7 @@ class VMCPUTopNCollector:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         file_name = f"vm_cpu_topn_{timestamp}.json"
         file_path = os.path.join(self.output_dir, file_name)
-        
+
         try:
             with open(file_path, "w", encoding="utf-8") as f:
                 json.dump(self.collect_data, f, indent=2, ensure_ascii=False)
@@ -157,7 +157,7 @@ class VMCPUTopNCollector:
         LOG_INFO(f"===== 启动CPU TopN进程信息轮询采集 =====")
         LOG_INFO(f"轮询时间：{self.poll_interval} 秒 | TopN值：{self.top_n} | 数据保存目录：{self.output_dir}")
         LOG_INFO("Operation message")
-        
+
         try:
             while True:
                 self.collect_all_vms()
@@ -174,9 +174,9 @@ def main():
     parser.add_argument("--top-n", type=int, default=5, help="Operation message")
     parser.add_argument("--poll-interval", type=int, default=60, help="Operation message")
     parser.add_argument("--output-dir", type=str, default="./vm_cpu_topn_data", help="Operation message")
-    
+
     args = parser.parse_args()
-    
+
     if args.top_n < 1:
         LOG_ERROR(f"参数Error：--top-n 必须≥1，当前值：{args.top_n}")
         raise SystemExit(1)
