@@ -5,6 +5,7 @@ prefixer with a monotonic counter produces names that identify the pool and
 the worker index at a glance.
 """
 
+from __future__ import annotations
 import itertools
 import logging
 import threading
