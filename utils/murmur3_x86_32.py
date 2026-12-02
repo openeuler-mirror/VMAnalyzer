@@ -32,7 +32,7 @@ def murmur3_32(data, seed=0):
         k1 ^= tail[2] << 16
     if len(tail) >= 2:
         k1 ^= tail[1] << 8
-    if len(tail) >= 1:
+    if tail:
         k1 ^= tail[0]
         k1 = (k1 * C1) & MASK
         k1 = _rotl32(k1, 15)
