@@ -17,8 +17,8 @@ def collect():
                 for fn in ["nr_hugepages","free_hugepages"]:
                     try:
                         with open(f"/sys/kernel/mm/hugepages/{d1}/{fn}") as f: hp[fn]=int(f.read().strip())
-                    except: pass
-        except: pass
+                    except Exception: pass
+        except Exception: pass
         d["vms"][vm]=hp
     LOG.debug(json.dumps(d,indent=2))
 if __name__=="__main__": collect()
