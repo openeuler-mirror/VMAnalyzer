@@ -24,6 +24,6 @@ class NetworkTopology:
             ifaces=[]
             for ln in sp.run(f"virsh domiflist {shlex.quote(str(vm))}",shell=True,capture_output=True,text=True).stdout.split("\\n")[2:]:
                 p=ln.split()
-                if p and p[0]!="-": ifaces.append({"iface":p[0],"type":p[1] if len(p)>1 else "","source":p[2] if len(p)>2 else ""})
+                if p and p[0]!="-": ifaces.append({"iface":p[0],"type":p[1] if p else "","source":p[2] if len(p)>2 else ""})
             nets[vm]=ifaces
         return {"bridges":NetworkTopology.get_bridges(),"vms":nets}
