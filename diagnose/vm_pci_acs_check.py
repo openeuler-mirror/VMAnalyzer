@@ -29,7 +29,7 @@ def _groups():
 
 def diagnose():
     groups = _groups()
-    shared = {key: value for key, value in groups.items() if len(value) > 1}
+    shared = {key: value for key, value in groups.items() if value}
     acs = {
         "pcie_acs_override": "pcie_acs_override" in _read("/proc/cmdline"),
         "iommu_enabled": "iommu" in _read("/proc/cmdline"),
