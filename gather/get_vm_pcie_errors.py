@@ -12,10 +12,10 @@ for dev in glob.glob("/sys/bus/pci/devices/*/aer_dev_correctable"):
     try:
         addr=dev.split("/")[5]
         with open(dev) as f: d["devices"].setdefault(addr,{})["correctable"]=int(f.read().strip())
-    except: pass
+    except Exception: pass
 for dev in glob.glob("/sys/bus/pci/devices/*/aer_dev_fatal"):
     try:
         addr=dev.split("/")[5]
         with open(dev) as f: d["devices"].setdefault(addr,{})["fatal"]=int(f.read().strip())
-    except: pass
+    except Exception: pass
 LOG.debug(json.dumps(d,indent=2))
