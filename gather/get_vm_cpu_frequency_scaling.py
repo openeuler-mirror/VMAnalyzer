@@ -14,6 +14,6 @@ for cd in glob.glob("/sys/devices/system/cpu/cpu[0-9]*/cpufreq"):
     for f in ["scaling_cur_freq","scaling_governor","scaling_max_freq"]:
         try:
             with open(os.path.join(cd,f)) as fh: info[f]=fh.read().strip()
-        except: info[f]=None
+        except Exception: info[f]=None
     d["cpus"][cpu]=info
 LOG.debug(json.dumps(d,indent=2))
