@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
+"""Utility module vm template manager."""
+
 import shlex
 """Manage VM templates for rapid provisioning."""
 import subprocess as sp, json, os, logging
