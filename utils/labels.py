@@ -10,7 +10,7 @@ HIGH = "high"
 SEVERE = "severe"
 
 
-class SeverityLabeler(object):
+class SeverityLabeler:
     """Assign severity labels to values using configurable boundaries."""
 
     def __init__(self, boundaries):
