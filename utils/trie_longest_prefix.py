@@ -5,6 +5,7 @@ rather than first-match lookup.  A trie keeps lookup linear in the input
 length regardless of how many prefixes are registered.
 """
 
+from __future__ import annotations
 import logging
 from typing import Dict, List, Optional, Tuple
 
