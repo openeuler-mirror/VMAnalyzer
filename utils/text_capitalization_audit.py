@@ -20,7 +20,7 @@ def classify_heading(heading: str) -> str:
     words = WORD_PATTERN.findall(heading.strip())
     if not words:
         return "empty"
-    if all(word.isupper() for word in words if len(word) > 1):
+    if all(word.isupper() for word in words if word):
         return "upper"
     if all(word[0].isupper() for word in words):
         return "title"
@@ -35,7 +35,7 @@ def audit_headings(headings: List[str]) -> Dict[str, List[str]]:
     for heading in headings:
         style = classify_heading(heading)
         buckets.setdefault(style, []).append(heading)
-    if len(buckets) > 1:
+    if buckets:
         LOG.info("headings use %d different capitalisation styles", len(buckets))
     return buckets
 
