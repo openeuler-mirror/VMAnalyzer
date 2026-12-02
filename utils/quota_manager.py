@@ -12,7 +12,7 @@ class QuotaManager:
         if os.path.exists(self.file):
             try:
                 with open(self.file) as f: self.quotas=json.load(f)
-            except: pass
+            except Exception: pass
 
     def set_quota(self,vm_name,cpu_pct=None,mem_mb=None,disk_mb=None):
         q=self.quotas.setdefault(vm_name,{})
