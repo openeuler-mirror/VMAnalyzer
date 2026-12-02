@@ -76,14 +76,14 @@ class VMQgaTCPCollector:
         if not self.is_vm_running(vm_name):
             LOG_INFO(f"VM {vm_name} 非运行状态，跳过 QGA 接口调用")
             return {"status": "vm_not_running", "data": {}, "error": ""}
-        
+
         json_param = f'{{"execute":"{interface}"}}'
         cmd = f"virsh qemu-agent-command {vm_name} '{json_param}'"
         output = self.run_virsh_cmd(cmd)
-        
+
         if not output:
             return {"status": "failed", "data": {}, "error": "Command returned no output"}
-        
+
         try:
             resp = json.loads(output)
             if "return" in resp:
@@ -113,10 +113,10 @@ class VMQgaTCPCollector:
         try:
             vm_state = self.get_vm_state(vm_name)
             is_running = self.is_vm_running(vm_name)
-        
+
             tcp_snmp = self.call_qga_interface(vm_name, "bc-guest-get-tcp-snmp") if is_running else {"status": "vm_not_running", "data": {}, "error": ""}
             tcp_retrans_rate = self.calculate_tcp_retrans_rate(tcp_snmp["data"]) if tcp_snmp["status"] == "success" else None
-        
+
             tcp_conn_state = self.call_qga_interface(vm_name, "guest-get-tcp-conn-state") if is_running else {"status": "vm_not_running", "data": {}, "error": ""}
             tcp_conn = self.call_qga_interface(vm_name, "guest-get-tcp-conn") if is_running else {"status": "vm_not_running", "data": {}, "error": ""}
 
@@ -160,11 +160,11 @@ class VMQgaTCPCollector:
         if not vm_names:
             LOG_ERROR("No virtual machines found")
             return
-        
+
         self.all_vms_data["vm_count"] = len(vm_names)
         running_vms = [name for name in vm_names if self.is_vm_running(name)]
         self.all_vms_data["running_vm_count"] = len(running_vms)
-        
+
         LOG_INFO(f"Found {len(vm_names)} virtual machines，including {len(running_vms)} 台running：{running_vms}")
 
         for vm_name in vm_names:
