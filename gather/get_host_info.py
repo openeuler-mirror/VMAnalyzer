@@ -44,7 +44,7 @@ class HostHypervisorCollector:
         return it.root
 
     def run_virsh_cmd(self, cmd):
-       
+
         try:
             LOG_INFO(f"Executing command：{cmd}")
             result = subprocess.run(
@@ -63,7 +63,7 @@ class HostHypervisorCollector:
             return None
 
     def parse_version(self, output):
-        
+
         if not output:
             LOG_INFO("Operation message")
             return
@@ -79,7 +79,7 @@ class HostHypervisorCollector:
                 self.result["version"]["hypervisor"] = line.split(":")[-1].strip()
 
     def parse_nodeinfo(self, output):
-       
+
         if not output:
             return
         lines = output.split("\n")
@@ -97,7 +97,7 @@ class HostHypervisorCollector:
                 self.result["nodeinfo"][key] = value
 
     def parse_nodememstats(self, output):
-       
+
         if not output:
             return
         lines = output.split("\n")
@@ -112,7 +112,7 @@ class HostHypervisorCollector:
                     self.result["nodememstats"][key] = value.strip()
 
     def parse_nodecpumap(self, output):
-       
+
         if not output:
             return
         lines = output.split("\n")
@@ -123,7 +123,7 @@ class HostHypervisorCollector:
                 self.result["nodecpumap"][f"node_{node}"] = cpus
 
     def parse_nodecpustats(self, output):
-      
+
         if not output:
             return
         lines = output.split("\n")
@@ -147,7 +147,7 @@ class HostHypervisorCollector:
                 self.result["nodecpustats"][f"node_{current_node}"][key] = value
 
     def parse_nodesevinfo(self, output):
-      
+
         if not output:
             return
         lines = output.split("\n")
@@ -163,14 +163,14 @@ class HostHypervisorCollector:
                 self.result["nodesevinfo"][key] = value
 
     def parse_capabilities(self, output):
-    
+
         if not output:
             return
         try:
             root = self.strip_xml_namespace(output)
             host = root.find("host")
             if host:
-                
+
                 cpu = host.find("cpu")
                 if cpu:
                     self.result["capabilities"]["cpu"] = {
@@ -186,7 +186,7 @@ class HostHypervisorCollector:
                             "cores": topology.get("cores", ""),
                             "threads": topology.get("threads", "")
                         }
-              
+
                 memory = host.find("memory")
                 if memory:
                     mem_text = memory.text.strip() if memory.text else ""
@@ -199,7 +199,7 @@ class HostHypervisorCollector:
             LOG_ERROR(f"Parse capabilities XML 失败：{str(e)}")
 
     def parse_sysinfo(self, output):
-      
+
         if not output:
             return
         try:
@@ -215,47 +215,47 @@ class HostHypervisorCollector:
             LOG_ERROR(f"Parse sysinfo XML 失败：{str(e)}")
 
     def collect_all(self):
-       
+
         self.result["hostname"] = self.run_virsh_cmd("virsh hostname") or ""
         self.result["uri"] = self.run_virsh_cmd("virsh uri") or ""
-        
-        
+
+
         version_output = self.run_virsh_cmd("virsh version")
         self.parse_version(version_output)
-        
-        
+
+
         nodeinfo_output = self.run_virsh_cmd("virsh nodeinfo")
         self.parse_nodeinfo(nodeinfo_output)
-        
-        
+
+
         nodememstats_output = self.run_virsh_cmd("virsh nodememstats")
         self.parse_nodememstats(nodememstats_output)
-        
-       
+
+
         nodecpumap_output = self.run_virsh_cmd("virsh nodecpumap")
         self.parse_nodecpumap(nodecpumap_output)
-       
+
         nodecpustats_output = self.run_virsh_cmd("virsh nodecpustats")
         self.parse_nodecpustats(nodecpustats_output)
-        
-       
+
+
         nodesevinfo_output = self.run_virsh_cmd("virsh nodesevinfo")
         self.parse_nodesevinfo(nodesevinfo_output)
-        
+
         capabilities_output = self.run_virsh_cmd("virsh capabilities")
         self.parse_capabilities(capabilities_output)
-        
-       
+
+
         maxvcpus_output = self.run_virsh_cmd("virsh maxvcpus kvm")
         if maxvcpus_output and maxvcpus_output.isdigit():
             self.result["maxvcpus"] = int(maxvcpus_output)
-        
-        
+
+
         sysinfo_output = self.run_virsh_cmd("virsh sysinfo")
         self.parse_sysinfo(sysinfo_output)
 
     def save_to_json(self, file_path=None):
-       
+
         if not file_path:
             file_path = f"host_hypervisor_info_{int(time.time())}.json"
         try:
