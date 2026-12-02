@@ -13,7 +13,7 @@ _SCALE_STEPS = [
 ]
 
 
-class ScaleResult(object):
+class ScaleResult:
     """The outcome of scaling a value into a friendly unit."""
 
     def __init__(self, value, unit):
