@@ -16,6 +16,7 @@ import shlex
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
+
 class VMSysMonitor:
     def __init__(self, poll: int = 60, out_dir: str = "./vm_sys_data"):
         self.poll = poll
@@ -104,6 +105,7 @@ class VMSysMonitor:
             except Exception as e:
                 logger.error(f"Poll err: {str(e)}")
                 time.sleep(self.poll)
+
 
 def main():
     parser = argparse.ArgumentParser(description="VM system monitoring")
