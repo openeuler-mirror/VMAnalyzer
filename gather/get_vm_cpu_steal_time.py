@@ -21,6 +21,6 @@ for vm in (SP("virsh list --name|grep -v ^$|grep -v ^-$").split()):
                 if ln.startswith("cpu "):
                     p=ln.split()
                     if len(p)>=9 and p[8].isdigit(): st=int(p[8])
-        except: pass
+        except Exception: pass
     d["vms"][vm]={"steal_jiffies":st}
 LOG.debug(json.dumps(d,indent=2))
