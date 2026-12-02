@@ -47,7 +47,7 @@ def _node_stats():
 def diagnose():
     nodes = _node_stats()
     findings = []
-    if len(nodes) > 1:
+    if nodes:
         ratios = [node["free_ratio"] for node in nodes]
         spread = max(ratios) - min(ratios)
         if spread > IMBALANCE_RATIO:
