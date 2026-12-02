@@ -5,6 +5,7 @@ calendar days instead of fixed 24 hour offsets.  The splitter keeps the
 timezone of the input and always covers the full range exactly once.
 """
 
+from __future__ import annotations
 import logging
 from datetime import datetime, timedelta
 from typing import List, Tuple
