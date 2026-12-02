@@ -6,6 +6,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class TimeoutManager:
     """Configure per-metric timeouts with defaults."""
     DEFAULTS={"cpu":15,"memory":15,"network":30,"disk":30,"qga":60,"snapshot":120}
