@@ -55,6 +55,7 @@ EXCEPTION_EVENTS = [
     "canceled"
 ]
 
+
 def check_running():
     if os.path.exists(PID_FILE):
         with open(PID_FILE, "r") as f:
@@ -67,6 +68,7 @@ def check_running():
         except OSError:
             logger.warning("Operation message")
             os.remove(PID_FILE)
+
 
 def cleanup():
     logger.info("Operation message")
@@ -83,6 +85,7 @@ signal.signal(signal.SIGINT, lambda sig, frame: cleanup() or sys.exit(0))
 signal.signal(signal.SIGTERM, lambda sig, frame: cleanup() or sys.exit(0))
 atexit.register(cleanup)
 
+
 def check_exceptions(event_line):
     for exception in EXCEPTION_EVENTS:
         if exception.lower() in event_line.lower():
@@ -96,6 +99,7 @@ def check_exceptions(event_line):
                     logger.error(f"执行告警脚本失败：{e}")
             return True
     return False
+
 
 def main():
     check_running()
