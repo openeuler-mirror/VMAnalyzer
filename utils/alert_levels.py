@@ -6,6 +6,7 @@ CRITICAL = "critical"
 WARNING = "warning"
 INFO = "info"
 
+
 def validate_level(level):
     """Check if level is valid"""
     return level in (CRITICAL, WARNING, INFO)
