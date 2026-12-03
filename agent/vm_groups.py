@@ -8,6 +8,7 @@ import shlex
 LOG=logging.getLogger(__name__)
 GROUPS_FILE="/var/lib/vmanalyzer/vm_groups.json"
 
+
 class VMGroupManager:
     """Categorize VMs into groups for batch operations."""
     def __init__(self):
