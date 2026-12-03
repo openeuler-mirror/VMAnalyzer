@@ -8,6 +8,8 @@ import statistics
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def diagnose():
     d={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"vms":{}}
     for vm in sp.run("virsh list --name|grep -v ^$|grep -v ^-$",shell=True,capture_output=True,text=True,timeout=30).stdout.strip().split():
