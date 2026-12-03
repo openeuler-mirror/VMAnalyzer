@@ -24,6 +24,7 @@ from utils import wrapper
 import time
 import shlex
 
+
 @six.add_metaclass(abc.ABCMeta)
 class VMStatsStorage:
     """
