@@ -13,7 +13,7 @@ import sys
 import logging
 LOG = logging.getLogger(__name__)
 def main():
-    vm=sys.argv[1] if len(sys.argv)>1 else None
+    vm=sys.argv[1] if sys.argv else None
     if not vm:
         LOG.debug(json.dumps({"error":"Usage: auto_tune_memory.py <vm_name>"})); return 1
     ms=sp.run(f"virsh dommemstat {shlex.quote(str(vm))}",shell=True,capture_output=True,text=True).stdout
