@@ -33,6 +33,7 @@ def convert_to_percent(utilization):
                 v[key] = '{:.2f}%'.format(v[key])
     return new_util
 
+
 @six.add_metaclass(abc.ABCMeta)
 class VMAnalyzersView:
     """Documentation for this component."""
