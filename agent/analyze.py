@@ -171,7 +171,7 @@ class VMStatsAnalyze:
                     continue
                 delta_timestamp = (vm_stats_info[i+1]['timestamp']
                                    - vm_stats_info[i]['timestamp'])
-        
+
                 if delta_timestamp <= 0:
                     logging.warning('Skipping network sample with non-positive delta_timestamp (%d) for VM: %s',
                                     delta_timestamp, vm_info['name'])
@@ -311,7 +311,7 @@ def print_alerts(alerts):
     """Print alerts to console"""
     if not alerts:
         return
-    
+
     LOG.debug("Operation message")
     LOG.debug("=" * 60)
     for alert in alerts:
