@@ -7,6 +7,8 @@ import time as t
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def diagnose():
     d={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"vms":{}}
     # Host meminfo
