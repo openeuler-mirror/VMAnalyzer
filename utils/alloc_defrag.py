@@ -22,6 +22,7 @@ def alloc_collect_defrag(samples: List[float], window: int = 100) -> Dict[str, f
     tail = max(recent)
     return {"count": len(recent), "mean": mean, "tail": tail}
 
+
 def alloc_threshold_defrag(value: float, warn: float, crit: float) -> str:
     """Classify *value* against warn/crit thresholds for alloc_defrag."""
     if value >= crit:
@@ -32,12 +33,14 @@ def alloc_threshold_defrag(value: float, warn: float, crit: float) -> str:
         return "warn"
     return "ok"
 
+
 def alloc_rate_defrag(counter_delta: float, elapsed_s: float) -> float:
     """Convert a *counter_delta* taken over *elapsed_s* seconds into a per-second rate."""
     if elapsed_s <= 0:
         LOG.warning("elapsed_s must be > 0 for alloc_defrag")
         return 0.0
     return counter_delta / elapsed_s
+
 
 def alloc_ema_defrag(prev: float, curr: float, alpha: float = 0.2) -> float:
     """Exponentially-weighted moving average for alloc_defrag."""
