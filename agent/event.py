@@ -94,6 +94,6 @@ def handle_vm_lifecycle_event(event_type, vm_name):
         "destroy": f"🔴 VM销毁: {vm_name}",
         "create": f"🆕 VM创建: {vm_name}"
     }
-    
+
     if event_type in event_messages:
         LOG.debug(f"[事件告警] {event_messages[event_type]}")
