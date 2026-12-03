@@ -27,6 +27,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class VMCpuStInfoCollector:
     def __init__(self, output_dir: str = "./get_vm_cpustinfo_data"):
         self.output_dir = output_dir
