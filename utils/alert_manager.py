@@ -3,6 +3,7 @@
 """Alert management system"""
 import logging
 
+
 class AlertManager:
     """Manage and dispatch alerts."""
     def __init__(self):
@@ -22,6 +23,8 @@ class AlertManager:
 
     def get_recent_alerts(self, count=10):
         return self.alert_history[-count:]
+
+
 class AlertManager:
     def __init__(self):
         self._recent = {}
