@@ -136,7 +136,7 @@ def main():
     if all_vms_info:
         LOG_INFO(f"\n===== 所有VM信息检测完成，共处理 {len(all_vms_info)} virtual machines =====")
         filename = analyzer.save_to_json(all_vms_info)
-        
+
         LOG.debug("Operation message")
         for vm_uuid, info in all_vms_info.items():
             LOG.debug(f"VM：{info['name']}（{info['status']}）- 分区数：{len(info['fs_info'])}")
