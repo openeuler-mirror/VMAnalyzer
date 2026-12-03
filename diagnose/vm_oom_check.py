@@ -36,6 +36,7 @@ LOG_ERROR = logging.error
 # English comment for this block.
 OOM_RISK_THRESHOLD = 90.0
 
+
 class VMOomChecker:
     """Documentation for this component."""
 
