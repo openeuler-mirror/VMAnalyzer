@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
 """Manage performance baselines for VM metrics."""
-import json, os, statistics, time, logging
+import json
+import os
+import statistics
+import time
+import logging
 LOG=logging.getLogger(__name__)
 
 class BaselineManager:
