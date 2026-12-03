@@ -18,7 +18,7 @@ import threading
 import time
 import logging
 
-class RepeatedTimer(object):
+class RepeatedTimer:
     """
     A class for repeatedly executing a specified function at a set interval.
 
