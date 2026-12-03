@@ -114,6 +114,7 @@ class VMFactory:
             return None
         return vm.get("analyzers")
 
+
 def scan_active_vms():
     vm_factory = VMFactory()
     for dom in vm_factory.vc.listAllDomains():
