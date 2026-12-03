@@ -8,6 +8,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class CollectionFilter:
     """Filter VMs for collection based on configurable rules."""
     def __init__(self,config_file="/etc/vmanalyzer/collection_filter.json"):
