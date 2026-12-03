@@ -9,6 +9,8 @@ import time as t
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def main():
     result={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"actions":[]}
     ks="/sys/kernel/mm/ksm"
