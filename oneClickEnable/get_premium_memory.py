@@ -18,6 +18,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class QgaMemoryStatus:
     def __init__(self):
         self.conn = self._init_libvirt_conn()
