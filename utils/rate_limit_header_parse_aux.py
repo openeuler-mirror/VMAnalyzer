@@ -3,6 +3,7 @@
 X-RateLimit headers tell clients how much budget remains and when the
 window resets; parsing them avoids blind retries.
 """
+from __future__ import annotations
 import logging
 import time
 
