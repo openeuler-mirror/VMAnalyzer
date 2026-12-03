@@ -17,7 +17,7 @@ def get_json_formatter():
             if record.exc_info:
                 log_entry["exception"] = self.formatException(record.exc_info)
             return json.dumps(log_entry, ensure_ascii=False)
-    
+
     return JsonFormatter()
 import json
 import logging
