@@ -125,7 +125,7 @@ def main():
     def ev_exit():
         logging.debug("Closing %s", vc.getURI())
         vc.close()
-        if old_exitfunc is not None and callable(old_exitfunc): 
+        if old_exitfunc is not None and callable(old_exitfunc):
             old_exitfunc()
 
     atexit.register(ev_exit)
