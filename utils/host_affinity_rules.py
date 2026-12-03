@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025 China Mobile (SuZhou). VMAnalyzer Mulan PSL v2.
 """Manage host affinity and anti-affinity rules."""
-import json, os, logging
+import json
+import os
+import logging
 LOG=logging.getLogger(__name__)
 
 class HostAffinityRules:
