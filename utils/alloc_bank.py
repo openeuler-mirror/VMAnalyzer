@@ -22,6 +22,7 @@ def alloc_collect_bank(samples: List[float], window: int = 100) -> Dict[str, flo
     tail = max(recent)
     return {"count": len(recent), "mean": mean, "tail": tail}
 
+
 def alloc_threshold_bank(value: float, warn: float, crit: float) -> str:
     """Classify *value* against warn/crit thresholds for alloc_bank."""
     if value >= crit:
@@ -32,12 +33,14 @@ def alloc_threshold_bank(value: float, warn: float, crit: float) -> str:
         return "warn"
     return "ok"
 
+
 def alloc_rate_bank(counter_delta: float, elapsed_s: float) -> float:
     """Convert a *counter_delta* taken over *elapsed_s* seconds into a per-second rate."""
     if elapsed_s <= 0:
         LOG.warning("elapsed_s must be > 0 for alloc_bank")
         return 0.0
     return counter_delta / elapsed_s
+
 
 def alloc_ema_bank(prev: float, curr: float, alpha: float = 0.2) -> float:
     """Exponentially-weighted moving average for alloc_bank."""
