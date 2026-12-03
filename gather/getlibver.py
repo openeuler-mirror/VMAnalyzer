@@ -26,7 +26,7 @@ def createConnection(serverName):
   else:
     LOG.debug('------------Connected to QEMU/KVM---------------')
     return conn
-  
+
 def closeConnection(conn):
   try:
     LOG.debug('----------Disconnect from QEMU/KVM--------------')
@@ -67,6 +67,6 @@ if __name__ == '__main__':
   LOG.debug("libvirt version : {}\nlibvert package info : {}".format(ver, pack))
 
   closeConnection(conn)
-  
+
 
 
