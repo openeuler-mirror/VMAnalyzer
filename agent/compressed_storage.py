@@ -8,6 +8,7 @@ import logging
 import shlex
 LOG=logging.getLogger(__name__)
 
+
 class CompressedStorage:
     """Wrap Redis operations with transparent compression."""
     def __init__(self,redis_client,compression_level=6):
