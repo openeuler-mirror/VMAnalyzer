@@ -10,6 +10,7 @@ import subprocess as sp
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class PrometheusExporter:
     """Generate Prometheus-compatible metrics text."""
     def __init__(self):
