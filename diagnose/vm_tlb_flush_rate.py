@@ -7,6 +7,8 @@ import time as t
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def diagnose():
     d={"time":t.strftime("%Y-%m-%dT%H:%M:%SZ",t.gmtime()),"tlb":{}}
     for ln in sp.run("cat /proc/vmstat 2>/dev/null",shell=True,capture_output=True,text=True).stdout.split("\n"):
