@@ -26,6 +26,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class VMMigrationInfoCollector:
     def __init__(self):
         self.migration_data = {
@@ -153,6 +154,7 @@ class VMMigrationInfoCollector:
             LOG_INFO(f"\n迁移VM参数已保存到：{file_path}")
         except Exception as e:
             LOG_ERROR(f"保存JSON文件失败：{str(e)}")
+
 
 def main():
     LOG_INFO("Operation message")
