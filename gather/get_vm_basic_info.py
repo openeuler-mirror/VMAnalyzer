@@ -19,6 +19,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class VMDomainMonitor:
     def __init__(self):
         self.all_vms_data = {
@@ -294,6 +295,7 @@ class VMDomainMonitor:
             LOG_INFO(f"\n所有VM监控数据已保存到：{file_path}")
         except Exception as e:
             LOG_ERROR(f"保存 JSON 文件失败：{str(e)}")
+
 
 def main():
     LOG_INFO("Operation message")
