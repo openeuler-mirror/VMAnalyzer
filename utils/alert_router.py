@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Callable, Dict, List
 
+
 class AlertRouter:
     """Routes alerts to registered handlers based on severity."""
 
