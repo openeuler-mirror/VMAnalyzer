@@ -28,6 +28,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class VMCollector:
     def __init__(self, output_dir: str = "./get_vm_cpu_utilization_data", cmd_timeout: int = 30):
         self.output_dir = output_dir
@@ -158,6 +159,7 @@ class VMCollector:
         except Exception as e:
             LOG_ERROR(f"Failed to save data：{str(e)}")
 
+
 def parse_args():
     """Documentation for this component."""
     parser = argparse.ArgumentParser(description="Operation message")
@@ -173,6 +175,7 @@ def parse_args():
         help="Operation message"
     )
     return parser.parse_args()
+
 
 def main():
     args = parse_args()
