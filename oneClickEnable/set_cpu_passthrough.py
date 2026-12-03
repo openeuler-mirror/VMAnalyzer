@@ -13,6 +13,8 @@ import xml.etree.ElementTree as ET
 import time as t
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def main():
     vm=sys.argv[1] if sys.argv else None
     if not vm:
