@@ -28,6 +28,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class VMCPUTopNCollector:
     def __init__(self, top_n: int = 5, poll_interval: int = 60, output_dir: str = "./vm_cpu_topn_data"):
         self.top_n = top_n
@@ -168,6 +169,7 @@ class VMCPUTopNCollector:
             LOG_INFO("Operation message")
         except Exception as e:
             LOG_ERROR(f"轮询采集异常：{str(e)}")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Operation message")
