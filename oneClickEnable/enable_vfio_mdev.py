@@ -11,6 +11,7 @@ import sys
 
 LOG = logging.getLogger(__name__)
 
+
 def _run(cmd: List[str], check: bool = True) -> Dict[str, Any]:
     """Execute a shell command safely."""
     try:
