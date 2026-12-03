@@ -103,7 +103,7 @@ def get_single_vm_vcpupin(vm_name: str, conn: libvirt.virConnect) -> dict:
         
         vcpu_total = 0
         res = context.xpathEval('/domain/vcpu')
-        if res and len(res) > 0:
+        if res and res:
             vcpu_total = int(res[0].content)
         LOG_INFO(f"{vm_name} - vCPU 总数：{vcpu_total}")
         
@@ -111,7 +111,7 @@ def get_single_vm_vcpupin(vm_name: str, conn: libvirt.virConnect) -> dict:
         socket = 0
         core = 0
         thread = 0
-        if topology and len(topology) > 0:
+        if topology and topology:
             socket = int(topology[0].prop('sockets')) if topology[0].prop('sockets') else 0
             core = int(topology[0].prop('cores')) if topology[0].prop('cores') else 0
             thread = int(topology[0].prop('threads')) if topology[0].prop('threads') else 0
