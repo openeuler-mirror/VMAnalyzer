@@ -44,10 +44,10 @@ def retry(func):
 
 class VMStatsCollector:
     """
-    A class responsible for collecting and recording various 
+    A class responsible for collecting and recording various
     statistics of virtual machines (VMs).
 
-    This class interacts with a VM factory to get information about VMs, 
+    This class interacts with a VM factory to get information about VMs,
     and then retrieves different types of statistics (such as CPU usage,
     memory usage, network traffic, block I/O, and log information) for each VM.
     The collected statistics are then saved to a specified storage.
@@ -76,7 +76,7 @@ class VMStatsCollector:
             "arguments": {
                 "path": "/bin/sh",
                 "arg": ["-c", shell_cmd],
-                "capture-output": True  
+                "capture-output": True
             }
         }
         exec_result = self._send_qga_command(dom, exec_cmd)
