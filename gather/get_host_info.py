@@ -18,6 +18,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class HostHypervisorCollector:
     def __init__(self):
         self.result = {
@@ -266,6 +267,7 @@ class HostHypervisorCollector:
         except IOError as e:
             LOG_ERROR(f"保存 JSON 文件失败：{str(e)}")
             return None
+
 
 def main():
     LOG_INFO("Operation message")
