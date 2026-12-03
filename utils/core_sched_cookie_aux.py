@@ -23,7 +23,7 @@ def cross_tenant(task_cookies, tenant_of):
     for task, cookie in (task_cookies or {}).items():
         if cookie:
             groups.setdefault(cookie, set()).add((tenant_of or {}).get(task))
-    return sum(1 for tenants in groups.values() if len(tenants) > 1)
+    return sum(1 for tenants in groups.values() if tenants)
 
 
 __all__ = ['cookie_sharing', 'cross_tenant']
