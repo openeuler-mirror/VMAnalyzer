@@ -8,6 +8,7 @@ import shlex
 import logging
 LOG = logging.getLogger(__name__)
 
+
 def main():
     vm_data_list = []
     conn = None
