@@ -12,6 +12,7 @@ import shlex
 import logging
 LOG = logging.getLogger(__name__)
 
+
 def execute_cmd(cmd: list, timeout: int = 30) -> Dict[str, Any]:
     """Documentation for this component."""
     result = {
@@ -41,6 +42,7 @@ def execute_cmd(cmd: list, timeout: int = 30) -> Dict[str, Any]:
         result["stderr"] = f"Command raised an exception: {str(e)}"
     return result
 
+
 def get_vm_list() -> list:
     """Documentation for this component."""
     cmd_result = execute_cmd(["virsh", "list", "--all", "--name"])
@@ -51,6 +53,8 @@ def get_vm_list() -> list:
 
 
 """Documentation for this component."""
+
+
 def get_vm_basic_info(vm_name: str) -> Dict[str, Any]:
     result = {
         "vm_name": vm_name,
@@ -88,6 +92,7 @@ def get_vm_basic_info(vm_name: str) -> Dict[str, Any]:
         elif key == "vcpu(s)":
             result["vcpu"] = int(value) if value.isdigit() else 0
     return result
+
 
 def get_vm_uuid(vm_name: str) -> str:
     """Documentation for this component."""
