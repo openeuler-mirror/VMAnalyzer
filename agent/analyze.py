@@ -52,6 +52,15 @@ class VMStatsAnalyze(object):
             if delta_timestamp <= 0:
                 logging.warning("We got wrong timestamp of VM: %s", vm_info['name'])
                 continue
+            # cputime 是 libvirt 的累计值。VM 被销毁后重新拉起（硬重启）时
+            # 该计数器会从 0 重新累计，而 libvirt 会复用相同的 domain id，
+            # 于是同一个 uuid 下会出现「后一条 cputime 比前一条小」的采样对。
+            # 直接按差值计算会把利用率算成负数（例如 -165.00%），并写进
+            # vm['analyzers'] 被后续报表沿用，这里按无效采样对跳过。
+            if delta_cputime < 0:
+                logging.warning("We got decreased cputime of VM: %s "
+                                "(counter reset after reboot)", vm_info['name'])
+                continue
             if vcpu_count <= 0:
                 logging.warning("We got invalid vcpu count of VM: %s", vm_info['name'])
                 continue
