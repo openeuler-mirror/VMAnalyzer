@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import deque
 from typing import Deque, List
 
+
 class ForecastEstimator:
     """Forecasts future metric values using moving average."""
 
