@@ -4,6 +4,8 @@
 import csv
 import logging
 import io
+
+
 class CSVExporter:
     def export(self, data, headers):
         output = io.StringIO()
