@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def health_trend(scores: list[float]) -> str:
     if len(scores) < 2:
         return "stable"
