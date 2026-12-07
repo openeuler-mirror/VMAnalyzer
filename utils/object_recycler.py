@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Any, Callable, Dict, List
 
+
 class ObjectRecycler:
     """Recycles objects by type to minimize allocations."""
 
