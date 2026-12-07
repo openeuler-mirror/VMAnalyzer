@@ -5,6 +5,7 @@ import json
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class DependencyGraph:
     """Model service and resource dependencies between VMs."""
     def __init__(self):
