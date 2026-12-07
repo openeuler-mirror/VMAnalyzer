@@ -4,6 +4,7 @@
 import json, logging, subprocess as sp
 LOG=logging.getLogger(__name__)
 
+
 class NotificationRouter:
     """Send alerts via email, webhook, log, or custom channels."""
     def __init__(self):
