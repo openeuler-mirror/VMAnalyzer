@@ -5,6 +5,7 @@ import time
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class EventCorrelation:
     """Find related events across VMs within time windows."""
     def __init__(self,window_s=60):
