@@ -6,6 +6,7 @@ import os
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class HostAffinityRules:
     """Define and enforce placement rules for VMs."""
     def __init__(self,rules_file="/etc/vmanalyzer/affinity_rules.json"):
