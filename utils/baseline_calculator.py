@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Dict, List, Optional
 
+
 class BaselineCalculator:
     """Calculates and stores baseline values for metrics."""
 
