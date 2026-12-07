@@ -3,6 +3,7 @@
 from __future__ import annotations
 import threading
 
+
 class AsyncLatch:
     """A countdown latch that waits for N threads to complete."""
 
