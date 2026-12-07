@@ -6,6 +6,7 @@ import time
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class CapacityPlanner:
     """Predict when resources will be exhausted based on growth trends."""
     def __init__(self):
