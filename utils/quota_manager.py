@@ -31,7 +31,7 @@ class QuotaManager:
         violations=[]
         if q.get("cpu_pct") and cpu_usage>q["cpu_pct"]: violations.append("cpu")
         if q.get("mem_mb") and mem_usage>q["mem_mb"]: violations.append("memory")
-        return {"exceeded":len(violations)>0,"violations":violations}
+        return {"exceeded":violations,"violations":violations}
 
     def _save(self):
         with open(self.file,"w") as f: json.dump(self.quotas,f,indent=2)
