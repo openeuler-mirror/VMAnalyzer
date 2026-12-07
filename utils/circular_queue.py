@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Any, List, Optional
 
+
 class CircularQueue:
     """A fixed-size circular queue with O(1) enqueue/dequeue."""
 
