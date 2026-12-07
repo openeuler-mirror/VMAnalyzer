@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import List, Any, Callable
 
+
 class MemoryPool:
     """Manages a pool of pre-allocated objects for reuse."""
 
