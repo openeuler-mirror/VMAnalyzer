@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def build_duration_alert(name: str, elapsed_seconds: float, level: str) -> dict:
     return {
         "name": name,
