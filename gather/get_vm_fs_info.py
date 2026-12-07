@@ -21,6 +21,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 class VMAnalyzer:
     def parse_fsinfo(self, raw_fsinfo: List[tuple]) -> List[Dict]:
         parsed_fs_list = []
@@ -123,6 +124,7 @@ class VMAnalyzer:
         except Exception as e:
             LOG_ERROR(f"保存JSON文件失败：{str(e)}")
             raise
+
 
 def main():
     if len(sys.argv) != 1:
