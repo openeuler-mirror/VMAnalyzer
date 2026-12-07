@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import OrderedDict
 from typing import Any, Optional
 
+
 class EvictionPolicy:
     """Base eviction policy interface."""
 
@@ -13,6 +14,7 @@ class EvictionPolicy:
     def evict_candidate(self, cache: OrderedDict) -> Optional[Any]:
         raise NotImplementedError
 
+
 class LRU_Eviction(EvictionPolicy):
     """Least Recently Used eviction."""
     def evict_candidate(self, cache: OrderedDict) -> Optional[Any]:
@@ -20,12 +22,14 @@ class LRU_Eviction(EvictionPolicy):
             return next(iter(cache))
         return None
 
+
 class FIFO_Eviction(EvictionPolicy):
     """First In First Out eviction."""
     def evict_candidate(self, cache: OrderedDict) -> Optional[Any]:
         if cache:
             return next(iter(cache))
         return None
+
 
 class LFU_Eviction(EvictionPolicy):
     """Least Frequently Used eviction."""
