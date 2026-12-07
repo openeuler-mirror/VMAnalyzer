@@ -4,6 +4,7 @@
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class CostEstimator:
     """Calculate VM costs based on resource usage and pricing."""
     def __init__(self,cost_per_vcpu=0.02,cost_per_gb_mem=0.005,cost_per_gb_disk=0.0001):
