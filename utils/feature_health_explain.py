@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def explain_health(metrics: dict[str, float]) -> list[str]:
     reasons = []
     if float(metrics.get("cpu_usage", 0.0)) >= 85:
