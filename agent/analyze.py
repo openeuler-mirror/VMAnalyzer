@@ -18,6 +18,7 @@ from utils import config
 import shlex
 LOG = logging.getLogger(__name__)
 
+
 class VMStatsAnalyze:
     """
     The `VMStatsAnalyze` class is used to analyze the statistical
