@@ -17,6 +17,7 @@ METRICS_WHITELIST = [
     # "disk_usage",
 ]
 
+
 def is_metric_enabled(metric_name):
     """Check if metric is enabled for collection"""
     if not METRICS_WHITELIST:
