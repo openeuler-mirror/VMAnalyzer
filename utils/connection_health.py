@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 from typing import Optional
 
+
 class ConnectionHealth:
     """Monitors connection health via heartbeat signals."""
 
