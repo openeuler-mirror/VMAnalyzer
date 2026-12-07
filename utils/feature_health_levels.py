@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def health_level(score: float) -> str:
     if score < 50:
         return "critical"
