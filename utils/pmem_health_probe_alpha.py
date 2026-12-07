@@ -3,6 +3,7 @@
 NVDIMM health flags arrive as a bitmask; individual flags decide whether the
 device keeps serving or needs replacement.
 """
+from __future__ import annotations
 import logging
 
 LOG = logging.getLogger(__name__)
