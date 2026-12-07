@@ -6,6 +6,7 @@ import re
 import threading
 from typing import Dict, List, Optional, Any
 
+
 class CacheInvalidator:
     """Manages cache entries with TTL expiration and pattern-based invalidation."""
 
