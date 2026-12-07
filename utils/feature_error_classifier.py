@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def classify_error(message: str) -> str:
     text = (message or "").lower()
     if "timeout" in text or "timed out" in text:
