@@ -22,6 +22,7 @@ def perf_collect_p999(samples: List[float], window: int = 100) -> Dict[str, floa
     tail = max(recent)
     return {"count": len(recent), "mean": mean, "tail": tail}
 
+
 def perf_threshold_p999(value: float, warn: float, crit: float) -> str:
     """Classify *value* against warn/crit thresholds for perf_p999."""
     if value >= crit:
@@ -32,12 +33,14 @@ def perf_threshold_p999(value: float, warn: float, crit: float) -> str:
         return "warn"
     return "ok"
 
+
 def perf_rate_p999(counter_delta: float, elapsed_s: float) -> float:
     """Convert a *counter_delta* taken over *elapsed_s* seconds into a per-second rate."""
     if elapsed_s <= 0:
         LOG.warning("elapsed_s must be > 0 for perf_p999")
         return 0.0
     return counter_delta / elapsed_s
+
 
 def perf_ema_p999(prev: float, curr: float, alpha: float = 0.2) -> float:
     """Exponentially-weighted moving average for perf_p999."""
