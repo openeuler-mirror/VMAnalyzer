@@ -33,7 +33,7 @@ class SLAMonitor:
         if not s: return None
         cutoff=time.time()-window_hours*3600
         recent=[v for v in s.get("violations",[]) if v["time"]>=cutoff]
-        return {"total_checks":len(recent),"violations":len(recent),"compliant":len(recent)==0}
+        return {"total_checks":len(recent),"violations":len(recent),"compliant":not recent}
 
     def _load(self):
         if os.path.exists(self.file):
