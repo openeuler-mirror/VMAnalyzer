@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from typing import List, Optional
 
+
 class PathResolver:
     """Resolves and normalizes file paths with base directory support."""
 
