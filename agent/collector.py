@@ -26,6 +26,7 @@ import shlex
 
 logger = logging.getLogger(__name__)
 
+
 def retry(func):
     def wrapper(*args, **kwargs):
         retries = 3
@@ -41,6 +42,7 @@ def retry(func):
                     logging.error(f"[FAILED] VM {vm_name} 执行 {func.__name__} 重试3次失败")
                     return None
     return wrapper
+
 
 class VMStatsCollector:
     """
