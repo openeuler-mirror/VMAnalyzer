@@ -5,6 +5,7 @@ import json
 import pickle
 from typing import Any
 
+
 class DataSerializer:
     """Serializes and deserializes data in multiple formats."""
 
