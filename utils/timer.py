@@ -22,18 +22,18 @@ class RepeatedTimer:
     """
     A class for repeatedly executing a specified function at a set interval.
 
-    This class uses `threading.Timer` to achieve the functionality of 
+    This class uses `threading.Timer` to achieve the functionality of
     repeatedly calling a specified function at regular intervals.
 
     Attributes:
-        _timer (threading.Timer): The internal timer object used for 
+        _timer (threading.Timer): The internal timer object used for
                                   scheduling function calls.
-        interval (float): The time interval (in seconds) between 
+        interval (float): The time interval (in seconds) between
                           each function call.
         function (callable): The function to be called repeatedly.
         args (tuple): Positional arguments to be passed to the function.
         kwargs (dict): Keyword arguments to be passed to the function.
-        is_running (bool): A flag indicating whether the timer is 
+        is_running (bool): A flag indicating whether the timer is
                            currently running.
     """
     def __init__(self, interval, function, *args, **kwargs):
