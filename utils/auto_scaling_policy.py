@@ -5,6 +5,7 @@ import time
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class AutoScalingPolicy:
     """Define and evaluate auto-scaling rules."""
     def __init__(self):
