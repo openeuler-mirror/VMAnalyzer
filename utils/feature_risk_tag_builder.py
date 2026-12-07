@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def build_risk_tags(metrics: dict[str, float]) -> list[str]:
     tags = []
     if float(metrics.get("cpu_usage", 0.0)) >= 85:
