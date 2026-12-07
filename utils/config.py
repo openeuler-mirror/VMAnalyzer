@@ -41,6 +41,7 @@ LOG = logging.getLogger(__name__)
 _config_modified_time = 0
 _config = None
 
+
 def reload_config():
     """Reload configuration file without restarting"""
     global _config_modified_time, _config
