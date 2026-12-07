@@ -7,6 +7,7 @@ import math
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class CorrelationAnalyzer:
     """Compute Pearson correlation between two metric series."""
     @staticmethod
