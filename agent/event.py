@@ -40,6 +40,7 @@ class VMEventLoop:
     def get_uri(self):
         return self.__uri
 
+
 class VMEventLoopNative(VMEventLoop):
     """Documentation for this component."""
     @staticmethod
@@ -83,6 +84,7 @@ class VMEventLoopNative(VMEventLoop):
         global run
         run = False
         logging.debug("connection closed, run=%s", run)
+
 
 def handle_vm_lifecycle_event(event_type, vm_name):
     """Handle VM lifecycle events and trigger alerts"""
