@@ -15,6 +15,8 @@ LOG = logging.getLogger(__name__)
 
 SERVER_NAME = "qemu+ssh://root@192.168.203.132/system"
 LOCAL_NAME = "qemu:///system"
+
+
 def createConnection(serverName):
   if not libvirt:
     LOG.debug('python-libvirt module is missing')
@@ -27,6 +29,7 @@ def createConnection(serverName):
     LOG.debug('------------Connected to QEMU/KVM---------------')
     return conn
 
+
 def closeConnection(conn):
   try:
     LOG.debug('----------Disconnect from QEMU/KVM--------------')
@@ -34,6 +37,7 @@ def closeConnection(conn):
   except (ValueError, TypeError, KeyError):
     LOG.debug('Failed to close connection')
     sys.exit(1)
+
 
 def getESSDSerial(domain, conn):
   if domain is None:
