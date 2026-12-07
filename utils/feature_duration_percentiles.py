@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+
 def percentile(values: list[float], pct: float) -> float:
     if not values:
         return 0.0
