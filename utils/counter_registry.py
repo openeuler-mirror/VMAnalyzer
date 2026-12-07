@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Dict, List
 
+
 class CounterRegistry:
     """Registry of named counters with tag support."""
 
