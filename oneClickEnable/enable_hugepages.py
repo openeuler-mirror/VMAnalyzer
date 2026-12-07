@@ -9,6 +9,8 @@ import time as t
 import shlex
 import logging
 LOG = logging.getLogger(__name__)
+
+
 def main():
     size=sys.argv[1] if sys.argv else "2048"
     count=sys.argv[2] if len(sys.argv)>2 else "1024"
