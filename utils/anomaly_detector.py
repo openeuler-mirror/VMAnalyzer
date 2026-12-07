@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 from typing import Dict, List, Optional, Tuple
 
+
 class AnomalyDetector:
     """Detects anomalies in metric streams using statistical methods."""
 
