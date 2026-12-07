@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Set
 
+
 class MetricFilter:
     """Filters metrics based on include/exclude patterns."""
 
