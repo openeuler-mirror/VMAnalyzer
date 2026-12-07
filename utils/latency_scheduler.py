@@ -22,6 +22,7 @@ def latency_collect_scheduler(samples: List[float], window: int = 100) -> Dict[s
     tail = max(recent)
     return {"count": len(recent), "mean": mean, "tail": tail}
 
+
 def latency_threshold_scheduler(value: float, warn: float, crit: float) -> str:
     """Classify *value* against warn/crit thresholds for latency_scheduler."""
     if value >= crit:
@@ -32,12 +33,14 @@ def latency_threshold_scheduler(value: float, warn: float, crit: float) -> str:
         return "warn"
     return "ok"
 
+
 def latency_rate_scheduler(counter_delta: float, elapsed_s: float) -> float:
     """Convert a *counter_delta* taken over *elapsed_s* seconds into a per-second rate."""
     if elapsed_s <= 0:
         LOG.warning("elapsed_s must be > 0 for latency_scheduler")
         return 0.0
     return counter_delta / elapsed_s
+
 
 def latency_ema_scheduler(prev: float, curr: float, alpha: float = 0.2) -> float:
     """Exponentially-weighted moving average for latency_scheduler."""
