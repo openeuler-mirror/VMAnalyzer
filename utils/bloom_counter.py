@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 from typing import List
 
+
 class BloomCounter:
     """A counting bloom filter for approximate frequency counting."""
 
