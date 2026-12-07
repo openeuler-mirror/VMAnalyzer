@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 from typing import Dict, List, Optional
 
+
 class LeaseManager:
     """Manages time-limited leases on resources."""
 
