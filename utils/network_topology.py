@@ -7,6 +7,7 @@ import shlex
 import subprocess as sp, json, logging
 LOG=logging.getLogger(__name__)
 
+
 class NetworkTopology:
     """Discover network connections between VMs and bridges."""
     @staticmethod
