@@ -7,6 +7,7 @@ import shlex
 import subprocess as sp, os, hashlib, logging
 LOG=logging.getLogger(__name__)
 
+
 class BackupVerifier:
     """Check backup file existence, size, and checksums."""
     @staticmethod
