@@ -2,6 +2,7 @@
 # _*_coding: utf-8 _*_
 """Documentation for this component."""
 
+
 def get_json_formatter():
     """Get a JSON log formatter"""
     import json
@@ -21,6 +22,8 @@ def get_json_formatter():
     return JsonFormatter()
 import json
 import logging
+
+
 class JSONFormatter(logging.Formatter):
     def format(self, record):
         return json.dumps({
