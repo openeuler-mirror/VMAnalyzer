@@ -14,6 +14,8 @@ import time as t
 import logging
 LOG = logging.getLogger(__name__)
 CACHE_MODES=["none","writethrough","writeback","directsync","unsafe"]
+
+
 def main():
     vm=sys.argv[1] if sys.argv else None
     mode=sys.argv[2] if len(sys.argv)>2 else "none"
