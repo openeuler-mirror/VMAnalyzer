@@ -3,6 +3,8 @@
 """Documentation for this component."""
 from __future__ import annotations
 import logging
+
+
 class ErrorHandler:
     def __init__(self, max_retries=3):
         self.errors = []
@@ -19,6 +21,7 @@ from datetime import datetime
 # Error reporting configuration
 ERROR_REPORTING_ENABLED = False
 ERROR_REPORTING_ENDPOINT = ""
+
 
 def report_error(error_type, error_message, context=None):
     """Report errors to external service"""
