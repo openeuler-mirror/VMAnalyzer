@@ -50,6 +50,7 @@ def usage():
     LOG.debug("   --output=FILE, -o  Write analysis results to FILE (JSON Lines)")
     LOG.debug("   --log-level=LEVEL, -q  Set log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)")
 
+
 def main():
     try:
         opts, args = getopt.getopt(sys.argv[1:], "hdmnbltvo:i:t:pq:",
