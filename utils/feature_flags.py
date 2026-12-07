@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from typing import Dict, Optional
 
+
 class FeatureFlags:
     """Manages feature flags with optional persistence."""
 
