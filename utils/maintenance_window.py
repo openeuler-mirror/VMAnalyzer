@@ -7,6 +7,7 @@ import time
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class MaintenanceWindow:
     """Define and check if current time is in a maintenance window."""
     def __init__(self,config_path="/etc/vmanalyzer/maintenance.json"):
