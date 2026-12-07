@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 from typing import Any, List
 
+
 class CSVWriter:
     """Writes data to CSV files with header support."""
 
