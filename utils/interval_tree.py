@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import List, Tuple
 
+
 class IntervalNode:
     """A node in the interval tree."""
     def __init__(self, interval: Tuple[float, float], value=None):
@@ -11,6 +12,7 @@ class IntervalNode:
         self.max_end = interval[1]
         self.left = None
         self.right = None
+
 
 class IntervalTree:
     """Binary search tree for interval overlap queries."""
