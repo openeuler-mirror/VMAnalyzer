@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Dict, Optional
 
+
 class CapacityTracker:
     """Tracks allocated vs total capacity for resources."""
 
