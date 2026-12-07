@@ -5,6 +5,7 @@ import time
 from collections import deque
 from typing import Deque, List, Tuple
 
+
 class MetricWindow:
     """Collects metrics within a sliding time window."""
 
