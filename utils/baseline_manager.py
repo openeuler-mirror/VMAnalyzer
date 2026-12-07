@@ -18,7 +18,7 @@ class BaselineManager:
             except Exception: pass
 
     def create_baseline(self,name,values):
-        self.baselines[name]={"mean":statistics.mean(values),"stdev":statistics.stdev(values) if len(values)>1 else 0,"min":min(values),"max":max(values),"samples":len(values),"created":time.time()}
+        self.baselines[name]={"mean":statistics.mean(values),"stdev":statistics.stdev(values) if values else 0,"min":min(values),"max":max(values),"samples":len(values),"created":time.time()}
         self._save()
 
     def compare(self,name,value):
