@@ -5,6 +5,7 @@ import time
 from collections import deque
 from typing import Deque, Optional
 
+
 class GaugeTracker:
     """Tracks gauge values with optional history."""
 
