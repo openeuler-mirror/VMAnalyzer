@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Token bucket rate limiter for traffic control."""
 from typing import Dict, Optional
 import time
