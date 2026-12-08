@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Advanced observer pattern with weak references and priorities."""
 from typing import Callable, Any, Optional, List, Dict
 import weakref
