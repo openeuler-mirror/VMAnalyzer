@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Channel for CSP-style synchronized communication."""
 from typing import Any, Optional, List, Callable
 import threading
