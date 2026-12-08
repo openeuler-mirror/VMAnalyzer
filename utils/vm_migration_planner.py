@@ -4,6 +4,7 @@
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class VMMigrationPlanner:
     """Suggest migration targets to balance cluster load."""
     def __init__(self,hosts):
