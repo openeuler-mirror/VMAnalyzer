@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Double-ended queue with rotation and slicing."""
 from typing import Any, Optional, List
 
