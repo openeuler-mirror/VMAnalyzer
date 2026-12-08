@@ -4,11 +4,13 @@ from __future__ import annotations
 from typing import Dict, Optional, Tuple
 from enum import Enum
 
+
 class AlertState(Enum):
     """Represents the current alert state for a metric."""
     NORMAL = "normal"
     WARNING = "warning"
     CRITICAL = "critical"
+
 
 class ThresholdEvaluator:
     """Evaluates metric values against thresholds with hysteresis bands."""
