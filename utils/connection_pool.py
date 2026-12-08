@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Connection pool for managing reusable resources."""
 from typing import Any, Callable, Optional, List
 import threading
