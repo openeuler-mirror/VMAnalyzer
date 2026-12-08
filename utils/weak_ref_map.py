@@ -4,6 +4,7 @@ from __future__ import annotations
 import weakref
 from typing import Any, Dict, Optional
 
+
 class WeakRefMap:
     """A map that holds weak references to values."""
 
