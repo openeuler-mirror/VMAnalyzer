@@ -7,6 +7,7 @@ import time
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class TaintTracker:
     """Mark resources with taints to prevent unwanted VM placement."""
     def __init__(self,state_file="/var/lib/vmanalyzer/taints.json"):
