@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Distributed tracer for request flow tracing."""
 from typing import Any, Dict, List, Optional, Callable
 from dataclasses import dataclass, field
