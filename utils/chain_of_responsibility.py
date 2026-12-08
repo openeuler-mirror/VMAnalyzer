@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Chain of responsibility for request handling."""
 from typing import Optional, Any, Dict
 
