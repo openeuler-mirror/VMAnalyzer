@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Priority queue with custom comparator support."""
 import heapq
 from typing import Any, Callable, List, Optional
