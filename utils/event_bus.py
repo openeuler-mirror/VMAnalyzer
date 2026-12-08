@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Event bus for publish/subscribe communication."""
 from typing import Callable, Dict, List, Any
 import weakref
