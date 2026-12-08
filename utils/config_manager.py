@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Configuration manager with layered overrides."""
 from typing import Any, Dict, Optional, List, Callable
 import json
