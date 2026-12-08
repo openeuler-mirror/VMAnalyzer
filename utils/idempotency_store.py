@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Idempotency store for safe operation retries."""
 from typing import Any, Optional, Dict, Callable
 import hashlib
