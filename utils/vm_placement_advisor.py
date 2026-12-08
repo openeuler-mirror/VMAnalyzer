@@ -4,6 +4,7 @@
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class VMPlacementAdvisor:
     """Recommend which host to place a new VM on."""
     def __init__(self,hosts):
