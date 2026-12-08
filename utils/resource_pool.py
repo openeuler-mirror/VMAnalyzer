@@ -4,6 +4,7 @@ from __future__ import annotations
 import threading
 from typing import Any, Callable, List
 
+
 class ResourcePool:
     """Manages a pool of reusable resources with thread safety."""
 
