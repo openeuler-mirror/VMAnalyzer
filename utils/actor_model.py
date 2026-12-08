@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Actor model for concurrent message passing."""
 from typing import Any, Callable, Dict, List, Optional
 import threading
