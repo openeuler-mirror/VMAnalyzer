@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Message queue with priority and delayed delivery."""
 from typing import Any, Optional, Dict, List, Callable
 import threading
