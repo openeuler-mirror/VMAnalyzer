@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Any, List, Tuple
 
+
 class QuadTree:
     """A quad tree for spatial range queries with automatic splitting."""
 
