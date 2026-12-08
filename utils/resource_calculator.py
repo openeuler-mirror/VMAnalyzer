@@ -4,6 +4,7 @@
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class ResourceCalculator:
     """Calculate CPU/memory overcommit ratios and remaining capacity."""
     @staticmethod
