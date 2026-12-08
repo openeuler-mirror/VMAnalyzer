@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Null object pattern for safe null handling."""
 from typing import Any, Optional, Callable, Dict, List
 from abc import ABC, abstractmethod
