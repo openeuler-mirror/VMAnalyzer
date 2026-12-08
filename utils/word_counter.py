@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Word frequency counter with statistics."""
 import re
 from collections import Counter
