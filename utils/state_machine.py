@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Finite state machine with transition table."""
 from typing import Any, Optional, Dict, Set, Callable
 
