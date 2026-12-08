@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Quota enforcer for resource usage limits."""
 from typing import Dict, Optional, List, Callable
 from dataclasses import dataclass, field
