@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Pipeline pattern for chained data processing."""
 from typing import Any, Callable, List, Optional
 
