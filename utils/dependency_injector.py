@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Lightweight dependency injection container."""
 from typing import Any, Callable, Dict, Type, Optional
 
