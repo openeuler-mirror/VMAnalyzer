@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Template method pattern for algorithm skeletons."""
 from abc import ABC, abstractmethod
 from typing import List, Any
