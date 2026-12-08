@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Specification pattern for composable business rules."""
 from typing import TypeVar, Generic, Any, List, Callable
 from abc import ABC, abstractmethod
