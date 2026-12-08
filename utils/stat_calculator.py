@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Statistical calculator for descriptive statistics."""
 import math
 from typing import List, Optional, Dict
