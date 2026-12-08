@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Matrix operations including multiply and transpose."""
 from typing import List
 
