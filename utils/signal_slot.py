@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Signal/slot mechanism for type-safe component communication."""
 from typing import Callable, Any, List, Optional, Dict, Set
 import threading
