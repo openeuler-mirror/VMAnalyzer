@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Circular ring buffer for fixed-size data streaming."""
 from typing import Any, Optional, List
 
