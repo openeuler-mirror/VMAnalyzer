@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Mediator pattern for decoupled component communication."""
 from typing import Dict, List, Any, Callable, Optional, Set
 from collections import defaultdict
