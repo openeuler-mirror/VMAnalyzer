@@ -3,12 +3,14 @@
 from __future__ import annotations
 from typing import List
 
+
 class SuffixTrieNode:
     """A node in the suffix trie."""
     def __init__(self):
         self.children = {}
         self.is_end = False
         self.positions = []
+
 
 class SuffixTrie:
     """A trie storing all suffixes of a string for pattern matching."""
