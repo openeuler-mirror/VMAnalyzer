@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Shrink text columns so a table fits a maximum display width.
 
 Terminal reports lose alignment when a single wide column wraps.  Shrinking
