@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Future and promise pattern for asynchronous result handling."""
 from typing import Any, Callable, Optional, List, TypeVar, Generic
 import threading
