@@ -7,6 +7,7 @@ import shlex
 import subprocess as sp, json, os, logging
 LOG=logging.getLogger(__name__)
 
+
 class VMTemplateManager:
     """List, export, and import VM XML templates."""
     def __init__(self,template_dir="/var/lib/vmanalyzer/templates"):
