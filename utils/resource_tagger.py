@@ -5,6 +5,7 @@ import json
 import os
 from typing import Dict, List, Set, Optional
 
+
 class ResourceTagger:
     """Manages tags for VM resources with persistence support."""
 
