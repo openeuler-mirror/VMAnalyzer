@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Adapter pattern for interface compatibility."""
 from typing import Any, Dict, List
 
