@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Text parser with tokenizer for structured text extraction."""
 import re
 from typing import List, Dict, Optional
