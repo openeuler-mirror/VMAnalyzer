@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Task scheduler with periodic and one-time job execution."""
 from typing import Callable, Any, Optional, List, Dict
 import threading
