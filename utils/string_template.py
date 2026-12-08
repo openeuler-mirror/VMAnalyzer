@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict
 
+
 class StringTemplate:
     """Renders templates with {{variable}} placeholders."""
 
