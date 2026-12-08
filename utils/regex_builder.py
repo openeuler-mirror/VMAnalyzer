@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Regex pattern builder for fluent regex construction."""
 import re
 from typing import List, Optional
