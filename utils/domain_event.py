@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Domain event dispatcher for Domain-Driven Design."""
 from typing import Any, Callable, Dict, List, Optional, Set
 from collections import defaultdict
