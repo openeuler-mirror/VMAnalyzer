@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Dict, List, Tuple
 
+
 class SparseMatrix:
     """A sparse matrix using dictionary-of-keys representation."""
 
