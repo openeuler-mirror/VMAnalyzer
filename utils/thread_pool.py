@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Thread pool for concurrent task execution with futures."""
 from typing import Callable, Any, List, Optional, Dict
 import threading
