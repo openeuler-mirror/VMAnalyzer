@@ -3,6 +3,7 @@
 Smooth WRR avoids bursts to high-weight backends; the current-weight table is
 advanced one pick at a time.
 """
+from __future__ import annotations
 import logging
 
 LOG = logging.getLogger(__name__)
