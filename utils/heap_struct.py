@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Min-heap implementation with priority queue."""
 from typing import List, Any, Optional
 
