@@ -116,7 +116,7 @@ def main():
         count = count + 1
         time.sleep(1)
 
-    vc.domainEventDeregister(ev.domain_event_callback)
+    vc.domainEventDeregister(event.domEventCallback)
     vc.unregisterCloseCallback()
     vc.close()
 
