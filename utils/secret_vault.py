@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Secret vault for secure credential management."""
 from typing import Dict, Optional, Any
 import hashlib
