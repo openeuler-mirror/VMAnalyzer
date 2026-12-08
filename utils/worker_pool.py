@@ -5,6 +5,7 @@ import threading
 import queue
 from typing import Callable, List
 
+
 class WorkerPool:
     """A simple thread pool for executing tasks concurrently."""
 
