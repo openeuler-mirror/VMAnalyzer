@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Deduplication cache using content-based addressing."""
 from typing import Any, Optional, Dict, List, Set
 import hashlib
