@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Tuple
 
+
 class SizeFormatter:
     """Formats byte counts into human-readable strings."""
 
