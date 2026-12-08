@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Hash map with separate chaining for collision resolution."""
 from typing import Any, Optional, List
 
