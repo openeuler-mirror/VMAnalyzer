@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Consistent hashing ring for distributed cache and sharding."""
 from typing import Dict, List, Optional, Set
 from collections import defaultdict
