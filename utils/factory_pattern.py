@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Factory pattern for creating shape objects."""
 from typing import Dict, Type, Any
 from abc import ABC, abstractmethod
