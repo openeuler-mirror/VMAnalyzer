@@ -7,6 +7,7 @@ import time
 import logging
 LOG=logging.getLogger(__name__)
 
+
 class SLAMonitor:
     """Track SLA metrics like availability and performance."""
     def __init__(self,sla_file="/var/lib/vmanalyzer/sla.json"):
