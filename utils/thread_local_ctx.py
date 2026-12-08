@@ -4,6 +4,7 @@ from __future__ import annotations
 import threading
 from typing import Any, Dict, Optional
 
+
 class ThreadLocalContext:
     """Manages per-thread context variables."""
 
