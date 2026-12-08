@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Load balancer with multiple distribution strategies."""
 from typing import List, Dict, Any, Optional, Callable
 from enum import Enum
