@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """CRC checksum calculator with multiple polynomial options."""
 from typing import int
 
