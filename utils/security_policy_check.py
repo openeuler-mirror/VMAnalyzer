@@ -7,6 +7,7 @@ import shlex
 import subprocess as sp, json, logging
 LOG=logging.getLogger(__name__)
 
+
 class SecurityPolicyCheck:
     """Validate VMs against security best practices."""
     CHECKS = {
