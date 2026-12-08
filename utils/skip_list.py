@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Skip list for ordered key-value storage."""
 import random
 from typing import Any, Optional
