@@ -22,6 +22,7 @@ logging.basicConfig(
 LOG_INFO = logging.info
 LOG_ERROR = logging.error
 
+
 def parse_affinity_string(affinity_str: str) -> list:
     allowed_cpus = []
     affinity_str = affinity_str.strip().lower()
@@ -46,6 +47,7 @@ def parse_affinity_string(affinity_str: str) -> list:
         LOG_ERROR(f"不支持的亲和性格式：{affinity_str}")
 
     return allowed_cpus
+
 
 def extract_affinity_from_output(output: str, vcpu_id: int) -> str:
     output_lines = [line.strip() for line in output.split('\n') if line.strip()]
@@ -72,6 +74,7 @@ def extract_affinity_from_output(output: str, vcpu_id: int) -> str:
             return line
 
     return ""
+
 
 def get_single_vm_vcpupin(vm_name: str, conn: libvirt.virConnect) -> dict:
     dom = None
@@ -226,6 +229,7 @@ def get_single_vm_vcpupin(vm_name: str, conn: libvirt.virConnect) -> dict:
 
     return vm_stats
 
+
 def get_all_vms_vcpupin() -> dict:
     """Documentation for this component."""
     conn = None
@@ -260,6 +264,7 @@ def get_all_vms_vcpupin() -> dict:
             LOG_INFO("Operation message")
 
     return all_vms_stats
+
 
 def main():
     if len(sys.argv) != 1:
