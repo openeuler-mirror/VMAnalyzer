@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import List, Tuple
 
+
 class TrendAnalyzer:
     """Analyzes linear trends in metric data using least squares."""
 
