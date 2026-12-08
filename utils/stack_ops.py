@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Stack with minimum and maximum tracking."""
 from typing import Any, Optional
 
