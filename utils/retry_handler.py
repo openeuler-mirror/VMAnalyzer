@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Retry handler with exponential backoff and jitter."""
 from typing import Callable, Any, Optional, List, Type
 import time
