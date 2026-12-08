@@ -4,6 +4,7 @@ from __future__ import annotations
 import weakref
 from typing import Any, Optional
 
+
 class WeakCache:
     """Cache that uses weak references so unused entries can be GC'd."""
 
