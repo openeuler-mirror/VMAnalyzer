@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Projection store for maintaining read-optimized models."""
 from typing import Any, Dict, List, Optional, Callable
 from collections import defaultdict
