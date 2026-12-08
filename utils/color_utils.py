@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Color space conversion between RGB, HSL, and HEX."""
 from typing import Tuple
 
