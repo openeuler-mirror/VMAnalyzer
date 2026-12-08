@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Flyweight pattern for memory-efficient shared objects."""
 from typing import Dict, Any, Optional, List
 
