@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Unit of work pattern for transactional operations."""
 from typing import Dict, List, Any, Optional, Callable, Set
 import threading
