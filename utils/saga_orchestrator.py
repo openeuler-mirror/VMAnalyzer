@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Saga orchestrator for managing distributed transactions."""
 from typing import Callable, Any, List, Dict, Optional, Tuple
 from enum import Enum
