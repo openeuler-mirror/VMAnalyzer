@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Repository pattern for abstracted data access."""
 from typing import Generic, TypeVar, List, Optional, Dict, Any, Callable
 from abc import ABC, abstractmethod
