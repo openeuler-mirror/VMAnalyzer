@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Command pattern with undo/redo support."""
 from typing import Any, List, Callable
 from collections import deque
