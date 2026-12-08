@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Disjoint set with path halving optimization."""
 from typing import Dict, List
 
