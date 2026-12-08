@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Quickselect algorithm for finding kth smallest element."""
 import random
 from typing import List, Any
