@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Read-write lock for concurrent read access with exclusive writes."""
 from typing import Optional
 import threading
