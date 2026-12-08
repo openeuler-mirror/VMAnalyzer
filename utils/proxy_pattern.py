@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Proxy pattern for controlled access to resources."""
 from typing import Any, Dict, Optional
 
