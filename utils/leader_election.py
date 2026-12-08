@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Leader election using Bully algorithm variant."""
 from typing import Dict, List, Optional, Callable
 from dataclasses import dataclass, field
