@@ -7,6 +7,7 @@ import shlex
 import subprocess as sp, json, time, statistics, logging
 LOG=logging.getLogger(__name__)
 
+
 class PerformanceProfiler:
     """Collect and analyze detailed performance profile."""
     def __init__(self):
