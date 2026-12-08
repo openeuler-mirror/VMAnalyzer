@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Doubly linked list with traversal and manipulation."""
 from typing import Any, Optional, List
 
