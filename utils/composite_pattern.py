@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Composite pattern for hierarchical tree structures."""
 from typing import List, Optional, Any
 
