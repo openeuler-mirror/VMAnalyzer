@@ -22,6 +22,7 @@ def rate_collect_quota(samples: List[float], window: int = 100) -> Dict[str, flo
     tail = max(recent)
     return {"count": len(recent), "mean": mean, "tail": tail}
 
+
 def rate_threshold_quota(value: float, warn: float, crit: float) -> str:
     """Classify *value* against warn/crit thresholds for rate_quota."""
     if value >= crit:
@@ -32,12 +33,14 @@ def rate_threshold_quota(value: float, warn: float, crit: float) -> str:
         return "warn"
     return "ok"
 
+
 def rate_rate_quota(counter_delta: float, elapsed_s: float) -> float:
     """Convert a *counter_delta* taken over *elapsed_s* seconds into a per-second rate."""
     if elapsed_s <= 0:
         LOG.warning("elapsed_s must be > 0 for rate_quota")
         return 0.0
     return counter_delta / elapsed_s
+
 
 def rate_ema_quota(prev: float, curr: float, alpha: float = 0.2) -> float:
     """Exponentially-weighted moving average for rate_quota."""
