@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Memento pattern for state capture and restoration."""
 from typing import Any, List, Dict
 
