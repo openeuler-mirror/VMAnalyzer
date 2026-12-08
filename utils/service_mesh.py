@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Service mesh sidecar proxy for traffic management."""
 from typing import Dict, List, Optional, Callable, Any
 from dataclasses import dataclass, field
