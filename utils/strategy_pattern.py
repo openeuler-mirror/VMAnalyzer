@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Strategy pattern for interchangeable algorithms."""
 from typing import List, Any, Protocol
 
