@@ -5,6 +5,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Optional
 
+
 class TimeParser:
     """Parses various time string formats."""
 
