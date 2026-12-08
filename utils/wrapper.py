@@ -14,6 +14,7 @@
 
 import logging
 
+
 def singleton(cls, *args, **kwargs):
     instance = {}
 
