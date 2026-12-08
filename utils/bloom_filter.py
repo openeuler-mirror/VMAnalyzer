@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Bloom filter for probabilistic membership testing."""
 import hashlib
 from typing import List
