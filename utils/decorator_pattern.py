@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Decorator pattern for extending component behavior."""
 from typing import Any, Protocol
 
