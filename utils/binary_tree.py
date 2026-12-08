@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Binary search tree with insert, search, and traversal."""
 from typing import Any, Optional, List
 
