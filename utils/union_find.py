@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Union-find with path compression and union by rank."""
 from typing import Dict, List
 
