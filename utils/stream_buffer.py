@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import List
 
+
 class StreamBuffer:
     """Buffers stream data and processes in fixed-size chunks."""
 
