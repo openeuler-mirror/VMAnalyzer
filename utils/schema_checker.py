@@ -3,6 +3,7 @@
 from __future__ import annotations
 from typing import Any, Dict, List, Union
 
+
 class SchemaChecker:
     """Validates data against a defined schema."""
 
