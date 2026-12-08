@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Heartbeat monitor for detecting service liveness."""
 from typing import Dict, Set, Callable, Optional, List
 from dataclasses import dataclass, field
