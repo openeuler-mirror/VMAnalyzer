@@ -4,6 +4,7 @@
 import subprocess as sp, re, logging
 LOG=logging.getLogger(__name__)
 
+
 class VersionCompatibility:
     """Verify libvirt, QEMU, and kernel versions are compatible."""
     @staticmethod
