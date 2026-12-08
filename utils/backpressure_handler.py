@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Backpressure handler for managing flow control."""
 from typing import Callable, Any, Optional, List, Dict
 from enum import Enum
