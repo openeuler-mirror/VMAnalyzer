@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Grapheme cluster counting.
 
 User-perceived characters join code points with combining marks; counting
