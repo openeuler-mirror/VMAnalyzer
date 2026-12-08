@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Iterator pattern for custom collection traversal."""
 from typing import Any, List, Optional, Callable, Iterator
 from abc import ABC, abstractmethod
