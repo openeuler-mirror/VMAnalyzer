@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Merge sort implementation with custom comparator."""
 from typing import List, Callable, Any
 
