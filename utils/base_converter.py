@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Number base converter supporting arbitrary bases."""
 from typing import str
 
