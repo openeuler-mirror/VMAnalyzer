@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Convert a numeric series into a compact block sparkline string.
 
 Sparklines fit a trend into a table cell, which is valuable when the full
