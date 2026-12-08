@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Observer pattern with weak references."""
 import weakref
 from typing import Callable, Any, List
