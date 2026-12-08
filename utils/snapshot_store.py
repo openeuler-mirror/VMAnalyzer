@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Snapshot store for periodic state persistence."""
 from typing import Any, Dict, List, Optional, Callable
 import time
