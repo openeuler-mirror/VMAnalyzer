@@ -5,6 +5,7 @@ import socket
 import time
 from typing import Optional
 
+
 class SocketWrapper:
     """Wraps a socket with auto-reconnect on failure."""
 
