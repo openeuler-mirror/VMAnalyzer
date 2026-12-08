@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Async logger with buffered file writing and log rotation."""
 from typing import Optional, List, Dict, Any
 import threading
