@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Counting semaphore with permit management."""
 from typing import Optional, List, Callable
 import threading
