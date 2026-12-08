@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Trie data structure for prefix matching."""
 from typing import List, Optional
 
