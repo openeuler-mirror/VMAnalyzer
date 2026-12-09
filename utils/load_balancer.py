@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Load balancer with multiple distribution strategies."""
+from __future__ import annotations
 from typing import List, Dict, Any, Optional, Callable
 from enum import Enum
 import random
