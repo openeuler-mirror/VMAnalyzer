@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Number base converter supporting arbitrary bases."""
+from __future__ import annotations
 from typing import str
 
 DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
