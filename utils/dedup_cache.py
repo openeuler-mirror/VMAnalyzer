@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Deduplication cache using content-based addressing."""
+from __future__ import annotations
 from typing import Any, Optional, Dict, List, Set
 import hashlib
 import time
