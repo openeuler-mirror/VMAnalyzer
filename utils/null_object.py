@@ -2,6 +2,8 @@
 """Null object pattern for safe null handling."""
 from typing import Any, Optional, Callable, Dict, List
 from abc import ABC, abstractmethod
+import logging
+LOG = logging.getLogger(__name__)
 
 class Logger(ABC):
     @abstractmethod
@@ -15,11 +17,11 @@ class Logger(ABC):
 
 class ConsoleLogger(Logger):
     def info(self, msg: str) -> None:
-        print(f"[INFO] {msg}")
+        LOG.debug(f"[INFO] {msg}")
     def error(self, msg: str) -> None:
-        print(f"[ERROR] {msg}")
+        LOG.debug(f"[ERROR] {msg}")
     def debug(self, msg: str) -> None:
-        print(f"[DEBUG] {msg}")
+        LOG.debug(f"[DEBUG] {msg}")
     def is_null(self) -> bool:
         return False
 
