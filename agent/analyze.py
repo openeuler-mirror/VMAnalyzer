@@ -298,8 +298,9 @@ class VMStatsAnalyze:
                 if vm_stats_info[i]['uuid'] != vm_stats_info[i+1]['uuid']:
                     logging.warning('Skipping mismatched VM stats sample for VM: %s', vm_info['name'])
                     continue
-                analyzers_info = {key: vm_stats_info[i][key] for key in key_map[label]}
-                analyzers_info['TimeStamp'] = vm_stats_info[i + 1]['timestamp']
+                sample = vm_stats_info[i + 1]
+                analyzers_info = {key: sample[key] for key in key_map[label]}
+                analyzers_info['TimeStamp'] = sample['timestamp']
                 analyzers_list.append({vm_info['name']: analyzers_info})
 
         else:
