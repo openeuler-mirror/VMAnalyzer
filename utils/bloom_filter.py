@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bloom filter for probabilistic membership testing."""
+from __future__ import annotations
 import hashlib
 from typing import List
 
