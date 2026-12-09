@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Flyweight pattern for memory-efficient shared objects."""
+from __future__ import annotations
 from typing import Dict, Any, Optional, List
 
 class TreeType:
