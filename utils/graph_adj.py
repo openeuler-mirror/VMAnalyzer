@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Graph with adjacency list, BFS and DFS traversal."""
+from __future__ import annotations
 from collections import deque
 from typing import List, Dict, Set
 
