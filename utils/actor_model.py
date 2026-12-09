@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Actor model for concurrent message passing."""
+from __future__ import annotations
 from typing import Any, Callable, Dict, List, Optional
 import threading
 from queue import Queue
