@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Hash map with separate chaining for collision resolution."""
+from __future__ import annotations
 from typing import Any, Optional, List
 
 class HashEntry:
