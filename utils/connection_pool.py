@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Connection pool for managing reusable resources."""
+from __future__ import annotations
 from typing import Any, Callable, Optional, List
 import threading
 import time
