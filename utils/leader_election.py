@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Leader election using Bully algorithm variant."""
+from __future__ import annotations
 from typing import Dict, List, Optional, Callable
 from dataclasses import dataclass, field
 from enum import Enum
