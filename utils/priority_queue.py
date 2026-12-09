@@ -30,7 +30,7 @@ class PriorityQueue:
         return len(self._heap)
 
     def is_empty(self) -> bool:
-        return len(self._heap) == 0
+        return not self._heap
 
     def clear(self) -> None:
         self._heap.clear()
