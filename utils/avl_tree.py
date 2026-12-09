@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """AVL tree with self-balancing rotations."""
+from __future__ import annotations
 from typing import Any, Optional, List
 
 class AVLNode:
