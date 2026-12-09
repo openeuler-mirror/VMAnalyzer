@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Mediator pattern for decoupled component communication."""
+from __future__ import annotations
 from typing import Dict, List, Any, Callable, Optional, Set
 from collections import defaultdict
 import threading
