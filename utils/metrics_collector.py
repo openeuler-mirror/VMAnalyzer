@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Metrics collector for counters, gauges, and histograms."""
+from __future__ import annotations
 from typing import Dict, List, Optional, Any
 import threading
 import time
