@@ -114,5 +114,28 @@ class VMStatsAnalyze(unittest.TestCase):
         self.assertEqual(len(result), 2)
         self.assertEqual(result[1][vm_uuid]['trend'], 'falling')
 
+    def test_analyze_skips_cputime_counter_reset(self):
+        #VM 硬重启后 cputime 从 0 重新累计，同一 uuid 下会出现递减的采样对，
+        #不能据此算出负数利用率。
+        vm_factory = vm.VMFactory()
+        vm_uuid = 'reboot-reset-uuid'
+        vm_info = {'uuid': vm_uuid, 'name': 'reboot-vm', 'cpu_util': 0.0}
+        test_id = 1001
+        vm_factory.addVM(test_id, vm_info)
+        analyzer = analyze.VMStatsAnalyze(vm_factory)
+
+        stats = [
+            {'uuid': vm_uuid, 'timestamp': 1000, 'cputime': 100 * 10 ** 9, 'vcpus': 1},
+            {'uuid': vm_uuid, 'timestamp': 1060, 'cputime': 1 * 10 ** 9, 'vcpus': 1},
+            {'uuid': vm_uuid, 'timestamp': 1120, 'cputime': 31 * 10 ** 9, 'vcpus': 1},
+        ]
+        result = analyzer.analyzeStats(test_id, stats)
+
+        for entry in result:
+            self.assertGreaterEqual(entry[vm_uuid]['Current_cpu_utilization'], 0.0)
+        # 复位那一对（100e9 -> 1e9）被跳过，只剩 1e9 -> 31e9
+        self.assertEqual(len(result), 1)
+        self.assertAlmostEqual(result[0][vm_uuid]['Current_cpu_utilization'], 50.0, places=4)
+
 if __name__ == "__main__":
         unittest.main()
