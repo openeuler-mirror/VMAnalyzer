@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Consistent hashing ring for distributed cache and sharding."""
+from __future__ import annotations
 from typing import Dict, List, Optional, Set
 from collections import defaultdict
 import hashlib
