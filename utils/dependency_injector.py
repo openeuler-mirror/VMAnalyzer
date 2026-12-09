@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lightweight dependency injection container."""
+from __future__ import annotations
 from typing import Any, Callable, Dict, Type, Optional
 
 class DIContainer:
