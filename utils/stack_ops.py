@@ -35,7 +35,7 @@ class MinMaxStack:
         return self._max_stack[-1] if self._max_stack else None
 
     def is_empty(self) -> bool:
-        return len(self._stack) == 0
+        return not self._stack
 
     def size(self) -> int:
         return len(self._stack)
