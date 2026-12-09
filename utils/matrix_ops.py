@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Matrix operations including multiply and transpose."""
+from __future__ import annotations
 from typing import List
 
 class Matrix:
