@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Channel for CSP-style synchronized communication."""
+from __future__ import annotations
 from typing import Any, Optional, List, Callable
 import threading
 from queue import Queue, Empty, Full
