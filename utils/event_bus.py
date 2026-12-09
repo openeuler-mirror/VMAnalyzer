@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Event bus for publish/subscribe communication."""
+from __future__ import annotations
 from typing import Callable, Dict, List, Any
 import weakref
 
