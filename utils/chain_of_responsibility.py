@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Chain of responsibility for request handling."""
+from __future__ import annotations
 from typing import Optional, Any, Dict
 
 class Request:
