@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Adapter pattern for interface compatibility."""
 from typing import Any, Dict, List
+import logging
+LOG = logging.getLogger(__name__)
 
 class LegacyLogger:
     def write_message(self, msg: str) -> None:
-        print(f"[LEGACY] {msg}")
+        LOG.debug(f"[LEGACY] {msg}")
 
     def write_error(self, err: str) -> None:
-        print(f"[LEGACY ERROR] {err}")
+        LOG.debug(f"[LEGACY ERROR] {err}")
 
 class ModernLogInterface:
     def log(self, level: str, message: str, context: Dict = None) -> None:
@@ -17,7 +19,7 @@ class JSONLogger(ModernLogInterface):
     def log(self, level: str, message: str, context: Dict = None) -> None:
         import json
         entry = {"level": level, "message": message, "context": context or {}}
-        print(json.dumps(entry))
+        LOG.debug(json.dumps(entry))
 
 class LoggerAdapter(ModernLogInterface):
     def __init__(self, legacy: LegacyLogger):
