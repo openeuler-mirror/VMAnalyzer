@@ -83,7 +83,7 @@ class Semaphore:
 
     @property
     def has_queued_threads(self) -> bool:
-        return self._fair and len(self._wait_queue) > 0
+        return self._fair and self._wait_queue
 
     @property
     def queue_length(self) -> int:
