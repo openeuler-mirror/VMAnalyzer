@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pipeline pattern for chained data processing."""
+from __future__ import annotations
 from typing import Any, Callable, List, Optional
 
 class PipelineStep:
