@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Health check monitor for service status."""
+from __future__ import annotations
 from typing import Dict, List, Callable, Any, Optional
 from enum import Enum
 import time
