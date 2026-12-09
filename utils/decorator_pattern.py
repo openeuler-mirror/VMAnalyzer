@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Decorator pattern for extending component behavior."""
+from __future__ import annotations
 from typing import Any, Protocol
 
 class Component(Protocol):
