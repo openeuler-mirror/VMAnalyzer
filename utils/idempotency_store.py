@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Idempotency store for safe operation retries."""
+from __future__ import annotations
 from typing import Any, Optional, Dict, Callable
 import hashlib
 import time
