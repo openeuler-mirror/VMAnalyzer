@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Geographic distance calculator with multiple formulas."""
+from __future__ import annotations
 import math
 from typing import Tuple
 
