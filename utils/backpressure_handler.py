@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Backpressure handler for managing flow control."""
+from __future__ import annotations
 from typing import Callable, Any, Optional, List, Dict
 from enum import Enum
 import threading
