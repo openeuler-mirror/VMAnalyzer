@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Min-heap implementation with priority queue."""
+from __future__ import annotations
 from typing import List, Any, Optional
 
 class MinHeap:
