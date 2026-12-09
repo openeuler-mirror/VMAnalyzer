@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Disjoint set with path halving optimization."""
+from __future__ import annotations
 from typing import Dict, List
 
 class DisjointSet:
