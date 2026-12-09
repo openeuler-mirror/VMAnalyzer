@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builder pattern for constructing complex configurations."""
+from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 class ConfigBuilder:
