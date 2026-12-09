@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bulkhead pattern for resource isolation and fault tolerance."""
+from __future__ import annotations
 from typing import Dict, Optional, List, Any, Callable
 from dataclasses import dataclass, field
 from collections import defaultdict
