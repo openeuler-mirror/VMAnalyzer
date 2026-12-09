@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Domain event dispatcher for Domain-Driven Design."""
+from __future__ import annotations
 from typing import Any, Callable, Dict, List, Optional, Set
 from collections import defaultdict
 import time
