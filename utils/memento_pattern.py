@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Memento pattern for state capture and restoration."""
+from __future__ import annotations
 from typing import Any, List, Dict
 
 class EditorMemento:
