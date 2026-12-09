@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Async logger with buffered file writing and log rotation."""
+from __future__ import annotations
 from typing import Optional, List, Dict, Any
 import threading
 import time
