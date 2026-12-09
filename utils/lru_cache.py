@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """LRU cache implementation using OrderedDict."""
+from __future__ import annotations
 from collections import OrderedDict
 from typing import Any, Optional
 
