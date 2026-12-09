@@ -13,6 +13,8 @@
 # See the Mulan PSL v2 for more details.
 import libvirt
 from argparse import ArgumentParser
+import logging
+LOG = logging.getLogger(__name__)
 
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("domain")
@@ -22,14 +24,14 @@ args = parser.parse_args()
 try:
     conn = libvirt.open(None)
 except libvirt.libvirtError:
-    print("failed to open")
+    LOG.debug("failed to open")
     exit(1)
 
 try:
     dom = conn.lookupByName(args.domain)
 except libvirt.libvirtError:
-    print(f"ERROR: domain '{args.domain}' is not running or does not exist")
+    LOG.debug(f"ERROR: domain '{args.domain}' is not running or does not exist")
     exit(0)
 
 downtime = dom.liveupgrade(1, 2000, -1, None)
-print(downtime)
+LOG.debug(downtime)
