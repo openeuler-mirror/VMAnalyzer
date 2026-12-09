@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Advanced observer pattern with weak references and priorities."""
+from __future__ import annotations
 from typing import Callable, Any, Optional, List, Dict
 import weakref
 import threading
