@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Color space conversion between RGB, HSL, and HEX."""
+from __future__ import annotations
 from typing import Tuple
 
 def hex_to_rgb(hex_color: str) -> Tuple[int, int, int]:
