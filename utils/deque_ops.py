@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Double-ended queue with rotation and slicing."""
+from __future__ import annotations
 from typing import Any, Optional, List
 
 class Deque:
