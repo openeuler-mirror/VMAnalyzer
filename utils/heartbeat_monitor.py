@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Heartbeat monitor for detecting service liveness."""
+from __future__ import annotations
 from typing import Dict, Set, Callable, Optional, List
 from dataclasses import dataclass, field
 import time
