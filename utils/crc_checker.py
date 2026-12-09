@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """CRC checksum calculator with multiple polynomial options."""
+from __future__ import annotations
 from typing import int
 
 class CRCCalculator:
