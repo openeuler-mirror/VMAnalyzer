@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bit array for compact boolean storage."""
+from __future__ import annotations
 from typing import List
 
 class BitArray:
