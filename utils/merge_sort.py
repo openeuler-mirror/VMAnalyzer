@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Merge sort implementation with custom comparator."""
+from __future__ import annotations
 from typing import List, Callable, Any
 
 def merge_sort(arr: List[Any], comparator: Callable = None) -> List[Any]:
