@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Command pattern with undo/redo support."""
+from __future__ import annotations
 from typing import Any, List, Callable
 from collections import deque
 
