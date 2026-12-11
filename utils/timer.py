@@ -24,21 +24,27 @@ class RepeatedTimer(object):
         self.args = args
         self.kwargs = kwargs
         self.is_running = False
+        self._stopped = False
         self.start()
 
     def _run(self):
         self.is_running = False
+        # A Threading.Timer callback that already fired cannot be canceled by
+        # stop(); re-check the terminal state here so shutdown is final.
+        if self._stopped:
+            return
         self.start()
         self.function(*self.args, **self.kwargs)
 
     def start(self):
-        if not self.is_running:
+        if not self.is_running and not self._stopped:
             # Schedule next call based on current time to avoid drift accumulation
             self._timer = threading.Timer(self.interval, self._run)
             self._timer.start()
             self.is_running = True
 
     def stop(self):
+        self._stopped = True
         if self._timer:
             self._timer.cancel()
         self.is_running = False
