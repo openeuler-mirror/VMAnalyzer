@@ -80,11 +80,12 @@ class VMStatsAnalyze:
                 # cpu_util is already a percentage (0–100); do not multiply again
                 logging.debug('VM %s: vcpu count: %d, cpu utilization: %.4f%%',vm_info['name'], vcpu_count, cpu_util)
 
+                last_sample_time = vm_stats_info[i + 1]['timestamp']
                 cpu_utils.append(cpu_util)
                 # FIXME, whether to keep 2 decimal digits
                 analyzers_info = {
                     'Current_cpu_utilization': round(cpu_util, 4),
-                    'TimeStamp': vm_stats_info[i + 1]['timestamp']
+                    'TimeStamp': last_sample_time
                 }
                 analyzers_list.append({vm_info['name']: analyzers_info})
             # store VM analyzers in DB
@@ -108,7 +109,7 @@ class VMStatsAnalyze:
                         'metric': 'cpu_usage',
                         'value': round(cpu_utils[-1], 2),
                         'threshold': threshold,
-                        'timestamp': vm_stats_info[-1]['timestamp']
+                        'timestamp': last_sample_time
                     }
                     alerts.append(alert)
                     logging.warning(
@@ -131,10 +132,11 @@ class VMStatsAnalyze:
                 logging.debug('VM %s: memory utilization: %.2f%%',
                               vm_info['name'], mem_util)
 
+                last_sample_time = vm_stats_info[i + 1]['timestamp']
                 mem_utils.append(mem_util)
                 analyzers_info = {
                     'Current_mem_utilization': round(mem_util, 4),
-                    'TimeStamp': vm_stats_info[i + 1]['timestamp']
+                    'TimeStamp': last_sample_time
                 }
                 analyzers_list.append({vm_info['name']: analyzers_info})
             # store VM analyzers in DB
@@ -157,7 +159,7 @@ class VMStatsAnalyze:
                         'metric': 'memory_usage',
                         'value': round(mem_utils[-1], 2),
                         'threshold': threshold,
-                        'timestamp': vm_stats_info[-1]['timestamp']
+                        'timestamp': last_sample_time
                     }
                     alerts.append(alert)
                     logging.warning(
