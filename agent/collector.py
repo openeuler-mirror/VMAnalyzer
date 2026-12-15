@@ -44,7 +44,11 @@ class VMStatsCollector:
                 logging.debug('Unable to find VM: %s %s' % (vm['name'], err))
                 continue
             timestamp = time.time()
-            dom_info = dom.info()
+            try:
+                dom_info = dom.info()
+            except Exception as err:
+                logging.debug('Unable to get VM info: %s %s' % (vm['name'], err))
+                continue
             stats_info[id] = {
                 'uuid': vm['uuid'],
                 'name': vm['name'],
