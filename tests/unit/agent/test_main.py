@@ -101,6 +101,28 @@ class MainShutdownTest(unittest.TestCase):
         self.assertEqual(len(FakeTimer.instances), 2)
         self.assertTrue(all(timer.stopped for timer in FakeTimer.instances))
 
+    def test_invalid_interval_is_rejected(self):
+        for value in ("0", "-1", "abc"):
+            with self.subTest(interval=value):
+                vc = FakeVC()
+                factory = FakeVMFactory(vc)
+                FakeTimer.instances = []
+                argv = ["vm-analyzer-agent", "--interval=" + value, "--timeout=0"]
+                with mock.patch.object(agent_main.event, "VMEventLoopNative", FakeEventLoop), \
+                        mock.patch.object(agent_main.vm, "VMFactory", lambda uri="qemu:///system": factory), \
+                        mock.patch.object(agent_main.vm, "scanActiveVMs", lambda: None), \
+                        mock.patch.object(agent_main.storage, "VMStatsRedisStorage", lambda f: mock.Mock()), \
+                        mock.patch.object(agent_main.collector, "VMStatsCollector", lambda f, s: mock.Mock()), \
+                        mock.patch.object(agent_main.analyze, "VMStatsAnalyze", lambda f: mock.Mock()), \
+                        mock.patch.object(agent_main.view, "VMAnalyzersConsoleView", lambda: mock.Mock()), \
+                        mock.patch.object(agent_main.reporter, "VMAnalyzersReporter", lambda *a: mock.Mock()), \
+                        mock.patch.object(agent_main.timer, "RepeatedTimer", FakeTimer), \
+                        mock.patch.object(sys, "argv", argv):
+                    with self.assertRaises(SystemExit) as cm:
+                        agent_main.main()
+                self.assertEqual(cm.exception.code, 2)
+                self.assertEqual(FakeTimer.instances, [])
+
 
 if __name__ == "__main__":
     unittest.main()

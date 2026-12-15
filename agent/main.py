@@ -26,6 +26,7 @@ from . import view
 from . import analyze
 from . import reporter
 from utils import timer
+from utils.validators import validate_interval
 
 def usage():
     print(("usage: " + os.path.basename(sys.argv[0]) + " [-hdi] [uri]"))
@@ -59,7 +60,17 @@ def main():
         if opt in ("-t", "--timeout"):
             timeout = int(value)
         if opt in ("-i", "--interval"):
-            interval = int(value)
+            try:
+                interval = int(value)
+            except ValueError:
+                print("Got a error and exit, error is invalid interval value: %s" % value)
+                usage()
+                sys.exit(2)
+
+    if not validate_interval(interval):
+        print("Got a error and exit, error is invalid interval value: %d" % interval)
+        usage()
+        sys.exit(2)
 
     if len(args) >= 1:
         uri = args[0]
