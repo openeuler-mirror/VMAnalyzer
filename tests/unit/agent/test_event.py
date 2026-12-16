@@ -72,6 +72,35 @@ class TestDomEventCallback(unittest.TestCase):
         event.domEventCallback(None, dom, const.VM_DOMAIN_EVENT_CRASHED, 0, None)
         self.assertNotIn(5, self.factory.vms)
 
+    def test_inactive_defined_waits_for_started_event(self):
+        inactive = FakeDomain(-1, 'uuid-start', 'vm-start')
+        event.domEventCallback(None, inactive, 0, 0, None)
+        self.assertEqual({}, self.factory.vms)
+
+        running = FakeDomain(6, 'uuid-start', 'vm-start')
+        event.domEventCallback(None, running, 2, 0, None)
+        self.assertIn(6, self.factory.vms)
+        self.assertEqual('uuid-start', self.factory.vms[6]['uuid'])
+
+    def test_stopped_event_removes_vm(self):
+        self.factory.addVM(6, {'uuid': 'uuid-stop', 'name': 'vm-stop'})
+        dom = FakeDomain(6, 'uuid-stop', 'vm-stop')
+        event.domEventCallback(None, dom, 5, 0, None)
+        self.assertNotIn(6, self.factory.vms)
+
+    def test_shutdown_event_removes_by_uuid_when_id_is_invalid(self):
+        self.factory.addVM(6, {'uuid': 'uuid-shutdown', 'name': 'vm-shutdown'})
+        dom = FakeDomain(-1, 'uuid-shutdown', 'vm-shutdown')
+        event.domEventCallback(None, dom, 6, 0, None)
+        self.assertNotIn(6, self.factory.vms)
+
+    def test_id_reuse_replaces_stale_vm(self):
+        self.factory.addVM(6, {'uuid': 'uuid-old', 'name': 'vm-old'})
+        dom = FakeDomain(6, 'uuid-new', 'vm-new')
+        event.domEventCallback(None, dom, 0, 0, None)
+        self.assertEqual('uuid-new', self.factory.vms[6]['uuid'])
+        self.assertEqual('vm-new', self.factory.vms[6]['name'])
+
 
 class TestVMEventLoopNative(unittest.TestCase):
     def test_start(self):
