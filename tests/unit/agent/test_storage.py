@@ -95,6 +95,35 @@ class TestVMStatsRedisStorage(unittest.TestCase):
         self.assertEqual([], vm_stats)
         self.assertIn('stats fetch failed', '\n'.join(captured.output))
 
+    def test_saveStatsInfo_skips_sample_without_name(self):
+        # 缺少 name 的样例只跳过该条并记录警告，日志本身不能再抛 KeyError
+        vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
+        sr = mock.MagicMock()
+        malformed_id = self.test_id + 1
+        with mock.patch.object(vm_storage, '_VMStatsRedisStorage__sr', sr):
+            with self.assertLogs(level='WARNING') as captured:
+                vm_storage.saveStatsInfo({
+                    malformed_id: {'uuid': self.test_vm['uuid'], 'vcpus': 2,
+                                   'cputime': 1, 'timestamp': 1},
+                    self.test_id: self.stats_list[0],
+                })
+        self.assertIn(str(malformed_id), '\n'.join(captured.output))
+        # 合法样例仍然写入
+        self.assertEqual(1, sr.pipeline.return_value.zadd.call_count)
+
+    def test_saveStatsInfo_skips_non_dict_sample(self):
+        vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
+        sr = mock.MagicMock()
+        malformed_id = self.test_id + 2
+        with mock.patch.object(vm_storage, '_VMStatsRedisStorage__sr', sr):
+            with self.assertLogs(level='WARNING') as captured:
+                vm_storage.saveStatsInfo({
+                    malformed_id: None,
+                    self.test_id: self.stats_list[0],
+                })
+        self.assertIn(str(malformed_id), '\n'.join(captured.output))
+        self.assertEqual(1, sr.pipeline.return_value.zadd.call_count)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -61,7 +61,12 @@ class VMStatsRedisStorage(VMStatsStorage):
                 }
                 pipe.zadd(vmStats['uuid'], {json.dumps(data_dict): vmStats['timestamp']})
             except Exception as err:
-                logging.warning('Unable to save stats of %s: %s', vmStats.get('name', vmID), err)
+                # 日志取值不能再抛二次异常：样例可能缺少 name，甚至不是 dict。
+                if isinstance(vmStats, dict):
+                    stats_name = vmStats.get('name', vmID)
+                else:
+                    stats_name = vmID
+                logging.warning('Unable to save stats of %s: %s', stats_name, err)
         pipe.execute()
 
     def getStatsInfo(self, vmID, startTimestamp, endTimestamp):
