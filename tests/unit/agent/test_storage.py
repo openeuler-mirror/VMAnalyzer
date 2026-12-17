@@ -66,6 +66,12 @@ class TestVMStatsRedisStorage(unittest.TestCase):
             self.assertDictEqual(actual, expected)
         vm_storage.sr.zremrangebyscore(self.test_vm['uuid'], self.start_time, self.end_time)
 
+    def test_getStatsInfo_returns_empty_list_for_unknown_vm(self):
+        vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
+        vm_stats = vm_storage.getStatsInfo(self.test_id + 1, self.start_time, self.end_time)
+        self.assertIsInstance(vm_stats, list)
+        self.assertEqual([], vm_stats)
+
 
 if __name__ == "__main__":
     unittest.main()

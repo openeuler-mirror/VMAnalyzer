@@ -67,7 +67,8 @@ class VMStatsRedisStorage(VMStatsStorage):
     def getStatsInfo(self, vmID, startTimestamp, endTimestamp):
         # VM has been shutdown or destroyed???
         if vmID not in self.__vmFactory.vms:
-            return {}
+            # Keep the return type consistent with the normal paths (a list).
+            return []
 
         vm_info = self.__vmFactory.getVM(vmID)
 
