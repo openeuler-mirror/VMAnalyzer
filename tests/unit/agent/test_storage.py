@@ -73,6 +73,21 @@ class TestVMStatsRedisStorage(unittest.TestCase):
         self.assertIsInstance(vm_stats, list)
         self.assertEqual([], vm_stats)
 
+    def test_getStatsInfo_unknown_vm_keeps_list_contract(self):
+        # 未知 VM 必须返回 list 且直接短路，避免调用方按序列使用时出现类型错配
+        vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
+        unknown_id = self.test_id + 12345
+        self.assertNotIn(unknown_id, self.vm_factory.vms)
+        sr = mock.MagicMock()
+        with mock.patch.object(vm_storage, '_VMStatsRedisStorage__sr', sr):
+            vm_stats = vm_storage.getStatsInfo(unknown_id, self.start_time, self.end_time)
+
+        self.assertIs(list, type(vm_stats))
+        self.assertEqual(0, len(vm_stats))
+        self.assertEqual([], [entry for entry in vm_stats])
+        # 未知 VM 在查询 redis 之前就返回
+        sr.zrangebyscore.assert_not_called()
+
     def test_saveStatsInfo_logs_exception_object(self):
         # 异常处理只记录 err 本身，不能访问 Python 3 异常上不存在的 err.message
         vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
