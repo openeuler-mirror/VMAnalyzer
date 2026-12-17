@@ -68,5 +68,16 @@ class TestVMAnalyzersConsoleView(unittest.TestCase):
              'uuid-2': {'name': 'vm-b', 'Current_cpu_utilization': 61.0}},
         ])
 
+    def test_convert_to_percent_skips_non_dict_value(self):
+        # 非 dict 的 value 应被跳过，不能因 'in' 抛 TypeError
+        self.assertEqual({self.vm_uuid: 1},
+                         view.convert_to_percent({self.vm_uuid: 1}))
+
+    def test_output_ignores_non_dict_analyzer_values(self):
+        vm_view = view.VMAnalyzersConsoleView()
+        with mock.patch.object(json, 'dumps') as mock_dumps:
+            vm_view.output([{self.vm_uuid: 1}])
+            self.assertEqual(mock_dumps.called, True)
+
 if __name__ == "__main__":
         unittest.main()
