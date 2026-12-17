@@ -137,5 +137,31 @@ class VMStatsAnalyze(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertAlmostEqual(result[0][vm_uuid]['Current_cpu_utilization'], 50.0, places=4)
 
+    def test_analyze_continues_after_mismatched_uuid_pair(self):
+        # 采样中混入一条 uuid 不一致的记录时，只跳过这一对采样，
+        # 其余合法采样继续参与分析，不能中断整个流程。
+        vm_factory = vm.VMFactory()
+        vm_uuid = 'mixed-uuid-vm'
+        test_id = 1002
+        vm_factory.addVM(test_id, {'uuid': vm_uuid, 'name': 'mixed-vm', 'cpu_util': 0.0})
+        analyzer = analyze.VMStatsAnalyze(vm_factory)
+
+        stats = [
+            {'uuid': vm_uuid, 'timestamp': 1000, 'cputime': 0, 'vcpus': 1},
+            {'uuid': vm_uuid, 'timestamp': 1010, 'cputime': 2 * 10 ** 9, 'vcpus': 1},
+            {'uuid': vm_uuid, 'timestamp': 1020, 'cputime': 5 * 10 ** 9, 'vcpus': 1},
+            {'uuid': 'other-uuid', 'timestamp': 1030, 'cputime': 9 * 10 ** 9, 'vcpus': 1},
+        ]
+        with self.assertLogs(level='WARNING') as captured:
+            result = analyzer.analyzeStats(test_id, stats)
+
+        self.assertIn('mismatched UUID', '\n'.join(captured.output))
+        # 只有最后一对 uuid 不一致被跳过，前两对仍然产出结果
+        self.assertEqual(len(result), 2)
+        self.assertAlmostEqual(result[0][vm_uuid]['Current_cpu_utilization'], 20.0, places=4)
+        self.assertAlmostEqual(result[1][vm_uuid]['Current_cpu_utilization'], 30.0, places=4)
+        self.assertEqual(result[1][vm_uuid]['TimeStamp'], 1020)
+        self.assertAlmostEqual(vm_factory.getVMAnalyzers(test_id), 30.0, places=4)
+
 if __name__ == "__main__":
         unittest.main()
