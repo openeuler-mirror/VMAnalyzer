@@ -15,6 +15,7 @@
 import unittest
 import random
 import copy
+import mock
 from agent import storage
 from agent import vm
 
@@ -71,6 +72,28 @@ class TestVMStatsRedisStorage(unittest.TestCase):
         vm_stats = vm_storage.getStatsInfo(self.test_id + 1, self.start_time, self.end_time)
         self.assertIsInstance(vm_stats, list)
         self.assertEqual([], vm_stats)
+
+    def test_saveStatsInfo_logs_exception_object(self):
+        # 异常处理只记录 err 本身，不能访问 Python 3 异常上不存在的 err.message
+        vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
+        pipe = mock.MagicMock()
+        pipe.zadd.side_effect = RuntimeError('save failed')
+        sr = mock.MagicMock()
+        sr.pipeline.return_value = pipe
+        with mock.patch.object(vm_storage, '_VMStatsRedisStorage__sr', sr):
+            with self.assertLogs(level='WARNING') as captured:
+                vm_storage.saveStatsInfo({self.test_id: self.stats_list[0]})
+        self.assertIn('save failed', '\n'.join(captured.output))
+
+    def test_getStatsInfo_logs_exception_object(self):
+        vm_storage = storage.VMStatsRedisStorage(self.vm_factory)
+        sr = mock.MagicMock()
+        sr.zrangebyscore.side_effect = RuntimeError('stats fetch failed')
+        with mock.patch.object(vm_storage, '_VMStatsRedisStorage__sr', sr):
+            with self.assertLogs(level='WARNING') as captured:
+                vm_stats = vm_storage.getStatsInfo(self.test_id, self.start_time, self.end_time)
+        self.assertEqual([], vm_stats)
+        self.assertIn('stats fetch failed', '\n'.join(captured.output))
 
 
 if __name__ == "__main__":
