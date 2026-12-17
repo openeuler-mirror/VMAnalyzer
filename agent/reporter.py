@@ -35,7 +35,8 @@ class VMAnalyzersReporter():
                 logging.debug("Insufficient stats data for VM %d, skipping", vm_id)
                 continue
             vm_analyzers = self.__statsAnalyzer.analyzeStats(vm_id, vm_stats)
-            if vm_analyzers is None:
+            # 采样稀疏时分析结果可能为空，直接跳过该 VM，避免视图层遍历 None。
+            if not vm_analyzers:
                 logging.debug("No analyzers generated for VM %d", vm_id)
                 continue
             self.__analyzersViews.output(vm_analyzers)
