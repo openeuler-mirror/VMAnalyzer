@@ -65,6 +65,40 @@ def _domain_event_name(event):
         return str(event)
 
 
+def _register_active_vm(vm_factory, vm_id, vm_uuid, vm_info):
+    """Register a domain only when libvirt assigned a real domain ID.
+
+    Inactive (only defined) domains return ID -1.  They must not occupy that
+    synthetic key: otherwise a second inactive domain is silently discarded,
+    and the domain never appears under its real ID when it starts.
+    """
+    if vm_id is None or vm_id < 0:
+        return
+    existing = vm_factory.vms.get(vm_id)
+    if existing is not None:
+        if existing.get('uuid') == vm_uuid:
+            return
+        # libvirt reuses IDs after a domain stops.  The old entry would block
+        # addVM() and the new domain would silently never be collected.
+        vm_factory.delVM(vm_id)
+    vm_factory.addVM(vm_id, vm_info)
+
+
+def _remove_vm(vm_factory, vm_id, vm_uuid):
+    """Remove by the current ID when valid, otherwise fall back to UUID.
+
+    A stopped/crashed/undefined domain may already report ID -1, while the
+    registry still holds it under the old positive ID.
+    """
+    if vm_id in vm_factory.vms:
+        vm_factory.delVM(vm_id)
+        return
+    for stale_id, stale_info in list(vm_factory.vms.items()):
+        if stale_info.get('uuid') == vm_uuid:
+            vm_factory.delVM(stale_id)
+            return
+
+
 def domEventCallback(conn, dom, event, detail, opaque):
     event_name = _domain_event_name(event)
     logging.debug("domEventCallback: Domain %s(%s) %s, UUID %s" %
@@ -80,19 +114,14 @@ def domEventCallback(conn, dom, event, detail, opaque):
         'analyzers': 30
     }
     vm_factory = vm.VMFactory()
-    if event_name == const.VM_DOMAIN_EVENT_CRASHED or \
-       event_name == const.VM_DOMAIN_EVENT_UNDEFINED:
-        if vm_id in vm_factory.vms:
-            vm_factory.delVM(vm_id)
-        else:
-            # 域已经销毁时 libvirt 的 dom.ID() 返回 -1，按 UUID 兜底清理，
-            # 否则该 VM 会一直留在注册表里，统计与报表继续引用失效的域。
-            for stale_id, stale_info in list(vm_factory.vms.items()):
-                if stale_info.get('uuid') == vm_uuid:
-                    vm_factory.delVM(stale_id)
-    elif event_name == const.VM_DOMAIN_EVENT_DEFINED:
-        if vm_id not in vm_factory.vms:
-            vm_factory.addVM(vm_id, vm_info)
+    if event_name in (const.VM_DOMAIN_EVENT_DEFINED,
+                      const.VM_DOMAIN_EVENT_STARTED):
+        _register_active_vm(vm_factory, vm_id, vm_uuid, vm_info)
+    elif event_name in (const.VM_DOMAIN_EVENT_CRASHED,
+                        const.VM_DOMAIN_EVENT_UNDEFINED,
+                        const.VM_DOMAIN_EVENT_STOPPED,
+                        const.VM_DOMAIN_EVENT_SHUTDOWN):
+        _remove_vm(vm_factory, vm_id, vm_uuid)
 
 
 
